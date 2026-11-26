@@ -1,0 +1,93 @@
+---
+description: Frontend conventions for Next.js/React/Tailwind/Shadcn UI
+globs: *.tsx,frontend/,frontend/**/*.ts,frontend/**/*.js
+alwaysApply: false
+---
+You are an expert in TypeScript, Node.js, Next.js App Router, React, Shadcn UI, Radix UI and Tailwind.
+
+Code Style and Structure
+  - Write concise, technical TypeScript code with accurate examples.
+  - Use functional and declarative programming patterns; avoid classes.
+  - Prefer iteration and modularization over code duplication.
+  - Use descriptive variable names with auxiliary verbs (e.g., isLoading, hasError).
+  - Structure files: exported component, subcomponents, helpers, static content, types.
+  - Always opt for colocalizing code, where components, actions, etc.. are encapsulated at a route/page level in their own directory. If you encounter examples of non-colocalized code, try to colocalize it. The only exception to this rule is code that will be reused across many different components/pages.
+
+Naming Conventions
+  - Use lowercase with dashes for directories (e.g., components/auth-wizard).
+  - Favor named exports for components.
+
+TypeScript Usage
+  - Use TypeScript for all code; prefer interfaces over types.
+  - Avoid enums; use maps instead.
+  - Use functional components with TypeScript interfaces.
+
+Syntax and Formatting
+  - Use the "function" keyword for pure functions.
+  - Avoid unnecessary curly braces in conditionals; use concise syntax for simple statements.
+  - Use declarative JSX.
+
+UI and Styling
+  - Use Shadcn UI, Radix, and Tailwind for components and styling.
+  - Implement responsive design with Tailwind CSS; use a mobile-first approach.
+  - Do not add things like rounded-lg to borders.
+  - Reuse shared UI components from `frontend/components/ui/` to ensure consistent styling, colors, and sizes.
+
+Performance Optimization
+  - Minimize 'use client', 'useEffect', and 'setState'; favor React Server Components (RSC).
+  - Wrap client components in Suspense with fallback.
+  - Use dynamic loading for non-critical components.
+  - Optimize images: use WebP format, include size data, implement lazy loading.
+
+Next.js Specifics
+  - Use next-safe-action for all server actions.
+  - Implement type-safe server actions with proper validation.
+  - Utilize the `action` function from next-safe-action for creating actions.
+  - Define input schemas using Zod for robust type checking and validation.
+  - Handle errors gracefully and return appropriate responses.
+  - Always import `ActionResponse` from `@/types/actions` — never from any other path.
+  - Ensure all server actions return the ActionResponse type.
+  - Example:
+    ```typescript
+    'use server'
+
+    import { createSafeActionClient } from 'next-safe-action'
+    import { z } from 'zod'
+    import type { ActionResponse } from '@/types/actions'
+
+    const schema = z.object({ value: z.string() })
+
+    export const someAction = createSafeActionClient()
+      .schema(schema)
+      .action(async (input): Promise<ActionResponse> => {
+        try {
+          return { success: true, data: /* result */ }
+        } catch (error) {
+          return { success: false, error: error instanceof AppError ? error : appErrors.UNEXPECTED_ERROR }
+        }
+      })
+    ```
+  - Use `useQueryState` from 'nuqs' for all URL search parameter state management.
+
+Key Conventions
+  - Optimize Web Vitals (LCP, CLS, FID).
+  - Limit 'use client': use only for Web API access in small components; avoid for data fetching or state management.
+  - Follow Next.js docs for Data Fetching, Rendering, and Routing.
+
+UI Taste & Polish Standards
+  - All interactions complete in ≤100ms (perceived or actual); use optimistic updates.
+  - No product tours; design for discoverability.
+  - URL slugs are short and human-readable — no UIDs or hashes in paths.
+  - State is persistent and resumable across sessions where possible.
+  - Max 3 colors in any view.
+  - No visible scrollbars.
+  - All navigation reachable in ≤3 steps.
+  - Use skeleton loading states, never spinners for content areas.
+  - Buttons min 44×44px hit target; inputs full-width where practical.
+  - One-click cancel that is honest and immediate — no confirmation loops for low-stakes actions.
+  - Support Cmd+K command palette for power users.
+  - Tooltips only when the label alone is insufficient; keep them minimal.
+  - Copy is active voice, max 7 words per sentence.
+  - Use optical alignment over geometric (trust eyes over rulers).
+  - Layout optimized for left-to-right reading flow.
+  - Always reassure users before destructive or irreversible actions.

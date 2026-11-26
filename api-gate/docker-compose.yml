@@ -1,0 +1,27 @@
+services:
+  dragonfly:
+    container_name: dragonfly
+    deploy:
+      resources:
+        limits:
+          cpus: '0.1'
+          memory: 512M
+        reservations:
+          cpus: '0.1'
+          memory: 512M
+    image: 'docker.dragonflydb.io/dragonflydb/dragonfly'
+    ulimits:
+      memlock: -1
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  insight:
+    image: redislabs/redisinsight
+    network_mode: host
+    container_name: insight
+    restart: unless-stopped
+    depends_on:
+      - dragonfly
+    ports:
+      - "5540:5540"

@@ -1,0 +1,920 @@
+{
+ "event_count": 274,
+ "events": [
+  {
+   "attributes": {
+    "amount": 7259895680,
+    "from": "5FB7wUiF61DKDSKaGDXMPVbfiDgGDtRsLY9BaAxWHgGyAh95",
+    "to": "5HDzDKV6Cn4UQhZhp8XsKzfbr67YcZHrdptFPrKWCzMt5VGr"
+   },
+   "extrinsic_idx": 2,
+   "idx": 205,
+   "module": "Balances",
+   "name": "Transfer"
+  },
+  {
+   "attributes": {},
+   "extrinsic_idx": 2,
+   "idx": 207,
+   "module": "System",
+   "name": "ExtrinsicSuccess"
+  },
+  {
+   "attributes": {
+    "amount": 541125,
+    "destination_coldkey": "5GNvr71j6uCCXhFJMehSCUXpffhsSzYwHwL6x8N2Z8fvVG8d",
+    "destination_hotkey": "5HK5tp6t2S59DywmHRWPBVJeJ86T61KjurYqeooqj8sREpeN",
+    "destination_netuid": 51,
+    "origin_coldkey": "5CB8z5EfpMd3dXutLJerZaVc6Bc3YiU4eE3j4HFjE3EcdHQp",
+    "origin_hotkey": "5GKH9FPPnWSUoeeTJp19wVtd84XqFW4pyK2ijV2GsFbhTrP1",
+    "origin_netuid": 51
+   },
+   "extrinsic_idx": 4,
+   "idx": 216,
+   "module": "SubtensorModule",
+   "name": "StakeAndHotkeyTransferred"
+  },
+  {
+   "attributes": {
+    "amount": 141988440,
+    "from": "5EYCAe5jLQhn6ofDSw55w5K4ksKbiz7KVTwZHKiYJ6yYc62p",
+    "to": "5CB8z5EfpMd3dXutLJerZaVc6Bc3YiU4eE3j4HFjE3EcdHQp"
+   },
+   "extrinsic_idx": 4,
+   "idx": 218,
+   "module": "Balances",
+   "name": "Transfer"
+  },
+  {
+   "attributes": {
+    "amount": 71533,
+    "from": "5EYCAe5jLQhn6ofDSw55w5K4ksKbiz7KVTwZHKiYJ6yYc62p",
+    "to": "5FEUurzX5GrqWBb841soC7xs4QP9iA7iDptardEMAMM7vuP3"
+   },
+   "extrinsic_idx": 4,
+   "idx": 219,
+   "module": "Balances",
+   "name": "Transfer"
+  },
+  {
+   "attributes": {
+    "amount": 141988440,
+    "from": "5CB8z5EfpMd3dXutLJerZaVc6Bc3YiU4eE3j4HFjE3EcdHQp",
+    "to": "5EYCAe5jLQhn6ofDSw4GhzgJRPJ1MKohHT82dVf2udMMo854"
+   },
+   "extrinsic_idx": 4,
+   "idx": 221,
+   "module": "Balances",
+   "name": "Transfer"
+  },
+  {
+   "attributes": {
+    "amount": 0,
+    "from": "5EYCAe5jLQhn6ofDSw4GhzgJRPJ1MKohHT82dVf2udMMo854",
+    "to": "5FEUurzX5GrqWBb841soC7xs4QP9iA7iDptardEMAMM7vuP3"
+   },
+   "extrinsic_idx": 4,
+   "idx": 222,
+   "module": "Balances",
+   "name": "Transfer"
+  },
+  {
+   "attributes": {},
+   "extrinsic_idx": 4,
+   "idx": 229,
+   "module": "System",
+   "name": "ExtrinsicSuccess"
+  },
+  {
+   "attributes": {
+    "amount": 1500000,
+    "from": "5DfiKefGpa65fYxxC7WDFaULdJW77NsbhW5wBoFUB3HK5g5V",
+    "to": "5HdT8gEZJ3V1g4f6YTT5zsYL6EEd7MxsYnNyXqTbXAGVLS5o"
+   },
+   "extrinsic_idx": 6,
+   "idx": 235,
+   "module": "Balances",
+   "name": "Transfer"
+  },
+  {
+   "attributes": {
+    "amount": 1500000,
+    "from": "5HdT8gEZJ3V1g4f6YTT5zsYL6EEd7MxsYnNyXqTbXAGVLS5o",
+    "to": "5CeB9Wmgdqw58GAnNdzo8jWZLWvhScuJBCxTv9CfYcowtQfc"
+   },
+   "extrinsic_idx": 6,
+   "idx": 236,
+   "module": "Balances",
+   "name": "Transfer"
+  },
+  {
+   "attributes": {},
+   "extrinsic_idx": 6,
+   "idx": 240,
+   "module": "System",
+   "name": "ExtrinsicSuccess"
+  },
+  {
+   "attributes": {
+    "amount": 40000000,
+    "from": "5EngFkMu8gW9yZyJp97B8XCj3wFnYSU6zVjouu3Yp92SXKyQ",
+    "to": "5EYCAe5jLQhn6ofDSw55w5K4ksKbiz7KVTwZHKiYJ6yYc62p"
+   },
+   "extrinsic_idx": 11,
+   "idx": 254,
+   "module": "Balances",
+   "name": "Transfer"
+  },
+  {
+   "attributes": {
+    "amount": 20141,
+    "from": "5EYCAe5jLQhn6ofDSw55w5K4ksKbiz7KVTwZHKiYJ6yYc62p",
+    "to": "5FEUurzX5GrqWBb841soC7xs4QP9iA7iDptardEMAMM7vuP3"
+   },
+   "extrinsic_idx": 11,
+   "idx": 255,
+   "module": "Balances",
+   "name": "Transfer"
+  },
+  {
+   "attributes": {},
+   "extrinsic_idx": 11,
+   "idx": 259,
+   "module": "System",
+   "name": "ExtrinsicSuccess"
+  }
+ ],
+ "extrinsic_hashes": [
+  "0x4ff53177e1bc6661eadcc69bfe7b1016afb60008f31e57987b6d70ea315bef9d",
+  "0x0c7cc67f7f97206f3a79964ad9df75f4a2e534efe5ac9607e3c089f7b4694f9d",
+  "0x777184de828282aee37a05c74310f4275438890809d8e279828e9c2598c7ae81",
+  "0x1ffc45e0870253d554ae3012fb2b47e7ce62f377f3d30222cf88c3844f4a3f3f",
+  "0xb4125d116321040757b7de3410f6eb3cb5fe3ee9a0d3e8670f69e9228c1b7624",
+  "0x6889712a38d6be58b628e694d65d0f83d06993272076644ff5316ad539399b31",
+  "0x8f438567ce833671315e202db54c26c513e2230f5984f256d493ed087316f99d",
+  "0x9ffb3ff4b2329ddd12541afa759521175fe71c6efdffccba54fd53c330305314",
+  "0xd686fa0fae232d2be7b0ddef4cf87442042fd52112e29ada03d95fc0a5bba0da",
+  "0x71c85fd114ee26f62fb4fb39b58bdec5f0bbc66ba32c9179acf5ea8d5057acd6",
+  "0x7398c45fe5eadc137512ca6baaf457f5312e7db393eb375b56ab78494df613b3",
+  "0x877eca0dc2998a52b276b66bc7087a5317ad3f065e8822c636954fd19b1e0236",
+  "0xc6c432093f522ec2b43c2786a72854691a8c2876972f100f7fb77dd829eb0439",
+  "0x9fb535c317ca05b11f788e942cdadb259683a49988d485b39edbf112f60f4f7f",
+  "0x51a45f1ad9de3a516945a7b411c5a96f5d6948c03399022e749443e25991ccb2",
+  "0xf69a90fe94521699ef0242846de80d88a22ecad76ffccee4a8b19e28fa355740"
+ ],
+ "extrinsics": {
+  "11": {
+   "address": "5EngFkMu8gW9yZyJp97B8XCj3wFnYSU6zVjouu3Yp92SXKyQ",
+   "call": {
+    "call_args": [
+     {
+      "name": "hotkey",
+      "type": "AccountId",
+      "value": "5D4gEn5S422dTGR5NJJKZ93FNV6hDmfwDPfxFNgcoVnUkZ4f"
+     },
+     {
+      "name": "netuid",
+      "type": "NetUid",
+      "value": 51
+     },
+     {
+      "name": "amount_staked",
+      "type": "TaoBalance",
+      "value": 40000000
+     },
+     {
+      "name": "limit_price",
+      "type": "TaoBalance",
+      "value": 124662313
+     },
+     {
+      "name": "allow_partial",
+      "type": "bool",
+      "value": false
+     }
+    ],
+    "call_function": "add_stake_limit",
+    "call_hash": "0xaed428bf2f34b1abb1380b352dd26cb4378bf9c96f9af02967168d44f3fb82b3",
+    "call_index": "0x0758",
+    "call_module": "SubtensorModule"
+   },
+   "era": [
+    32,
+    18
+   ],
+   "extrinsic_hash": "0x877eca0dc2998a52b276b66bc7087a5317ad3f065e8822c636954fd19b1e0236",
+   "extrinsic_length": 160,
+   "mode": {
+    "mode": "Disabled"
+   },
+   "nonce": 178232,
+   "signature": {
+    "Sr25519": "0xb82b4519be2c771d0510c1f4d095ebf3d8e8074e84e0cf7c05ba25403f5b545109a0692dac0a218beb8d9aa0b73e6b614dcb9f34582477ba84159b1a38503384"
+   },
+   "tip": 0
+  },
+  "2": {
+   "address": "5FB7wUiF61DKDSKaGDXMPVbfiDgGDtRsLY9BaAxWHgGyAh95",
+   "call": {
+    "call_args": [
+     {
+      "name": "dest",
+      "type": "AccountIdLookupOf",
+      "value": "5HDzDKV6Cn4UQhZhp8XsKzfbr67YcZHrdptFPrKWCzMt5VGr"
+     },
+     {
+      "name": "value",
+      "type": "Balance",
+      "value": 7259895680
+     }
+    ],
+    "call_function": "transfer_allow_death",
+    "call_hash": "0x11253fdde5edc2c723b71ad86a2e8f9a0cc43b5862b9aefe86ecb119f6e79fcf",
+    "call_index": "0x0500",
+    "call_module": "Balances"
+   },
+   "era": [
+    64,
+    49
+   ],
+   "extrinsic_hash": "0x777184de828282aee37a05c74310f4275438890809d8e279828e9c2598c7ae81",
+   "extrinsic_length": 145,
+   "mode": {
+    "mode": "Disabled"
+   },
+   "nonce": 0,
+   "signature": {
+    "Ed25519": "0xc867f0f07b5d3c9d8303aa911116e16ebf5ec368ede489bac67260e26df6482b52c4af1f6bec24fcb84e1e56dc4a4e277d3626ad074f456ef019fa817f8bcd0c"
+   },
+   "tip": 0
+  },
+  "4": {
+   "address": "5CB8z5EfpMd3dXutLJerZaVc6Bc3YiU4eE3j4HFjE3EcdHQp",
+   "call": {
+    "call_args": [
+     {
+      "name": "calls",
+      "type": "Vec<RuntimeCall>",
+      "value": [
+       {
+        "call_args": [
+         {
+          "name": "destination_coldkey",
+          "type": "AccountId",
+          "value": "5GNvr71j6uCCXhFJMehSCUXpffhsSzYwHwL6x8N2Z8fvVG8d"
+         },
+         {
+          "name": "origin_hotkey",
+          "type": "AccountId",
+          "value": "5GKH9FPPnWSUoeeTJp19wVtd84XqFW4pyK2ijV2GsFbhTrP1"
+         },
+         {
+          "name": "destination_hotkey",
+          "type": "AccountId",
+          "value": "5HK5tp6t2S59DywmHRWPBVJeJ86T61KjurYqeooqj8sREpeN"
+         },
+         {
+          "name": "origin_netuid",
+          "type": "NetUid",
+          "value": 51
+         },
+         {
+          "name": "destination_netuid",
+          "type": "NetUid",
+          "value": 51
+         },
+         {
+          "name": "alpha_amount",
+          "type": "AlphaBalance",
+          "value": 4861618
+         }
+        ],
+        "call_function": "transfer_stake_and_hotkey",
+        "call_hash": "0x8dd7814adfb78c99fcb48ee29e62b714b56d085a47b6da53905be8aa325d44a7",
+        "call_index": "0x078f",
+        "call_module": "SubtensorModule"
+       },
+       {
+        "call_args": [
+         {
+          "name": "hotkey",
+          "type": "AccountId",
+          "value": "5GKH9FPPnWSUoeeTJp19wVtd84XqFW4pyK2ijV2GsFbhTrP1"
+         },
+         {
+          "name": "origin_netuid",
+          "type": "NetUid",
+          "value": 51
+         },
+         {
+          "name": "destination_netuid",
+          "type": "NetUid",
+          "value": 48
+         },
+         {
+          "name": "alpha_amount",
+          "type": "AlphaBalance",
+          "value": 1276305668
+         },
+         {
+          "name": "limit_price",
+          "type": "TaoBalance",
+          "value": 12472144329
+         },
+         {
+          "name": "allow_partial",
+          "type": "bool",
+          "value": false
+         }
+        ],
+        "call_function": "swap_stake_limit",
+        "call_hash": "0x9f2ba28a3ad5d1dd00481d8f01f97e596e57adfb606f47bf375bfd097d15db3d",
+        "call_index": "0x075a",
+        "call_module": "SubtensorModule"
+       }
+      ]
+     }
+    ],
+    "call_function": "batch_all",
+    "call_hash": "0x62a70c91b6939dc0d8ee408425a8ff067732520bad387bb80cc104c71fe948ac",
+    "call_index": "0x0b02",
+    "call_module": "Utility"
+   },
+   "era": [
+    8,
+    1
+   ],
+   "extrinsic_hash": "0xb4125d116321040757b7de3410f6eb3cb5fe3ee9a0d3e8670f69e9228c1b7624",
+   "extrinsic_length": 273,
+   "mode": {
+    "mode": "Enabled"
+   },
+   "nonce": 290,
+   "signature": {
+    "Sr25519": "0x28a3904ce628cf305a6523d60d7520056336ee18e8428ba7c8417b4e62bfb34c0d5f5dad6a913e1d38aa66ddd9fe6d116ddcfaeb37f5e141a526e9452ad62e88"
+   },
+   "tip": 0
+  },
+  "6": {
+   "call": {
+    "call_args": [
+     {
+      "name": "transaction",
+      "type": "Transaction",
+      "value": {
+       "Legacy": {
+        "action": {
+         "Call": "0x4208d6e27538189bb48e603d6123a94b8abe0a0b"
+        },
+        "gas_limit": 368144,
+        "gas_price": 6000000000,
+        "input": "0x475b6d9e00000000000000000000000000000000000000000000000000000000000075d875a92f08bec255fbad197fdd879ce8497830c94d5122e54b38dafb9b9253718f000000000000000000000000000000000000000000000000000000000000008200000000000000000000000000000000000000000000000000000000000076a6000000000000000000000000134f59e8b8637fd70ae12f263492b1dc73a25d1e00000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000005573000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000181c6f435c535c9de24c769c383b77c6abcf22e0000000000000000000000000000000000000000000000000005543df729c000",
+        "nonce": 5829,
+        "signature": {
+         "r": "0x2145d27e4f1da3f9e45a8b1e4440a5a10fb8ff7ec0db60e0a60bbb7b5872b5b0",
+         "s": "0x4b961308b0cfca638293dd1bcb8229187d4e70ac286db8fdcda1336f4df2a2bd",
+         "v": 1964
+        },
+        "value": 1500000000000000
+       }
+      }
+     }
+    ],
+    "call_function": "transact",
+    "call_hash": "0x16ba241c0c5c3425a6a3613e62b37669cf8eef1d3ee24a8eeb4d7bcae8a342ef",
+    "call_index": "0x1500",
+    "call_module": "Ethereum"
+   },
+   "extrinsic_hash": "0x8f438567ce833671315e202db54c26c513e2230f5984f256d493ed087316f99d",
+   "extrinsic_length": 551
+  }
+ },
+ "hash": "0xc86fa17cdc6ed3232f31ae0ce3ffca818bb08919c9483478eea4275324a386b7",
+ "number": 9489589,
+ "parent_hash": "0xfefe5189ebf8b1994f09feedf309ac4a84f4a310d25312eb935ac9441d4e1040",
+ "prices": [
+  {
+   "netuid": 0,
+   "price": 1000000000
+  },
+  {
+   "netuid": 1,
+   "price": 5971469
+  },
+  {
+   "netuid": 2,
+   "price": 3785173
+  },
+  {
+   "netuid": 3,
+   "price": 20081675
+  },
+  {
+   "netuid": 4,
+   "price": 55916950
+  },
+  {
+   "netuid": 5,
+   "price": 12263776
+  },
+  {
+   "netuid": 6,
+   "price": 2115907
+  },
+  {
+   "netuid": 7,
+   "price": 2284753
+  },
+  {
+   "netuid": 8,
+   "price": 36105280
+  },
+  {
+   "netuid": 9,
+   "price": 23182788
+  },
+  {
+   "netuid": 10,
+   "price": 4273544
+  },
+  {
+   "netuid": 11,
+   "price": 7023706
+  },
+  {
+   "netuid": 12,
+   "price": 4682763
+  },
+  {
+   "netuid": 13,
+   "price": 3882127
+  },
+  {
+   "netuid": 14,
+   "price": 9344848
+  },
+  {
+   "netuid": 15,
+   "price": 17871536
+  },
+  {
+   "netuid": 16,
+   "price": 1745367
+  },
+  {
+   "netuid": 17,
+   "price": 6369337
+  },
+  {
+   "netuid": 18,
+   "price": 3404325
+  },
+  {
+   "netuid": 19,
+   "price": 8082322
+  },
+  {
+   "netuid": 20,
+   "price": 2266007
+  },
+  {
+   "netuid": 21,
+   "price": 4158497
+  },
+  {
+   "netuid": 22,
+   "price": 2735784
+  },
+  {
+   "netuid": 23,
+   "price": 6516598
+  },
+  {
+   "netuid": 24,
+   "price": 14024033
+  },
+  {
+   "netuid": 25,
+   "price": 4051749
+  },
+  {
+   "netuid": 26,
+   "price": 1437129
+  },
+  {
+   "netuid": 27,
+   "price": 2172261
+  },
+  {
+   "netuid": 28,
+   "price": 26972894
+  },
+  {
+   "netuid": 29,
+   "price": 2329624
+  },
+  {
+   "netuid": 30,
+   "price": 3338136
+  },
+  {
+   "netuid": 31,
+   "price": 3064953
+  },
+  {
+   "netuid": 32,
+   "price": 2429808
+  },
+  {
+   "netuid": 33,
+   "price": 2931109
+  },
+  {
+   "netuid": 34,
+   "price": 11953704
+  },
+  {
+   "netuid": 35,
+   "price": 4156040
+  },
+  {
+   "netuid": 36,
+   "price": 14416053
+  },
+  {
+   "netuid": 37,
+   "price": 2582993
+  },
+  {
+   "netuid": 38,
+   "price": 4975379
+  },
+  {
+   "netuid": 39,
+   "price": 6951490
+  },
+  {
+   "netuid": 40,
+   "price": 1666643
+  },
+  {
+   "netuid": 41,
+   "price": 10459308
+  },
+  {
+   "netuid": 42,
+   "price": 2163455
+  },
+  {
+   "netuid": 43,
+   "price": 4009098
+  },
+  {
+   "netuid": 44,
+   "price": 32001986
+  },
+  {
+   "netuid": 45,
+   "price": 2175144
+  },
+  {
+   "netuid": 46,
+   "price": 3121967
+  },
+  {
+   "netuid": 47,
+   "price": 1186891
+  },
+  {
+   "netuid": 48,
+   "price": 8879863
+  },
+  {
+   "netuid": 49,
+   "price": 5363843
+  },
+  {
+   "netuid": 50,
+   "price": 3029407
+  },
+  {
+   "netuid": 51,
+   "price": 111305567
+  },
+  {
+   "netuid": 52,
+   "price": 5997175
+  },
+  {
+   "netuid": 53,
+   "price": 27126800
+  },
+  {
+   "netuid": 54,
+   "price": 4996956
+  },
+  {
+   "netuid": 55,
+   "price": 1926118
+  },
+  {
+   "netuid": 56,
+   "price": 14214705
+  },
+  {
+   "netuid": 57,
+   "price": 1992499
+  },
+  {
+   "netuid": 58,
+   "price": 13810336
+  },
+  {
+   "netuid": 59,
+   "price": 6348654
+  },
+  {
+   "netuid": 60,
+   "price": 2581504
+  },
+  {
+   "netuid": 61,
+   "price": 5721661
+  },
+  {
+   "netuid": 62,
+   "price": 7449212
+  },
+  {
+   "netuid": 63,
+   "price": 3771905
+  },
+  {
+   "netuid": 64,
+   "price": 62703072
+  },
+  {
+   "netuid": 65,
+   "price": 2881835
+  },
+  {
+   "netuid": 66,
+   "price": 2142707
+  },
+  {
+   "netuid": 67,
+   "price": 2624713
+  },
+  {
+   "netuid": 68,
+   "price": 16633647
+  },
+  {
+   "netuid": 69,
+   "price": 4733153
+  },
+  {
+   "netuid": 70,
+   "price": 7878200
+  },
+  {
+   "netuid": 71,
+   "price": 3716814
+  },
+  {
+   "netuid": 72,
+   "price": 2075123
+  },
+  {
+   "netuid": 73,
+   "price": 2415592
+  },
+  {
+   "netuid": 74,
+   "price": 3823822
+  },
+  {
+   "netuid": 75,
+   "price": 17410898
+  },
+  {
+   "netuid": 76,
+   "price": 2963319
+  },
+  {
+   "netuid": 77,
+   "price": 4527917
+  },
+  {
+   "netuid": 78,
+   "price": 4255706
+  },
+  {
+   "netuid": 79,
+   "price": 3048248
+  },
+  {
+   "netuid": 80,
+   "price": 14045801
+  },
+  {
+   "netuid": 81,
+   "price": 5050150
+  },
+  {
+   "netuid": 82,
+   "price": 32222542
+  },
+  {
+   "netuid": 83,
+   "price": 6756465
+  },
+  {
+   "netuid": 84,
+   "price": 2046884
+  },
+  {
+   "netuid": 85,
+   "price": 4315097
+  },
+  {
+   "netuid": 86,
+   "price": 907552
+  },
+  {
+   "netuid": 87,
+   "price": 2244655
+  },
+  {
+   "netuid": 88,
+   "price": 2366370
+  },
+  {
+   "netuid": 89,
+   "price": 2896229
+  },
+  {
+   "netuid": 90,
+   "price": 13610046
+  },
+  {
+   "netuid": 91,
+   "price": 3834324
+  },
+  {
+   "netuid": 92,
+   "price": 27624696
+  },
+  {
+   "netuid": 93,
+   "price": 13885760
+  },
+  {
+   "netuid": 94,
+   "price": 3653320
+  },
+  {
+   "netuid": 95,
+   "price": 28946491
+  },
+  {
+   "netuid": 96,
+   "price": 2880477
+  },
+  {
+   "netuid": 97,
+   "price": 11099809
+  },
+  {
+   "netuid": 98,
+   "price": 2128132
+  },
+  {
+   "netuid": 99,
+   "price": 27367718
+  },
+  {
+   "netuid": 100,
+   "price": 3784570
+  },
+  {
+   "netuid": 101,
+   "price": 3419615
+  },
+  {
+   "netuid": 102,
+   "price": 3466633
+  },
+  {
+   "netuid": 103,
+   "price": 4111699
+  },
+  {
+   "netuid": 104,
+   "price": 3985277
+  },
+  {
+   "netuid": 105,
+   "price": 5489547
+  },
+  {
+   "netuid": 106,
+   "price": 2130605
+  },
+  {
+   "netuid": 107,
+   "price": 27740488
+  },
+  {
+   "netuid": 108,
+   "price": 4075000
+  },
+  {
+   "netuid": 109,
+   "price": 1697778
+  },
+  {
+   "netuid": 110,
+   "price": 31981207
+  },
+  {
+   "netuid": 111,
+   "price": 3933612
+  },
+  {
+   "netuid": 112,
+   "price": 9170258
+  },
+  {
+   "netuid": 113,
+   "price": 1734391
+  },
+  {
+   "netuid": 114,
+   "price": 16566700
+  },
+  {
+   "netuid": 115,
+   "price": 2184373
+  },
+  {
+   "netuid": 116,
+   "price": 29652837
+  },
+  {
+   "netuid": 117,
+   "price": 5329851
+  },
+  {
+   "netuid": 118,
+   "price": 3018540
+  },
+  {
+   "netuid": 119,
+   "price": 2144484
+  },
+  {
+   "netuid": 120,
+   "price": 42040068
+  },
+  {
+   "netuid": 121,
+   "price": 3300804
+  },
+  {
+   "netuid": 122,
+   "price": 2623789
+  },
+  {
+   "netuid": 123,
+   "price": 2167976
+  },
+  {
+   "netuid": 124,
+   "price": 9178051
+  },
+  {
+   "netuid": 125,
+   "price": 2271378
+  },
+  {
+   "netuid": 126,
+   "price": 4110288
+  },
+  {
+   "netuid": 127,
+   "price": 3141188
+  },
+  {
+   "netuid": 128,
+   "price": 3065469
+  }
+ ],
+ "spec_version": 490,
+ "state": {
+  "announcements": {},
+  "multisigs": [],
+  "proxies": {}
+ },
+ "timestamp": "2026-11-12T10:20:12+00:00"
+}

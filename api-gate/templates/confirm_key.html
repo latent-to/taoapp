@@ -1,0 +1,22 @@
+{{define "content"}}
+<h1>{{.Data.Title}}</h1>
+<p>This cannot be undone.</p>
+<ul>
+    <li><strong>Name:</strong> {{if .Data.Name}}{{.Data.Name}}{{else}}—{{end}}</li>
+    <li><strong>Key ID:</strong> <span class="mono">{{.Data.KeyID}}</span></li>
+    <li><strong>Email:</strong> {{if .Data.Email}}{{.Data.Email}}{{else}}—{{end}}</li>
+    <li><strong>Tier:</strong> {{if .Data.Tier}}{{.Data.Tier}}{{else}}—{{end}}</li>
+</ul>
+{{if eq .Data.Action "regenerate"}}
+<p>The current secret will stop working. A new secret will be shown once.</p>
+{{else}}
+<p>The key and its usage records will be removed from the gateway.</p>
+{{end}}
+<form method="POST" action="{{.Data.ActionURL}}" data-once>
+    <input type="hidden" name="return_to" value="{{.ReturnTo}}">
+    <div class="button-row">
+        <a href="{{.ReturnTo}}" role="button" class="secondary">Cancel</a>
+        <button type="submit" class="btn-danger">{{.Data.ConfirmLabel}}</button>
+    </div>
+</form>
+{{end}}

@@ -1,0 +1,32 @@
+graph LR
+  events_processed_v3[raw.events_processed_v3]
+  staking_events_all_subnets[default.staking_events_all_subnets]
+  refined_extrinsics_v2[raw.refined_extrinsics_v2]
+
+  stake_moved_mv[/raw.stake_moved_mv/]
+  stake_transferred_mv[/raw.stake_transferred_mv/]
+  transfer_mv[/raw.transfer_mv/]
+  subnet_dereg_liquidation_mv[/raw.subnet_dereg_liquidation_mv/]
+  unique_addresses_mv[/raw.unique_addresses_mv/]
+  staking_events_all_subnets_mv[/default.staking_events_all_subnets_mv/]
+  events_to_staking_events_mv[/raw.events_to_staking_events_mv/]
+  extrinsic_hash_lookup_mv[/raw.extrinsic_hash_lookup_mv/]
+  extrinsic_block_lookup_mv[/raw.extrinsic_block_lookup_mv/]
+
+  stake_moved_events[raw.stake_moved_events]
+  stake_transferred_events[raw.stake_transferred_events]
+  transfer_events[raw.transfer_events]
+  subnet_dereg_liquidation[raw.subnet_dereg_liquidation]
+  unique_addresses[raw.unique_addresses]
+  extrinsic_hash_lookup[raw.extrinsic_hash_lookup]
+  extrinsic_block_lookup[raw.extrinsic_block_lookup]
+
+  events_processed_v3 --> stake_moved_mv --> stake_moved_events
+  events_processed_v3 --> stake_transferred_mv --> stake_transferred_events
+  events_processed_v3 --> transfer_mv --> transfer_events
+  events_processed_v3 --> subnet_dereg_liquidation_mv --> subnet_dereg_liquidation
+  events_processed_v3 --> events_to_staking_events_mv --> staking_events_all_subnets
+  subnet_dereg_liquidation --> staking_events_all_subnets_mv --> staking_events_all_subnets
+  staking_events_all_subnets --> unique_addresses_mv --> unique_addresses
+  refined_extrinsics_v2 --> extrinsic_hash_lookup_mv --> extrinsic_hash_lookup
+  refined_extrinsics_v2 --> extrinsic_block_lookup_mv --> extrinsic_block_lookup

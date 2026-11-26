@@ -1,0 +1,28 @@
+graph TB
+  subgraph sources["Sources"]
+    staking_events[default.staking_events_all_subnets]
+    dynamic_info[default.dynamic_info_all_subnets]
+    block_info[default.block_info]
+    tao_coin_metrics[serving.tao_coin_metrics]
+    analytics_macro[serving.analytics_macro]
+  end
+
+  analytics_subnets_15min_mv[/serving.analytics_subnets_15min_mv/]
+  analytics_macro_5min_mv{{serving.analytics_macro_5min_mv}}
+  analytics_subnet_valuation_refresh{{serving.analytics_subnet_valuation_refresh}}
+
+  analytics_subnets_15min[serving.analytics_subnets_15min]
+  analytics_macro_5min[serving.analytics_macro_5min]
+  alpha_price_median[serving.alpha_price_median]
+  analytics_subnet_valuation[serving.analytics_subnet_valuation]
+
+  staking_events --> analytics_subnets_15min_mv
+  block_info --> analytics_subnets_15min_mv
+  analytics_subnets_15min_mv --> analytics_subnets_15min
+
+  analytics_macro --> analytics_macro_5min_mv --> analytics_macro_5min
+  dynamic_info --> alpha_price_median
+  dynamic_info --> analytics_subnet_valuation_refresh
+  block_info --> analytics_subnet_valuation_refresh
+  tao_coin_metrics --> analytics_subnet_valuation_refresh
+  analytics_subnet_valuation_refresh --> analytics_subnet_valuation

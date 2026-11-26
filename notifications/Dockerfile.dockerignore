@@ -1,0 +1,7 @@
+# BuildKit reads <Dockerfile>.dockerignore next to the Dockerfile. The build
+# context is the repo root; only ship what the image copies.
+*
+!notifications/**
+!etl/python/db_types.py
+**/__pycache__
+**/*.pyc

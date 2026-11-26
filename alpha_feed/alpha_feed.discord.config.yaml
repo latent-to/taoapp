@@ -1,0 +1,794 @@
+main_server:
+  guild_id: '799672011265015819'
+subnets:
+- netuid: 1
+  main_server_channel_id: '1161764867166961704'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 2
+  main_server_channel_id: '1220504695404236800'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 3
+  main_server_channel_id: '1222226314824777853'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 4
+  main_server_channel_id: '1161765008347254915'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 5
+  main_server_channel_id: '1368959417936252998'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 6
+  main_server_channel_id: '1209554949449457705'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 7
+  main_server_channel_id: '1437494877578330174'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 8
+  main_server_channel_id: '1162384774170677318'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 9
+  main_server_channel_id: '1162768567821930597'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 10
+  main_server_channel_id: '1217952256306057298'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 11
+  main_server_channel_id: '1232378968187867147'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 12
+  main_server_channel_id: '1201941624243109888'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 13
+  main_server_channel_id: '1185617142914236518'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 14
+  main_server_channel_id: '1364251338707570698'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 15
+  main_server_channel_id: '1366877131132375170'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 16
+  main_server_channel_id: '1437905570219950170'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 17
+  main_server_channel_id: '1179081290289528864'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 18
+  main_server_channel_id: '1335971614516576296'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 19
+  main_server_channel_id: '1414687189752746167'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 20
+  main_server_channel_id: '1416079117614448841'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 21
+  main_server_channel_id: '1240801129177157692'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 22
+  main_server_channel_id: '1189589759065067580'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 23
+  main_server_channel_id: '1437447445176127618'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 25
+  main_server_channel_id: '1234881153832321024'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 26
+  main_server_channel_id: '1321148494253264998'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 27
+  main_server_channel_id: '1174835090539433994'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 28
+  main_server_channel_id: '1343950080465698836'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 29
+  main_server_channel_id: '1263866060780605501'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 30
+  main_server_channel_id: '1450258703902310543'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 32
+  main_server_channel_id: '1215319932062011464'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 33
+  main_server_channel_id: '1233428828479819876'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 34
+  main_server_channel_id: '1247680967225905273'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 35
+  main_server_channel_id: '1415790978077556906'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 36
+  main_server_channel_id: '1339356060787408996'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 37
+  main_server_channel_id: '1420486463841374261'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 38
+  main_server_channel_id: '1281623984286334987'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 39
+  main_server_channel_id: '1387865673690251445'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 41
+  main_server_channel_id: '1263142301786574889'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 42
+  main_server_channel_id: '1275149537547391058'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 43
+  main_server_channel_id: '1263507367405031434'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 44
+  main_server_channel_id: '1271486854830755981'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 45
+  main_server_channel_id: '1267511824601976935'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 46
+  main_server_channel_id: '1397618038894759956'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 47
+  main_server_channel_id: '1370452296940650656'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 48
+  main_server_channel_id: '1407438037956427960'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 49
+  main_server_channel_id: '1434923225229295697'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 50
+  main_server_channel_id: '1311109830282313781'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 51
+  main_server_channel_id: '1291754566957928469'
+  extra_servers:
+  - guild_id: '1350984082733142026'
+    channels:
+    - channel_id: '1367628762975309995'
+    - channel_id: ''
+- netuid: 52
+  main_server_channel_id: '1213131262483628102'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 53
+  main_server_channel_id: '1302975822554202142'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 54
+  main_server_channel_id: '1351934165964296232'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 55
+  main_server_channel_id: '1320766712508977192'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 56
+  main_server_channel_id: '1311360495428702240'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 57
+  main_server_channel_id: '1310698546852528180'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 58
+  main_server_channel_id: '1304499133675081761'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 59
+  main_server_channel_id: '1407849009976053832'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 60
+  main_server_channel_id: '1300553352274382848'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 61
+  main_server_channel_id: '1319313447435108413'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 62
+  main_server_channel_id: '1320812830735339580'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 63
+  main_server_channel_id: '1387107117697073302'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 64
+  main_server_channel_id: '1320739778534047785'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 65
+  main_server_channel_id: '1342275465267642408'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 66
+  main_server_channel_id: '1442523544935202837'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 67
+  main_server_channel_id: '1412074718877581495'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 68
+  main_server_channel_id: '1345470582161936405'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 70
+  main_server_channel_id: '1349119225868058644'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 71
+  main_server_channel_id: '1349121405903573114'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 72
+  main_server_channel_id: '1349122541754515538'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 73
+  main_server_channel_id: '1351969903132938302'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 74
+  main_server_channel_id: '1349123574820245534'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 75
+  main_server_channel_id: '1349124437752152075'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 76
+  main_server_channel_id: '1264939518641963070'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 77
+  main_server_channel_id: '1351180132295118848'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 78
+  main_server_channel_id: '1351180661918142474'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 79
+  main_server_channel_id: '1353733356470276096'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 80
+  main_server_channel_id: '1441450194330718300'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 81
+  main_server_channel_id: '1354089114189955102'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 83
+  main_server_channel_id: '1355560253076410428'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 84
+  main_server_channel_id: '1408463235082092564'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 85
+  main_server_channel_id: '1342559689690583202'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 88
+  main_server_channel_id: '1358854051634221328'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 89
+  main_server_channel_id: '1359592408119120033'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 91
+  main_server_channel_id: '1361439346154016900'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 93
+  main_server_channel_id: '1362489640841380045'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 94
+  main_server_channel_id: '1443001560635281581'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 95
+  main_server_channel_id: '1364253568961609859'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 96
+  main_server_channel_id: '1364655778149171250'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 97
+  main_server_channel_id: '1366426210275692544'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 98
+  main_server_channel_id: '1366426973781364816'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 99
+  main_server_channel_id: '1366845111945658409'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 100
+  main_server_channel_id: '1429935142847381617'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 103
+  main_server_channel_id: '1370083644818849955'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 106
+  main_server_channel_id: '1371902705605546075'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 107
+  main_server_channel_id: '1372284562276745338'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 108
+  main_server_channel_id: '1450185343205904565'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 109
+  main_server_channel_id: '1455931857873928316'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 110
+  main_server_channel_id: '1374390003865747546'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 111
+  main_server_channel_id: '1375215258678857728'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 112
+  main_server_channel_id: '1376603375113863178'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 113
+  main_server_channel_id: '1450910875790872700'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 114
+  main_server_channel_id: '1418239987291525291'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 115
+  main_server_channel_id: '1379143301478744064'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 116
+  main_server_channel_id: '1379496997752410172'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 117
+  main_server_channel_id: '1380199829669416970'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 118
+  main_server_channel_id: '1381659575522033724'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 119
+  main_server_channel_id: '1381660350818029578'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 120
+  main_server_channel_id: '1381987595881414656'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 121
+  main_server_channel_id: '1382818027241738352'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 122
+  main_server_channel_id: '1375509743753236722'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 123
+  main_server_channel_id: '1384252267770806293'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 124
+  main_server_channel_id: '1385341501130801172'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 125
+  main_server_channel_id: '1386721054906646549'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''
+- netuid: 128
+  main_server_channel_id: '1387438124132733110'
+  extra_servers:
+  - guild_id: ''
+    channels:
+    - channel_id: ''
+    - channel_id: ''

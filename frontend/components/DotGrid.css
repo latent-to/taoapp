@@ -1,0 +1,11 @@
+.tao-dot-backdrop {
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background-image: radial-gradient(
+        circle,
+        var(--tao-dot-color) calc(var(--tao-dot-diameter) / 2),
+        transparent calc(var(--tao-dot-diameter) / 2 + 0.5px)
+    );
+    background-size: var(--tao-dot-spacing) var(--tao-dot-spacing);
+}

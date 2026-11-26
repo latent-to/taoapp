@@ -1,0 +1,16 @@
+# Core MCP dependencies
+mcp>=1.0.0
+fastmcp>=3.4.4,<4
+
+# FastAPI and web server dependencies
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.0.0
+pydantic-settings>=2.14.2
+
+# HTTP client and API dependencies
+requests>=2.31.0
+openai>=1.0.0
+
+typing-extensions>=4.8.0
+dulwich>=0.24.10

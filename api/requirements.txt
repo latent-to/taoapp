@@ -1,0 +1,14 @@
+fastapi==0.115.8
+uvicorn==0.34.0
+clickhouse-connect[async]~=1.9.0
+pydantic==2.10.6
+websockets==15.0.1
+aiomcache==0.8.2
+python-multipart>=0.0.9
+infisicalsdk==1.0.8
+cyscale==0.8.0
+aio-substrate-interface==3.1.0
+bittensor_wallet==4.1.0
+uvloop
+prometheus-fastapi-instrumentator==7.1.0
+PyJWT==2.15.0

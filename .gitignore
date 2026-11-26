@@ -1,0 +1,114 @@
+.env
+**/.env*
+__pycache__/
+**/__pycache__/
+.DS_Store
+.idea/
+
+**/playground
+
+.vscode/
+
+.venv/
+**/venv/
+venv*/
+
+*.ipynb
+
+# taoapp React frontend
+frontend/node_modules/
+frontend/.next/
+frontend/.next-server-actions-key
+frontend/.pnp.*
+
+# Yarn install artifacts (cache, linker state; do not commit)
+**/.yarn/cache/
+**/.yarn/unplugged/
+**/.yarn/install-state.gz
+**/.yarn/sdks/
+frontend/next-env.d.ts
+frontend/tsconfig.tsbuildinfo
+frontend/package-lock.json
+frontend/yarn.lock
+
+node_modules/
+
+# ClickHouse
+clickhouse/ts-utils/node_modules/
+clickhouse/ts-utils/package-lock.json
+
+# Added by Claude Task Master
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+dev-debug.log
+# Dependency directories
+# Environment variables
+# Editor directories and files
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+# OS specific
+# Task files
+tasks.json
+tasks/ 
+
+*.sh
+!mcps/mcp_servers/setup_docs.sh
+!scripts/testing/bootstrap_testnet.sh
+!scripts/testing/start.sh
+
+# MCP docs (cloned by setup_docs.sh)
+mcps/mcp_servers/docs/
+
+# Intermediary SQLite DBs
+scripts/data_pulling/*.db
+
+scripts/testing/logs/*
+scripts/testing/pids/*
+
+CLAUDE.md
+
+
+# Cypress
+frontend/cypress/screenshots/
+frontend/cypress-results/
+frontend/cypress/videos/
+frontend/cypress/parallel-weights.json
+frontend/multi-reporter-config.json
+frontend/runner-results/
+
+
+# PyCharm
+.run/
+
+# Cursor
+.cursor/
+
+
+# Shared libs/objects
+*.so
+*.o
+
+# mmaps
+*.mmap
+
+# Private documents and separately licensed chart dependencies
+/docs/rfc/
+/docs/internal/
+/clickhouse/postmortems/
+/frontend/public/static/charting_library/
+/frontend/public/static/datafeeds/
+
+# Local reports and release preparation artifacts
+/artifacts/
+
+# Allow safe environment templates (never real credentials)
+!**/.env.example
+!**/.env.*.example

@@ -1,0 +1,76 @@
+{{define "copybtn"}}<button type="button" class="copy-btn" data-copy="{{.}}" title="Copy" aria-label="Copy">
+    <svg class="i-copy" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+    <svg class="i-done" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+</button>{{end}}
+
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}} · API Gate</title>
+    <link rel="stylesheet" href="/static/pico.min.css">
+    <link rel="stylesheet" href="/static/admin.css">
+</head>
+<body>
+    <header>
+        <div class="shell">
+            <nav>
+                <ul>
+                    <li><strong><a href="/keys" class="contrast">API Gate</a></strong></li>
+                    <li><a href="/keys" {{if eq .Nav "keys"}}aria-current="page"{{end}}>Keys</a></li>
+                    <li><a href="/wallets" {{if eq .Nav "wallets"}}aria-current="page"{{end}}>Wallets</a></li>
+                    <li><a href="/batch-update" {{if eq .Nav "batch"}}aria-current="page"{{end}}>Batch update</a></li>
+                </ul>
+                <ul>
+                    <li><a href="/keys/new" role="button">New key</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <div class="shell">
+            {{if .Breadcrumbs}}
+            <nav aria-label="breadcrumb">
+                <ul>
+                    {{range $i, $c := .Breadcrumbs}}
+                    <li>
+                        {{if $c.URL}}<a href="{{$c.URL}}">{{$c.Label}}</a>{{else}}<a href="#" aria-current="page">{{$c.Label}}</a>{{end}}
+                    </li>
+                    {{end}}
+                </ul>
+            </nav>
+            {{end}}
+            {{if .Flash}}
+            <article class="flash flash-{{.FlashType}}">{{.Flash}}</article>
+            {{end}}
+            {{template "content" .}}
+        </div>
+    </main>
+    <footer>
+        <div class="shell">
+            <p class="tz-note">
+                Timezone:
+                <button type="button" class="tz-btn is-active" data-tz="utc">UTC</button>
+                <button type="button" class="tz-btn" data-tz="local">Local</button>
+            </p>
+        </div>
+    </footer>
+    <dialog id="jump-palette" class="palette">
+        <form method="dialog">
+            <p class="palette-title">Jump to</p>
+            <ul>
+                <li><a href="/keys">Keys</a></li>
+                <li><a href="/wallets">Wallets</a></li>
+                <li><a href="/batch-update">Batch update</a></li>
+                <li><a href="/keys/new">New key</a></li>
+                <li><button type="button" value="search" data-palette-search>Focus search</button></li>
+            </ul>
+            <p class="palette-hint">Esc to close</p>
+        </form>
+    </dialog>
+    <script src="/static/admin.js"></script>
+</body>
+</html>
+{{end}}

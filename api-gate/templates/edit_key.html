@@ -1,0 +1,188 @@
+{{define "content"}}
+<div class="object-header">
+    <div class="object-identity">
+        <p class="id-cell">
+            <span class="mono-id" title="{{.Data.KeyID}}">{{displayKeyID .Data.KeyID}}</span>
+            {{template "copybtn" .Data.KeyID}}
+            {{if eq (health .Data.Status .Data.ExpiryDate) "active"}}<span class="badge badge-success">Active</span>
+            {{else if eq (health .Data.Status .Data.ExpiryDate) "expired"}}<span class="badge badge-danger">Expired</span>
+            {{else}}<span class="badge badge-danger">Inactive</span>{{end}}
+            {{if .Data.Tier}}<span class="badge badge-muted">{{.Data.Tier}}</span>{{end}}
+            {{if .Data.HasExpiry}}
+                {{if .Data.IsExpired}}<span class="muted">Expired</span>
+                {{else}}<span class="muted">{{.Data.DaysUntilExpiry}}d left</span>{{end}}
+            {{end}}
+        </p>
+    </div>
+    <div class="usage-strip">
+        <div class="usage-stat"><span class="usage-label">Today</span><span class="usage-value">{{.Data.Snapshot.Daily}}</span></div>
+        <div class="usage-stat">
+            <span class="usage-label">This cycle</span>
+            <span class="usage-value">{{.Data.Snapshot.Monthly}}{{if .Data.Snapshot.HasQuota}} / {{.Data.MonthlyQuota}} ({{.Data.Snapshot.QuotaPercent}}%){{end}}</span>
+        </div>
+        <div class="usage-stat"><span class="usage-label">All-time</span><span class="usage-value">{{.Data.Snapshot.Total}}</span></div>
+        {{if not .Data.Snapshot.CycleStart.IsZero}}
+        <div class="usage-stat">
+            <span class="usage-label">Cycle started</span>
+            <span class="usage-value"><time datetime="{{rfc3339 .Data.Snapshot.CycleStart}}" data-date-only="1">{{.Data.Snapshot.CurrentMonth}}</time></span>
+        </div>
+        {{end}}
+    </div>
+</div>
+
+{{if .Data.Snapshot.HasQuota}}
+<progress class="quota-meter {{if gt .Data.Snapshot.QuotaPercent 90}}quota-crit{{else if gt .Data.Snapshot.QuotaPercent 70}}quota-warn{{end}}" value="{{.Data.Snapshot.QuotaPercent}}" max="100"></progress>
+{{end}}
+
+<div class="pane-grid">
+    <form class="form-compact" method="POST" action="/keys/{{.Data.KeyID}}/edit">
+        <input type="hidden" name="return_to" value="{{.ReturnTo}}">
+
+        <fieldset>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" value="{{.Data.Name}}">
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="{{.Data.Email}}">
+
+            <label for="wallet_address">Wallet address</label>
+            <input type="text" id="wallet_address" name="wallet_address" class="mono" value="{{.Data.WalletAddress}}">
+        </fieldset>
+
+        <fieldset>
+            <legend>Plan</legend>
+            <div class="field-row">
+                <div class="field">
+                    <label for="status">Status</label>
+                    <select id="status" name="status">
+                        <option value="active" {{if eq .Data.Status "active"}}selected{{end}}>Active</option>
+                        <option value="inactive" {{if eq .Data.Status "inactive"}}selected{{end}}>Inactive</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="tier">Tier</label>
+                    <select id="tier" name="tier" data-tier-presets>
+                        <option value="free" {{if eq .Data.Tier "free"}}selected{{end}}>Free</option>
+                        <option value="standard" {{if eq .Data.Tier "standard"}}selected{{end}}>Standard</option>
+                        <option value="premium" {{if eq .Data.Tier "premium"}}selected{{end}}>Premium</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="rate_limit">Rate limit (req/min)</label>
+                    <input type="number" id="rate_limit" name="rate_limit" value="{{.Data.RateLimit}}" required min="1">
+                </div>
+                <div class="field">
+                    <label for="monthly_quota">Monthly quota (0 = unlimited)</label>
+                    <input type="number" id="monthly_quota" name="monthly_quota" value="{{.Data.MonthlyQuota}}" min="0" required>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Expiry</legend>
+            <div class="field-row">
+                <div class="field">
+                    <label for="expiry_date">Date (UTC)</label>
+                    <input type="date" id="expiry_date" name="expiry_date" value="{{.Data.ExpiryDateStr}}">
+                </div>
+                <div class="field">
+                    <label for="expiry_time">Time (UTC)</label>
+                    <input type="time" id="expiry_time" name="expiry_time" value="{{.Data.ExpiryTimeStr}}">
+                </div>
+            </div>
+            <small>Leave empty for no expiry.</small>
+        </fieldset>
+
+        <div class="button-row">
+            <button type="submit">Save</button>
+        </div>
+    </form>
+
+    <div>
+        <form class="form-compact" method="POST" action="/keys/{{.Data.KeyID}}/edit/cors">
+            <input type="hidden" name="return_to" value="{{.ReturnTo}}">
+            <fieldset>
+                <legend>CORS allowed origins</legend>
+                <textarea id="allowed_origins" name="allowed_origins" rows="8" aria-label="Allowed origins" placeholder="One origin per line (http/https only, no wildcards)">{{range .Data.AllowedOrigins}}{{.}}
+{{end}}</textarea>
+            </fieldset>
+            <div class="button-row">
+                <button type="submit" class="secondary">Update CORS</button>
+            </div>
+        </form>
+
+        {{if .Data.PendingPlanChanges}}
+        <fieldset class="form-compact">
+            <legend>Pending plan changes</legend>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>New rate</th>
+                            <th>New quota</th>
+                            <th>Effective</th>
+                            <th>Tx hash</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{range .Data.PendingPlanChanges}}
+                        <tr>
+                            <td>{{if .ChangeType}}{{.ChangeType}}{{else}}change{{end}}</td>
+                            <td>{{.NewRateLimit}}/min</td>
+                            <td>{{.NewMonthlyQuota}}</td>
+                            <td>{{if not .EffectiveDate.IsZero}}<time datetime="{{rfc3339 .EffectiveDate}}">{{.EffectiveDate.UTC.Format "2006-01-02 15:04"}}</time>{{end}}</td>
+                            <td class="mono">{{.TxHash}}</td>
+                        </tr>
+                        {{end}}
+                    </tbody>
+                </table>
+            </div>
+        </fieldset>
+        {{end}}
+    </div>
+</div>
+
+<section id="usage" class="usage-section">
+    <h2>Usage</h2>
+    <div class="usage-controls">
+        <div class="segmented" role="group" aria-label="Usage series">
+            <a href="?usage=cycle&amp;range={{.Data.Range}}{{if .ReturnTo}}&amp;return_to={{queryEscape .ReturnTo}}{{end}}#usage" {{if eq .Data.Usage "cycle"}}class="is-active" aria-current="true"{{end}}>Cycles</a>
+            <a href="?usage=day&amp;range={{.Data.Range}}{{if .ReturnTo}}&amp;return_to={{queryEscape .ReturnTo}}{{end}}#usage" {{if eq .Data.Usage "day"}}class="is-active" aria-current="true"{{end}}>Days</a>
+            <a href="?usage=minute&amp;range={{.Data.Range}}{{if .ReturnTo}}&amp;return_to={{queryEscape .ReturnTo}}{{end}}#usage" {{if eq .Data.Usage "minute"}}class="is-active" aria-current="true"{{end}}>Minutes</a>
+        </div>
+        {{if eq .Data.Usage "day"}}
+        <div class="segmented segmented-sm usage-range" role="group" aria-label="Day range">
+            {{range $.Data.RangeOptions}}
+            <a href="?usage=day&amp;range={{.}}{{if $.ReturnTo}}&amp;return_to={{queryEscape $.ReturnTo}}{{end}}#usage" {{if eq $.Data.Range .}}class="is-active" aria-current="true"{{end}}>{{.}}d</a>
+            {{end}}
+        </div>
+        {{end}}
+        {{if .Data.SeriesTruncated}}
+        <span class="muted">Most recent {{len .Data.Series}} minutes with traffic</span>
+        {{end}}
+    </div>
+
+    {{if .Data.Series}}
+    <div class="bar-chart {{if or (eq .Data.Usage "minute") (eq .Data.Usage "day")}}bar-chart-scroll{{end}}">
+        {{range .Data.Series}}
+        <div class="bar-row">
+            <span class="bar-label">{{.Label}}</span>
+            <span class="bar-track"><span class="bar-fill" style="width: {{if gt $.Data.SeriesMax 0}}{{percentage .Count $.Data.SeriesMax}}{{else}}0{{end}}%"></span></span>
+            <span class="bar-count">{{.Count}}</span>
+        </div>
+        {{end}}
+    </div>
+    {{else}}
+    <p class="muted">No data for this range.</p>
+    {{end}}
+</section>
+
+<div class="danger-zone">
+    <a class="btn-danger" role="button" href="/keys/{{.Data.KeyID}}/regenerate?return_to={{queryEscape .ReturnTo}}">Regenerate secret</a>
+    <a class="btn-danger" role="button" href="/keys/{{.Data.KeyID}}/delete?return_to={{queryEscape .ReturnTo}}">Delete key</a>
+</div>
+{{end}}

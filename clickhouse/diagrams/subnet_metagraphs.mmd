@@ -1,0 +1,19 @@
+graph LR
+  raw_metagraphs[raw.metagraphs]
+  validator_identity[raw.validator_identity]
+  block_info[default.block_info]
+
+  analytics_metagraphs_mv[/serving.analytics_metagraphs_mv/]
+  alpha_apy_mv[/serving.alpha_apy_mv/]
+
+  analytics_metagraphs[serving.analytics_metagraphs]
+  alpha_apy[serving.alpha_apy]
+
+  raw_metagraphs --> analytics_metagraphs_mv
+  block_info --> analytics_metagraphs_mv
+  analytics_metagraphs_mv --> analytics_metagraphs
+
+  raw_metagraphs --> alpha_apy_mv
+  validator_identity --> alpha_apy_mv
+  block_info --> alpha_apy_mv
+  alpha_apy_mv --> alpha_apy

@@ -1,0 +1,41 @@
+graph TB
+  subgraph sources["Sources"]
+    dynamic_info[default.dynamic_info_all_subnets]
+    staking_events[default.staking_events_all_subnets]
+    stake_allocation[default.stake_allocation]
+    block_info[default.block_info]
+    balance[default.balance]
+    validator_identity[raw.validator_identity]
+    filled_stake_info[serving.filled_stake_info]
+  end
+
+  subgraph alloc["Allocation"]
+    portfolio_allocation_refresh{{serving.portfolio_allocation_refresh}}
+    portfolio_allocation[serving.portfolio_allocation]
+    portfolio_allocation_refresh --> portfolio_allocation
+  end
+
+  subgraph breakdown["Balance Breakdown"]
+    portfolio_balance_breakdown_mv{{serving.portfolio_balance_breakdown_mv}}
+    portfolio_balance_breakdown[serving.portfolio_balance_breakdown]
+    portfolio_balance_breakdown_mv -->|APPEND| portfolio_balance_breakdown
+  end
+
+  subgraph pnl["PnL"]
+    portfolio_pnl_refresh{{serving.portfolio_pnl_refresh}}
+    portfolio_pnl[serving.portfolio_pnl]
+    portfolio_pnl_refresh --> portfolio_pnl
+  end
+
+  stake_allocation --> portfolio_allocation_refresh
+  dynamic_info --> portfolio_allocation_refresh
+  validator_identity --> portfolio_allocation_refresh
+
+  filled_stake_info --> portfolio_balance_breakdown_mv
+  block_info --> portfolio_balance_breakdown_mv
+  dynamic_info --> portfolio_balance_breakdown_mv
+  balance --> portfolio_balance_breakdown_mv
+
+  dynamic_info --> portfolio_pnl_refresh
+  staking_events --> portfolio_pnl_refresh
+  stake_allocation --> portfolio_pnl_refresh

@@ -1,0 +1,7 @@
+# Extra runtime deps the local testnet stack needs on top of
+# api/requirements.txt and etl/python/requirements.txt.
+#
+# etl.python.inserter_emissions imports asyncstdlib, which is not declared in
+# etl/python/requirements.txt. Installing it here keeps the local stack working
+# without modifying production requirement files.
+asyncstdlib==3.14.0

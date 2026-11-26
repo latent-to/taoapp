@@ -1,0 +1,65 @@
+# Create your .env file based on README.md
+# run the next command in terminal
+# `docker-compose down && docker volume ls -q | grep clickhouse | xargs -r docker volume rm && docker-compose --env-file .env.local up -d`
+# This command does:
+# 1. Close previous version of docker-compose instance if it's open
+# 2. Clean docker clickhouse volume
+# 3. Run new docker-compose instance with provided env variables
+# After that you get a locally running Clickhouse server and UI
+
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server
+    environment:
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    ports:
+      - "8123:8123"
+
+  ch-ui:
+    image: ghcr.io/caioricciuti/ch-ui:latest
+    restart: always
+    ports:
+      - "5521:5521"
+
+    environment:
+      VITE_CLICKHOUSE_URL: ${VITE_CLICKHOUSE_URL}
+      VITE_CLICKHOUSE_USER: ${CLICKHOUSE_USER}
+      VITE_CLICKHOUSE_PASS: ${CLICKHOUSE_PASSWORD}
+
+    depends_on:
+      - clickhouse
+
+  memcached:
+    image: memcached:alpine
+    restart: unless-stopped
+    ports:
+      - "11211:11211"
+    command: memcached -m 64 -vv
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: notifications
+      POSTGRES_PASSWORD: notifications
+      POSTGRES_DB: notifications
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U notifications -d notifications"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  clickhouse_data:
+  postgres_data:

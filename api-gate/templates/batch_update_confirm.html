@@ -1,0 +1,38 @@
+{{define "content"}}
+<h1>Confirm batch update</h1>
+<article class="flash flash-danger">
+    <p>You are about to update <strong>{{.Data.KeyCount}}</strong> keys{{if .Data.Tier}} on tier <strong>{{.Data.Tier}}</strong>{{end}}. This cannot be undone.</p>
+    <p>
+        {{if .Data.UpdateQuota}}<span class="badge badge-warning">Monthly quota → {{if not .Data.NewQuota}}unlimited{{else}}{{.Data.NewQuota}}{{end}}</span>{{end}}
+        {{if .Data.UpdateRateLimit}}<span class="badge badge-warning">Rate limit → {{.Data.NewRateLimit}}/min</span>{{end}}
+    </p>
+</article>
+
+<h2>Affected keys</h2>
+<div class="key-list">
+    {{range .Data.AffectedKeys}}
+    <p><strong>{{if .Name}}{{.Name}}{{else}}{{.KeyID}}{{end}}</strong>
+        · <span class="mono">{{.KeyID}}</span>
+        · {{.Email}}
+        · quota {{.MonthlyQuota}}
+        · {{.RateLimit}}/min</p>
+    {{end}}
+</div>
+
+<form action="/batch-update" method="POST" data-once>
+    {{if .Data.Tier}}<input type="hidden" name="tier" value="{{.Data.Tier}}">{{end}}
+    {{if .Data.UpdateQuota}}
+    <input type="hidden" name="update_quota" value="true">
+    <input type="hidden" name="monthly_quota" value="{{.Data.NewQuota}}">
+    {{end}}
+    {{if .Data.UpdateRateLimit}}
+    <input type="hidden" name="update_rate_limit" value="true">
+    <input type="hidden" name="rate_limit" value="{{.Data.NewRateLimit}}">
+    {{end}}
+    <input type="hidden" name="confirmed" value="true">
+    <div class="button-row">
+        <a href="/batch-update" role="button" class="secondary">Cancel</a>
+        <button type="submit" class="contrast">Confirm update</button>
+    </div>
+</form>
+{{end}}

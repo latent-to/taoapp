@@ -1,0 +1,153 @@
+{{define "content"}}
+<div class="list-controls">
+    <div class="stat-grid">
+        <a class="stat-card {{if and (eq .Data.Filter.Tier "") (eq .Data.Filter.Status "")}}is-active{{end}}" href="/keys{{.Data.Filter.URL "" "" .Data.Filter.Q .Data.Filter.Sort}}">
+            <span class="stat-label">Total</span>
+            <span class="stat-value">{{.Data.Stats.Total}}</span>
+        </a>
+        <a class="stat-card {{if eq .Data.Filter.Tier "free"}}is-active{{end}}" href="/keys{{.Data.Filter.URL "free" .Data.Filter.Status .Data.Filter.Q .Data.Filter.Sort}}">
+            <span class="stat-label">Free</span>
+            <span class="stat-value">{{.Data.Stats.Free}}</span>
+        </a>
+        <a class="stat-card {{if eq .Data.Filter.Tier "standard"}}is-active{{end}}" href="/keys{{.Data.Filter.URL "standard" .Data.Filter.Status .Data.Filter.Q .Data.Filter.Sort}}">
+            <span class="stat-label">Standard</span>
+            <span class="stat-value">{{.Data.Stats.Standard}}</span>
+        </a>
+        <a class="stat-card {{if eq .Data.Filter.Tier "premium"}}is-active{{end}}" href="/keys{{.Data.Filter.URL "premium" .Data.Filter.Status .Data.Filter.Q .Data.Filter.Sort}}">
+            <span class="stat-label">Premium</span>
+            <span class="stat-value">{{.Data.Stats.Premium}}</span>
+        </a>
+        <a class="stat-card {{if eq .Data.Filter.Status "active"}}is-active{{end}}" href="/keys{{.Data.Filter.URL .Data.Filter.Tier "active" .Data.Filter.Q .Data.Filter.Sort}}">
+            <span class="stat-label">Active</span>
+            <span class="stat-value">{{.Data.Stats.Active}}</span>
+        </a>
+        <a class="stat-card {{if eq .Data.Filter.Status "inactive"}}is-active{{end}}" href="/keys{{.Data.Filter.URL .Data.Filter.Tier "inactive" .Data.Filter.Q .Data.Filter.Sort}}">
+            <span class="stat-label">Inactive</span>
+            <span class="stat-value">{{.Data.Stats.Inactive}}</span>
+        </a>
+        <a class="stat-card {{if eq .Data.Filter.Status "expired"}}is-active{{end}}" href="/keys{{.Data.Filter.URL .Data.Filter.Tier "expired" .Data.Filter.Q .Data.Filter.Sort}}">
+            <span class="stat-label">Expired</span>
+            <span class="stat-value">{{.Data.Stats.Expired}}</span>
+        </a>
+    </div>
+
+    <form class="filter-search" method="GET" action="/keys" data-live-search>
+        {{if .Data.Filter.Tier}}<input type="hidden" name="tier" value="{{.Data.Filter.Tier}}">{{end}}
+        {{if .Data.Filter.Status}}<input type="hidden" name="status" value="{{.Data.Filter.Status}}">{{end}}
+        {{if and .Data.Filter.Sort (ne .Data.Filter.Sort "created")}}<input type="hidden" name="sort" value="{{.Data.Filter.Sort}}">{{end}}
+        <input type="search" name="q" value="{{.Data.Filter.Q}}" placeholder="Search" aria-label="Search keys" autofocus>
+    </form>
+</div>
+
+<div class="toolbar">
+    <p>{{.Data.FilteredCount}} matching · page {{.Data.Page}} of {{.Data.TotalPages}}
+        {{if .Data.Filter.HasFilters}} · <a href="/keys">Clear</a>{{end}}
+    </p>
+</div>
+
+{{if .Data.Keys}}
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th class="col-fit" {{if .Data.Filter.AriaSort "created"}}aria-sort="{{.Data.Filter.AriaSort "created"}}"{{end}}><a href="/keys{{.Data.Filter.SortURL "created"}}">Key</a></th>
+                <th {{if .Data.Filter.AriaSort "name"}}aria-sort="{{.Data.Filter.AriaSort "name"}}"{{end}}><a href="/keys{{.Data.Filter.SortURL "name"}}">Name</a></th>
+                <th>Email</th>
+                <th class="col-fit">Status</th>
+                <th class="col-fit">Plan</th>
+                <th class="col-fit" {{if .Data.Filter.AriaSort "usage"}}aria-sort="{{.Data.Filter.AriaSort "usage"}}"{{end}}><a href="/keys{{.Data.Filter.SortURL "usage"}}">Usage</a></th>
+                <th class="col-fit" {{if .Data.Filter.AriaSort "expiry"}}aria-sort="{{.Data.Filter.AriaSort "expiry"}}"{{end}}><a href="/keys{{.Data.Filter.SortURL "expiry"}}">Expires</a></th>
+                <th>Wallet</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Data.Keys}}
+            <tr>
+                <td class="col-fit">
+                    <span class="id-cell">
+                        <a class="mono-id" href="/keys/{{.KeyID}}/edit?return_to={{queryEscape $.Data.ReturnTo}}" title="{{.KeyID}}">{{displayKeyID .KeyID}}</a>
+                        {{template "copybtn" .KeyID}}
+                    </span>
+                </td>
+                <td>{{if .Name}}<a href="/keys/{{.KeyID}}/edit?return_to={{queryEscape $.Data.ReturnTo}}">{{.Name}}</a>{{else}}—{{end}}</td>
+                <td>{{if .Email}}<a href="mailto:{{.Email}}">{{.Email}}</a>{{else}}—{{end}}</td>
+                <td class="col-fit">
+                    {{if eq .Health "active"}}
+                    <span class="badge badge-success">Active</span>
+                    {{else if eq .Health "expired"}}
+                    <span class="badge badge-danger">Expired</span>
+                    {{else}}
+                    <span class="badge badge-danger">Inactive</span>
+                    {{end}}
+                </td>
+                <td class="col-fit">
+                    <small>{{.RateLimit}}/min</small>
+                    {{if .Tier}}<span class="badge badge-muted">{{.Tier}}</span>{{end}}
+                    {{if gt .PendingCount 0}}
+                    <span class="badge badge-warning" title="{{.PendingTooltip}}">{{.PendingCount}} pending</span>
+                    <details class="pending">
+                        <summary>Pending changes</summary>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Rate</th>
+                                    <th>Quota</th>
+                                    <th>Effective</th>
+                                    <th>Tx</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{range .PendingPlanChanges}}
+                                <tr>
+                                    <td>{{if .ChangeType}}{{.ChangeType}}{{else}}change{{end}}</td>
+                                    <td>{{.NewRateLimit}}/min</td>
+                                    <td>{{.NewMonthlyQuota}}</td>
+                                    <td>{{if not .EffectiveDate.IsZero}}<time datetime="{{rfc3339 .EffectiveDate}}">{{.EffectiveDate.UTC.Format "2006-01-02 15:04"}}</time>{{end}}</td>
+                                    <td class="mono">{{.TxHash}}</td>
+                                </tr>
+                                {{end}}
+                            </tbody>
+                        </table>
+                    </details>
+                    {{end}}
+                </td>
+                <td class="col-fit quota-cell">
+                    {{if gt .MonthlyQuota 0}}
+                    <small>{{.QuotaPercent}}% · {{.MonthlyUsage}} / {{.MonthlyQuota}}</small>
+                    <progress value="{{.QuotaPercent}}" max="100" class="{{if gt .QuotaPercent 90}}quota-crit{{else if gt .QuotaPercent 70}}quota-warn{{end}}"></progress>
+                    {{else}}
+                    <small>Unlimited</small>
+                    {{end}}
+                </td>
+                <td class="col-fit">
+                    {{if .IsExpired}}
+                    Expired
+                    {{else if .HasExpiry}}
+                    {{.DaysUntilExpiry}}d
+                    {{else}}—{{end}}
+                </td>
+                <td>
+                    {{if .WalletAddress}}
+                    <span class="id-cell">
+                        <a class="mono" href="/wallets/{{.WalletAddress}}">{{.WalletAddress}}</a>
+                        {{template "copybtn" .WalletAddress}}
+                    </span>
+                    {{else}}—{{end}}
+                </td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+</div>
+{{if gt .Data.TotalPages 1}}
+<nav class="pagination">
+    {{if .Data.HasPrev}}<a href="/keys{{.Data.Filter.PageURL .Data.PrevPage}}">Previous</a>{{end}}
+    <span>Page {{.Data.Page}} of {{.Data.TotalPages}}</span>
+    {{if .Data.HasNext}}<a href="/keys{{.Data.Filter.PageURL .Data.NextPage}}">Next</a>{{end}}
+</nav>
+{{end}}
+{{else}}
+<p>No keys match these filters.{{if .Data.Filter.HasFilters}} <a href="/keys">Clear</a>{{end}}</p>
+{{end}}
+{{end}}

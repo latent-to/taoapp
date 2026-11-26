@@ -1,0 +1,29 @@
+# TAO.app
+
+> Bittensor subnet analytics and developer API: miner rankings, hotkeys, coldkeys, subnet descriptions, alpha holders, and staking transactions.
+
+API base URL: https://api.tao.app. For authenticated requests, send your own API key in the X-API-Key header. Obtain a key through the developer dashboard; keep credentials out of URLs and shared examples.
+
+Use netuid to identify a subnet; Chutes is subnet 64. Read the task guides for executable requests and interpretation. Consult the OpenAPI specification for the wider API surface and parameter schemas. Stored analytics can lag the chain; report source blocks or timestamps where available. Define ranking criteria explicitly rather than assuming that "top" means largest stake.
+
+## Task guides
+
+- [API FAQ](https://www.tao.app/developer/faq): Subnet-name lookup, address types, rankings, source blocks, freshness, units, holdings, P&L, historical queries, pagination, and errors.
+
+- [Portfolio holdings and allocation](https://www.tao.app/developer/portfolio): GET /api/beta/portfolio/allocation?coldkey=ADDRESS; wallet positions by subnet and validator, with P&L deduplication guidance. Requires API-key access.
+
+- [Miner rankings, hotkeys and coldkeys](https://www.tao.app/developer/metagraph): GET /api/beta/analytics/subnets/metagraph/{netuid}; includes a Chutes example, ranking by miner incentive, historical queries, and source-block reporting.
+- [Subnet descriptions](https://www.tao.app/developer/subnet-data#about): GET /api/beta/subnets/owner-content?netuid=64 or /api/beta/subnets/about?netuid=64; owner-authored and curated content with fallback guidance.
+- [Alpha holders](https://www.tao.app/developer/subnet-data#holders): GET /api/beta/analytics/subnets/holders?netuid=64; coldkeys and stake balances, ordered by total alpha stake.
+- [Staking transactions](https://www.tao.app/developer/subnet-data#transactions): GET /api/beta/analytics/subnets/transactions?netuid=64&page=1&page_size=100; pagination, filters, and date-range semantics.
+
+## API reference and access
+
+- [OpenAPI JSON](https://api.tao.app/openapi.json): Machine-readable API schemas and operations.
+- [Interactive API reference](https://api.tao.app/docs): Explore request parameters and responses.
+- [Developer API](https://www.tao.app/developer): Plans, API guides, and authentication to obtain a key.
+- [Developer dashboard](https://www.tao.app/developer/dashboard): Authenticated API-key management.
+
+## Website discovery
+
+- [Sitemap](https://www.tao.app/sitemap.xml): Public page index for search crawlers.

@@ -1,0 +1,821 @@
+/* Admin overlay on Pico — desktop density, badges, row states, compact actions. */
+
+:root {
+    --pico-font-size: 100%;
+    --pico-spacing: 0.85rem;
+    --pico-typography-spacing-vertical: 0.85rem;
+    --pico-form-element-spacing-vertical: 0.45rem;
+    --pico-form-element-spacing-horizontal: 0.7rem;
+    --pico-nav-element-spacing-vertical: 0.45rem;
+    --pico-nav-element-spacing-horizontal: 0.55rem;
+
+    --admin-warn: #a16207;
+    --admin-warn-bg: rgba(202, 138, 4, 0.16);
+    --admin-danger: #dc2626;
+    --admin-shell: 1400px;
+
+    /* Pico ships fractional rgb() channels here, which rasterize differently on
+       the canvas than on an element box. Pin whole values. */
+    --pico-background-color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --admin-warn: #fbbf24;
+        --admin-warn-bg: rgba(251, 191, 36, 0.15);
+        --admin-danger: #e5484d;
+        --pico-background-color: #13171f;
+    }
+}
+
+html {
+    font-size: 100%;
+}
+
+html,
+body {
+    background-color: var(--pico-background-color);
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+body > main {
+    flex: 1 0 auto;
+}
+
+h1 {
+    --pico-font-size: 1.4rem;
+    --pico-typography-spacing-top: 0;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+}
+
+h2 {
+    --pico-font-size: 1.15rem;
+    --pico-typography-spacing-top: 1.25rem;
+}
+
+h3 {
+    --pico-font-size: 1rem;
+}
+
+.shell {
+    max-width: var(--admin-shell);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+}
+
+body > header {
+    border-bottom: 1px solid var(--pico-muted-border-color);
+    padding-block: 0.45rem;
+    margin-bottom: 0;
+}
+
+body > header nav {
+    font-size: 0.875rem;
+}
+
+body > header nav strong {
+    margin-inline-end: 0.75rem;
+}
+
+body > header nav [role="button"] {
+    padding: 0.25rem 0.7rem;
+    font-size: 0.8125rem;
+}
+
+main {
+    padding-block: 1.25rem;
+}
+
+nav[aria-label="breadcrumb"] {
+    font-size: 0.8125rem;
+    margin-bottom: 0.5rem;
+}
+
+.flash {
+    margin-bottom: 0.75rem;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.875rem;
+}
+
+.flash-success {
+    border-left: 4px solid var(--pico-ins-color);
+}
+
+.flash-danger {
+    border-left: 4px solid var(--pico-del-color);
+}
+
+.list-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.stat-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+}
+
+.stat-card {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: 999px;
+    text-decoration: none;
+    color: inherit;
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+.stat-card:hover,
+.stat-card.is-active {
+    border-color: var(--pico-primary);
+    background: var(--pico-code-background-color);
+}
+
+.stat-card .stat-value {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-card .stat-label {
+    color: var(--pico-muted-color);
+}
+
+.filter-search {
+    margin: 0 0 0 auto;
+}
+
+.filter-search input {
+    width: 16rem;
+    max-width: 100%;
+    margin: 0;
+    padding-block: 0.25rem;
+    font-size: 0.8125rem;
+    height: 1.9rem;
+    border-radius: 999px;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--pico-muted-color);
+}
+
+.toolbar p {
+    margin: 0;
+}
+
+.toolbar-count {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--pico-muted-color);
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--pico-border-radius);
+}
+
+.table-wrap table {
+    width: 100%;
+    margin-bottom: 0;
+    font-size: 0.8125rem;
+}
+
+/* Fixed-content columns shrink to their text so the name, email and wallet
+   columns absorb the remaining width instead of the table ending early. */
+.col-fit {
+    width: 1%;
+}
+
+table th,
+table td {
+    padding: 0.45rem 0.7rem;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+table th {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--pico-muted-color);
+}
+
+table th a {
+    color: inherit;
+    text-decoration: none;
+}
+
+table th a:hover {
+    color: var(--pico-primary);
+}
+
+.table-wrap td a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.table-wrap td a:hover {
+    color: var(--pico-primary);
+}
+
+table th[aria-sort] a {
+    color: var(--pico-primary);
+}
+
+.table-wrap thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--pico-background-color);
+}
+
+/* rem, not em: inside the 0.8125rem table these would otherwise compound. */
+.mono {
+    font-family: var(--pico-font-family-monospace);
+    font-size: 0.75rem;
+}
+
+.mono-id {
+    font-family: var(--pico-font-family-monospace);
+    font-size: 0.75rem;
+    display: inline-block;
+    min-width: 12ch;
+}
+
+.id-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.copy-btn {
+    --pico-background-color: transparent;
+    --pico-border-color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.3rem;
+    height: 1.3rem;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+    border-radius: var(--pico-border-radius);
+    color: var(--pico-muted-color);
+    opacity: 0.7;
+}
+
+.copy-btn:hover {
+    color: var(--pico-primary);
+    opacity: 1;
+}
+
+.copy-btn .i-done,
+.copy-btn.is-copied .i-copy {
+    display: none;
+}
+
+.copy-btn.is-copied .i-done {
+    display: block;
+}
+
+.copy-btn.is-copied {
+    color: var(--pico-ins-color);
+    opacity: 1;
+}
+
+.table-wrap td code {
+    padding: 0.05rem 0.3rem;
+}
+
+.table-wrap td small {
+    font-size: 0.75rem;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    white-space: nowrap;
+    line-height: 1.5;
+}
+
+.badge-success {
+    background: color-mix(in srgb, var(--pico-ins-color) 16%, transparent);
+    color: var(--pico-ins-color);
+}
+
+.badge-warning {
+    background: var(--admin-warn-bg);
+    color: var(--admin-warn);
+}
+
+.badge-danger {
+    background: color-mix(in srgb, var(--pico-del-color) 16%, transparent);
+    color: var(--pico-del-color);
+}
+
+.badge-muted {
+    background: var(--pico-code-background-color);
+    color: var(--pico-muted-color);
+}
+
+.quota-cell {
+    min-width: 9rem;
+}
+
+.quota-cell small {
+    display: block;
+    white-space: nowrap;
+    line-height: 1.3;
+}
+
+.quota-cell progress {
+    display: block;
+    width: 100%;
+    max-width: 8rem;
+    height: 0.25rem;
+    margin: 0.15rem 0 0;
+}
+
+progress.quota-warn {
+    --pico-progress-color: var(--admin-warn);
+}
+
+progress.quota-crit {
+    --pico-progress-color: var(--pico-del-color);
+}
+
+details.pending {
+    margin: 0.25rem 0 0;
+    font-size: 0.75rem;
+}
+
+details.pending summary {
+    font-size: 0.75rem;
+    color: var(--pico-muted-color);
+}
+
+details.pending table {
+    font-size: 0.75rem;
+    margin-top: 0.35rem;
+}
+
+.form-narrow {
+    max-width: 30rem;
+}
+
+.form-compact,
+.form-narrow {
+    --pico-form-element-spacing-vertical: 0.3rem;
+    --pico-form-element-spacing-horizontal: 0.5rem;
+}
+
+.form-compact :is(input, select, textarea),
+.form-narrow :is(input, select, textarea) {
+    font-size: 0.8125rem;
+    margin-bottom: 0.5rem;
+}
+
+.form-compact label,
+.form-narrow label {
+    font-size: 0.75rem;
+    margin-bottom: 0.1rem;
+    color: var(--pico-muted-color);
+}
+
+.form-compact small,
+.form-narrow small {
+    display: block;
+    margin: -0.25rem 0 0.6rem;
+    font-size: 0.7rem;
+}
+
+.form-compact input[type="number"],
+.form-narrow input[type="number"] {
+    max-width: 12rem;
+}
+
+.form-compact fieldset,
+.form-narrow fieldset {
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+}
+
+.form-compact legend,
+.form-narrow legend {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--pico-muted-color);
+    padding: 0;
+    margin-bottom: 0.4rem;
+}
+
+/* Two controls side by side inside a pane. */
+.field-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+}
+
+.field-row > .field {
+    flex: 1 1 10rem;
+    min-width: 0;
+}
+
+.field-row :is(input, select),
+.field-row input[type="number"] {
+    width: 100%;
+    max-width: none;
+}
+
+.pane-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 2rem;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .pane-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.button-row a,
+.button-row button {
+    width: auto;
+    margin-bottom: 0;
+}
+
+.button-row :is(a[role="button"], button),
+.btn-danger {
+    padding: 0.25rem 0.7rem;
+    font-size: 0.8125rem;
+}
+
+.secret-box {
+    font-family: var(--pico-font-family-monospace);
+    font-size: 0.95rem;
+    word-break: break-all;
+    padding: 0.6rem 0.75rem;
+    background: var(--pico-code-background-color);
+    border-radius: var(--pico-border-radius);
+}
+
+.key-list {
+    max-height: 16rem;
+    overflow-y: auto;
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--pico-border-radius);
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8125rem;
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+}
+
+.checkbox-row label {
+    margin: 0;
+}
+
+.pagination {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-top: 0.75rem;
+    font-size: 0.8125rem;
+}
+
+body > footer {
+    border-top: 1px solid var(--pico-muted-border-color);
+    padding-block: 0.65rem;
+}
+
+.tz-note {
+    color: var(--pico-muted-color);
+    font-size: 0.75rem;
+    margin: 0;
+}
+
+.tz-btn {
+    --pico-background-color: transparent;
+    width: auto;
+    margin: 0;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.75rem;
+    border-color: transparent;
+}
+
+.tz-btn.is-active {
+    border-color: var(--pico-primary);
+    color: var(--pico-primary);
+}
+
+.muted {
+    color: var(--pico-muted-color);
+    font-size: 0.875rem;
+}
+
+.usage-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 0.35rem 0;
+    text-align: right;
+}
+
+.usage-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+}
+
+.usage-stat + .usage-stat {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--pico-muted-border-color);
+}
+
+.usage-stat .usage-label {
+    color: var(--pico-muted-color);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-weight: 600;
+}
+
+.usage-stat .usage-value {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.quota-meter {
+    display: block;
+    width: 100%;
+    height: 0.2rem;
+    margin: 0 0 1.25rem;
+}
+
+/* The pending-changes block sits under the CORS form in the right pane. */
+.pane-grid > div > .form-compact + fieldset {
+    margin-top: 1rem;
+}
+
+/* No heading here, so a rule separates the chart from the forms above it. */
+.usage-section {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--pico-muted-border-color);
+}
+
+.usage-section h2 {
+    --pico-typography-spacing-top: 0;
+    margin-bottom: 0.65rem;
+}
+
+.wallet-section {
+    margin-top: 1.75rem;
+}
+
+.wallet-section h2 {
+    --pico-typography-spacing-top: 0;
+    margin-bottom: 0.65rem;
+}
+
+.tx-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.tx-list li {
+    margin: 0;
+    padding: 0.35rem 0;
+}
+
+.tx-list li + li {
+    border-top: 1px solid var(--pico-muted-border-color);
+}
+
+.usage-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.usage-range {
+    margin-left: auto;
+}
+
+/* Pico stretches [role=group] to 100% and flexes its children; keep this one
+   sized to its labels. */
+.segmented {
+    display: inline-flex;
+    width: auto;
+    margin-bottom: 0;
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: 999px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+.segmented > a {
+    flex: 0 0 auto;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.segmented a {
+    padding: 0.2rem 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    text-decoration: none;
+    color: var(--pico-muted-color);
+}
+
+.segmented a + a {
+    border-left: 1px solid var(--pico-muted-border-color);
+}
+
+.segmented a:hover {
+    color: var(--pico-primary);
+}
+
+.segmented a.is-active {
+    background: var(--pico-primary);
+    color: var(--pico-primary-inverse);
+    font-weight: 600;
+}
+
+.segmented-sm a {
+    padding: 0.2rem 0.55rem;
+    font-size: 0.75rem;
+}
+
+.bar-chart-scroll {
+    max-height: 22rem;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.bar-row {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr) 5rem;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 0.8125rem;
+    margin-bottom: 0.2rem;
+}
+
+.bar-label {
+    font-family: var(--pico-font-family-monospace);
+    font-size: 0.75rem;
+    color: var(--pico-muted-color);
+}
+
+.bar-count {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.bar-track {
+    display: block;
+    height: 0.45rem;
+    background: var(--pico-code-background-color);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    display: block;
+    height: 100%;
+    min-width: 1px;
+    background: var(--pico-primary);
+    border-radius: 99px;
+}
+
+.danger-zone {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--pico-muted-border-color);
+}
+
+.btn-danger {
+    --pico-background-color: var(--admin-danger);
+    --pico-border-color: var(--admin-danger);
+    --pico-color: #ffffff;
+    width: auto;
+    margin: 0;
+}
+
+.btn-danger:is(:hover, :active, :focus) {
+    --pico-background-color: color-mix(in srgb, var(--admin-danger) 82%, #000);
+    --pico-border-color: color-mix(in srgb, var(--admin-danger) 82%, #000);
+    --pico-color: #ffffff;
+}
+
+.palette {
+    padding: 0.9rem 1rem;
+    min-width: 16rem;
+}
+
+.palette-title {
+    margin: 0 0 0.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--pico-muted-color);
+}
+
+.palette ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.palette li {
+    margin: 0;
+}
+
+.palette a,
+.palette button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.35rem 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    text-decoration: none;
+}
+
+.palette-hint {
+    margin: 0.5rem 0 0;
+    font-size: 0.75rem;
+    color: var(--pico-muted-color);
+}
+
+.object-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.object-identity {
+    min-width: 0;
+}
+
+.object-identity p {
+    margin-bottom: 0;
+}
+
+.object-header .id-cell {
+    flex-wrap: wrap;
+}

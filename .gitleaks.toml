@@ -1,0 +1,51 @@
+title = "TAOApp secret scanning"
+
+[extend]
+useDefault = true
+
+# Keep all default secret detectors. These exceptions apply only to the generic
+# API-key rule, which also matches the word "coldkey" in public chain addresses.
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Public SS58 coldkey account addresses and address-shaped test fixtures"
+regexTarget = "match"
+regexes = [
+    '''(?i)^[a-z0-9_]*coldkey[a-z0-9_]*["']?\s*[:=]\s*["']5[1-9A-HJ-NP-Za-km-z]{47}["']$''',
+]
+
+[[rules.allowlists]]
+description = "Public hexadecimal account identifier in a chain-data test fixture"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^0x0cce92e20d769181b3f603ee1db197a49bfc4335f0cf23afdfc089da39dd9cc4$''']
+paths = ['''(^|/)tests/etl/test_updater_allocation\.py$''']
+
+[[rules.allowlists]]
+description = "Public hexadecimal account identifier in a chain-data test fixture"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^0x793a0e00e7a3243a7c352fdc317d1afe1dce786c0573c2d6c73415c4f69117d0$''']
+paths = ['''(^|/)tests/notifications/fixtures/blocks/9469945\.json$''']
+
+[[rules.allowlists]]
+description = "Invalid-address test input"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^invalid\-coldkey\-123$''']
+paths = ['''(^|/)frontend/cypress/e2e/portfolio\-url\-restructure\.cy\.ts$''']
+
+[[rules.allowlists]]
+description = "Transaction format documentation identifier"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^amount=AMOUNT_TAO$''']
+paths = ['''(^|/)frontend/components/SubnetSwap\.tsx$''']
+
+[[rules.allowlists]]
+description = "Explorer column field name"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^buy_volume_tao_1d$''']
+paths = ['''(^|/)frontend/components/explorer/utils/constants\.tsx$''']

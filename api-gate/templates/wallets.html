@@ -1,0 +1,38 @@
+{{define "content"}}
+<div class="list-controls">
+    <p class="toolbar-count">{{len .Data.Wallets}} wallets{{if .Data.Q}} · <a href="/wallets">Clear</a>{{end}}</p>
+    <form class="filter-search" method="GET" action="/wallets" data-live-search>
+        <input type="search" name="q" value="{{.Data.Q}}" placeholder="Search" aria-label="Search wallets" autofocus>
+    </form>
+</div>
+
+{{if .Data.Wallets}}
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Wallet address</th>
+                <th class="col-fit">API keys</th>
+                <th class="col-fit">Transactions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Data.Wallets}}
+            <tr>
+                <td>
+                    <span class="id-cell">
+                        <a class="mono" href="/wallets/{{.Address}}">{{.Address}}</a>
+                        {{template "copybtn" .Address}}
+                    </span>
+                </td>
+                <td class="col-fit">{{len .KeyIDs}}</td>
+                <td class="col-fit">{{len .TxHashes}}</td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+</div>
+{{else}}
+<p>No wallets found.{{if .Data.Q}} <a href="/wallets">Clear</a>{{end}}</p>
+{{end}}
+{{end}}

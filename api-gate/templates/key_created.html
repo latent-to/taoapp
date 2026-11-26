@@ -1,0 +1,32 @@
+{{define "content"}}
+<h1>{{if .Data.Regenerated}}API key regenerated{{else}}API key created{{end}}</h1>
+<article>
+    <p><strong>This secret is shown once.</strong> Copy it now and store it securely.</p>
+    <p class="secret-box" id="api-key-secret">{{.Data.Key}}</p>
+    <div class="button-row">
+        <button type="button" data-copy="{{.Data.Key}}" data-autofocus-copy>Copy key</button>
+        <button type="button" class="secondary" data-copy="curl -H 'X-API-Key: {{.Data.Key}}' https://api.tao.app/">Copy curl</button>
+    </div>
+    <p>Send the key with header:</p>
+    <pre><code>X-API-Key: {{.Data.Key}}</code></pre>
+    <pre><code>curl -H 'X-API-Key: {{.Data.Key}}' https://api.tao.app/</code></pre>
+</article>
+
+<h2>Key details</h2>
+<ul>
+    <li><strong>Key ID:</strong> <span class="mono">{{.Data.KeyID}}</span></li>
+    <li><strong>Name:</strong> {{.Data.Name}}</li>
+    <li><strong>Email:</strong> {{.Data.Email}}</li>
+    <li><strong>Status:</strong> {{.Data.Status}}</li>
+    <li><strong>Rate limit:</strong> {{.Data.RateLimit}} requests per minute</li>
+    <li><strong>Monthly quota:</strong> {{if gt .Data.MonthlyQuota 0}}{{.Data.MonthlyQuota}} requests{{else}}Unlimited{{end}}</li>
+    <li><strong>Tier:</strong> {{if .Data.Tier}}{{.Data.Tier}}{{else}}free{{end}}</li>
+    <li><strong>Created:</strong> <time datetime="{{rfc3339 .Data.KeyCreatedAt}}">{{.Data.KeyCreatedAt.UTC.Format "2006-01-02 15:04"}}</time></li>
+    <li><strong>Billing cycle:</strong> every 30 days from creation</li>
+    {{if not .Data.ExpiryDate.IsZero}}
+    <li><strong>Expires:</strong> <time datetime="{{rfc3339 .Data.ExpiryDate}}">{{.Data.ExpiryDate.UTC.Format "2006-01-02 15:04"}}</time></li>
+    {{end}}
+</ul>
+
+<p><a href="{{.ReturnTo}}" role="button">I've stored this</a></p>
+{{end}}

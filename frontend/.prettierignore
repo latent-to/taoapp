@@ -1,0 +1,31 @@
+# Build outputs
+.next/
+node_modules/
+out/
+build/
+
+# Package files
+package-lock.json
+yarn.lock
+
+# Generated files
+next-env.d.ts
+public/sw.js
+public/workbox-*.js
+public/worker-*.js
+public/fallback-*.js
+runner-results/
+
+# Cache
+.eslintcache
+tsconfig.tsbuildinfo
+
+# not ours
+public/static
+cypress
+.pnp.cjs
+.pnp.loader.mjs
+.yarn/
+
+# Generated deflate dictionary (one very long string constant)
+lib/subnet-identity/dictionary.v1.ts

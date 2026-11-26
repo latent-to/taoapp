@@ -1,0 +1,11 @@
+graph TB
+  subgraph etl["Written by etl/python/inserter_social_analytics.py"]
+    discord_digests[(social.discord_digests)]
+    x_posts[(social.x_posts)]
+  end
+
+  subgraph archive["Archive, no longer written"]
+    ai_analysis_results[(social.ai_analysis_results)]
+  end
+
+  subnet_channels[(social.subnet_channels)]

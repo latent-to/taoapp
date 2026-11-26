@@ -1,0 +1,4 @@
+# Only needed for running tests
+
+pytest
+pytest-asyncio

@@ -1,0 +1,82 @@
+{{define "content"}}
+<div class="object-header">
+    <div class="object-identity">
+        <p class="id-cell">
+            <span class="mono" title="{{.Data.Address}}">{{.Data.Address}}</span>
+            {{template "copybtn" .Data.Address}}
+            <span class="muted">{{len .Data.Keys}} keys · {{len .Data.TxHashes}} transactions</span>
+        </p>
+    </div>
+</div>
+
+<section class="wallet-section">
+    <h2>API keys</h2>
+    {{if .Data.Keys}}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-fit">Key ID</th>
+                    <th>Name</th>
+                    <th class="col-fit">Tier</th>
+                    <th class="col-fit">Status</th>
+                    <th class="col-fit">Created</th>
+                    <th class="col-fit">Expires</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{range .Data.Keys}}
+                <tr>
+                    <td class="col-fit">
+                        <span class="id-cell">
+                            <a class="mono-id" href="/keys/{{.KeyID}}/edit?return_to={{queryEscape $.ReturnTo}}" title="{{.KeyID}}">{{displayKeyID .KeyID}}</a>
+                            {{template "copybtn" .KeyID}}
+                        </span>
+                    </td>
+                    <td>{{if .Name}}<a href="/keys/{{.KeyID}}/edit?return_to={{queryEscape $.ReturnTo}}">{{.Name}}</a>{{else}}—{{end}}</td>
+                    <td class="col-fit">{{if .Tier}}<span class="badge badge-muted">{{.Tier}}</span>{{else}}—{{end}}</td>
+                    <td class="col-fit">
+                        {{if eq (health .Status .ExpiryDate) "active"}}
+                        <span class="badge badge-success">Active</span>
+                        {{else if eq (health .Status .ExpiryDate) "expired"}}
+                        <span class="badge badge-danger">Expired</span>
+                        {{else}}
+                        <span class="badge badge-danger">Inactive</span>
+                        {{end}}
+                    </td>
+                    <td class="col-fit">{{if not .KeyCreatedAt.IsZero}}<time datetime="{{rfc3339 .KeyCreatedAt}}" data-date-only="1">{{.KeyCreatedAt.UTC.Format "2006-01-02"}}</time>{{end}}</td>
+                    <td class="col-fit">
+                        {{if .ExpiryDate.IsZero}}
+                        —
+                        {{else}}
+                        <time datetime="{{rfc3339 .ExpiryDate}}" data-date-only="1">{{.ExpiryDate.UTC.Format "2006-01-02"}}</time>
+                        {{end}}
+                    </td>
+                </tr>
+                {{end}}
+            </tbody>
+        </table>
+    </div>
+    {{else}}
+    <p>No API keys found for this wallet.</p>
+    {{end}}
+</section>
+
+<section class="wallet-section">
+    <h2>Transactions</h2>
+    {{if .Data.TxHashes}}
+    <ul class="tx-list">
+        {{range .Data.TxHashes}}
+        <li>
+            <span class="id-cell">
+                <span class="mono">{{.}}</span>
+                {{template "copybtn" .}}
+            </span>
+        </li>
+        {{end}}
+    </ul>
+    {{else}}
+    <p>No transactions found for this wallet.</p>
+    {{end}}
+</section>
+{{end}}

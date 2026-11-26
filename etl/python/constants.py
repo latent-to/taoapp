@@ -1,0 +1,10 @@
+import os
+
+ARCHIVE_ENDPOINT = os.getenv("ARCHIVE_ENDPOINT", "wss://archive.sub.latent.to")
+RPC_ENDPOINT = os.getenv("RPC_ENDPOINT", "wss://lite.sub.latent.to:443")
+
+RAO_PER_TAO = 1e9
+U16_MAX = 65535
+U64_MAX = 18446744073709551615
+GLOBAL_MAX_SUBNET_COUNT = 4096
+ROOT_TAO_STAKE_WEIGHT = 0.18

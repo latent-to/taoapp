@@ -1,0 +1,19 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.12.9
+    hooks:
+      - id: ruff-format
+        name: ruff-format
+        files: ^(api/|etl/python/|mcps/|clickhouse/|notifications/|tests/notifications/)
+      - id: ruff-check
+        name: ruff-check
+        files: ^(api/|etl/python/|mcps/|clickhouse/|notifications/|tests/notifications/)
+        args: [ --fix ]
+
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier (frontend)
+        entry: bash -c 'cd frontend && corepack yarn exec prettier --check .'
+        language: system
+        files: ^frontend/.*\.(ts|tsx|js|jsx|json|css|md)$

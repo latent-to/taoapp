@@ -1,0 +1,14 @@
+graph LR
+  runtime_versions[(raw.runtime_versions)]
+  runtime_errors[(raw.runtime_errors)]
+
+  updater_runtime_version[etl: updater_runtime_version]
+  runtime_errors_etl[etl: runtime_errors_etl]
+  archive_metadata[chain: archive metadata per spec]
+  runtime_errors_api[API: /chain/runtime-errors?block=N]
+
+  updater_runtime_version --> runtime_versions
+  runtime_versions --> runtime_errors_etl
+  archive_metadata --> runtime_errors_etl --> runtime_errors
+  runtime_versions --> runtime_errors_api
+  runtime_errors --> runtime_errors_api

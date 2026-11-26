@@ -1,0 +1,16 @@
+flowchart LR
+    suggestions[("default.address_label_suggestions<br/>id UUID<br/>address String<br/>label String<br/>source_url String<br/>notes String<br/>submitted_by String<br/>status Enum8 pending/approved/rejected<br/>reviewed_by String<br/>created_at DateTime64(3)<br/>updated_at DateTime64(3)<br/>SharedReplacingMergeTree(updated_at), ORDER BY id")]
+    labels[("default.labelled_accounts<br/>address String<br/>label String<br/>kind LowCardinality(String)<br/>slug String<br/>url String<br/>added_by String<br/>created_at DateTime<br/>updated_at DateTime<br/>SharedReplacingMergeTree, ORDER BY address")]
+    screener[("serving.subnet_screener<br/>netuid, subnet_name<br/>owner_coldkey, owner_hotkey")]
+    ck_identity[("raw.coldkey_identity<br/>coldkey String<br/>name String<br/>image String")]
+    hk_identity[("raw.validator_identity<br/>hotkey String<br/>name String<br/>image String")]
+    mv{{"serving.account_labels_mv<br/>REFRESH EVERY 10 MINUTE<br/>UNION ALL, LIMIT 1 BY address on priority"}}
+    account_labels[("serving.account_labels<br/>address String<br/>label String<br/>kind LowCardinality(String)<br/>slug String<br/>image String<br/>url String<br/>source LowCardinality(String)<br/>netuid Int16<br/>priority UInt8<br/>SharedMergeTree, ORDER BY address")]
+    suggestions -->|Manual review and approved insert| labels
+    labels -->|priority 1 curated| mv
+    screener -->|priority 2 subnet_owner| mv
+    ck_identity -->|priority 3 coldkey_identity| mv
+    hk_identity -->|priority 4 validator_identity| mv
+    mv --> account_labels
+    account_labels --> api["GET /address/labels, /address/labels/search"]
+    api --> display[AddressDisplay / AddressNameTag / command palette / network map]

@@ -1,0 +1,15 @@
+asyncpg==0.32.0
+pgqueuer[asyncpg]==1.6.0
+fastapi==0.115.8
+uvicorn==0.34.0
+pydantic==2.10.6
+httpx==0.28.1
+aio-substrate-interface==3.2.2
+cyscale==0.8.0
+prometheus-client==0.22.1
+prometheus-fastapi-instrumentator==7.1.0
+uvloop==0.22.1
+cbor2==6.2.1
+cryptography==50.0.2
+google-auth==2.62.1
+requests==2.34.2

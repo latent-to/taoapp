@@ -1,0 +1,20 @@
+graph TB
+  subgraph sources["Sources"]
+    stake_info[default.stake_info]
+    balance[default.balance]
+    subnet_screener[serving.subnet_screener]
+    tao_coin_metrics[serving.tao_coin_metrics]
+  end
+
+  mv_stake_info_hourly[/default.mv_stake_info_hourly/]
+  mv_balance_hourly[/default.mv_balance_hourly/]
+  unified_stakes_hourly[serving.unified_stakes_hourly]
+
+  stake_info --> mv_stake_info_hourly
+  subnet_screener --> mv_stake_info_hourly
+  tao_coin_metrics --> mv_stake_info_hourly
+  mv_stake_info_hourly --> unified_stakes_hourly
+
+  balance --> mv_balance_hourly
+  tao_coin_metrics --> mv_balance_hourly
+  mv_balance_hourly --> unified_stakes_hourly

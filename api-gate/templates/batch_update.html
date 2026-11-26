@@ -1,0 +1,31 @@
+{{define "content"}}
+<p class="muted">Update monthly quota and/or rate limit for every key on a tier. Only checked fields are written.</p>
+
+<form class="form-narrow" action="/batch-update" method="POST">
+    <label for="tier">Tier</label>
+    <select name="tier" id="tier" required>
+        <option value="">Select tier</option>
+        <option value="free">Free</option>
+        <option value="standard">Standard</option>
+        <option value="premium">Premium</option>
+    </select>
+
+    <div class="checkbox-row">
+        <input type="checkbox" id="update_quota" name="update_quota" value="true">
+        <label for="update_quota">Update monthly quota</label>
+    </div>
+    <label for="monthly_quota">New monthly quota (0 for unlimited)</label>
+    <input type="number" name="monthly_quota" id="monthly_quota" min="0">
+
+    <div class="checkbox-row">
+        <input type="checkbox" id="update_rate_limit" name="update_rate_limit" value="true">
+        <label for="update_rate_limit">Update rate limit</label>
+    </div>
+    <label for="rate_limit">New rate limit (requests per minute)</label>
+    <input type="number" name="rate_limit" id="rate_limit" min="1">
+
+    <div class="button-row">
+        <button type="submit">Preview changes</button>
+    </div>
+</form>
+{{end}}
