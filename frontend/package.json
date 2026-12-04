@@ -127,7 +127,7 @@
         "engine.io-client/ws": "^8.21.3",
         "@opentelemetry/core": "^2.10.0",
         "abitype": "^1.2.3",
-        "dompurify": "^3.4.17",
+        "dompurify": "^3.5.0",
         "fast-uri": "^3.1.9",
         "jayson": "^5.0.0",
         "axios": "^1.20.0",
