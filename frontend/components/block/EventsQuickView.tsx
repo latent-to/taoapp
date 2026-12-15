@@ -186,9 +186,9 @@ export function EventsQuickView({ blockNumber, extrinsicIndex, cacheRef }: Event
             className="h-auto p-1 text-xs"
         >
             {copiedField === field ? (
-                <FiCheck className="h-3 w-3 text-green-500" />
+                <FiCheck className="size-icon-md text-up" />
             ) : (
-                <FiCopy className="h-3 w-3" />
+                <FiCopy className="size-icon-md" />
             )}
             <span className="sr-only">Copy {label}</span>
         </Button>
@@ -205,7 +205,7 @@ export function EventsQuickView({ blockNumber, extrinsicIndex, cacheRef }: Event
     if (error) {
         return (
             <div className="p-4 text-center">
-                <div className="text-sm text-red-500">{error}</div>
+                <div className="text-down text-sm">{error}</div>
             </div>
         );
     }
@@ -222,11 +222,11 @@ export function EventsQuickView({ blockNumber, extrinsicIndex, cacheRef }: Event
     }
 
     return (
-        <div className="bg-muted/20 w-full border-t">
+        <div className="bg-surface w-full border-t">
             <div className="p-3">
                 <div className="mb-3">
                     <h4 className="flex items-center gap-2 text-sm font-semibold">
-                        <FiLayers className="h-4 w-4" />
+                        <FiLayers className="size-icon-sm" />
                         Events ({events.length})
                     </h4>
                 </div>
@@ -253,7 +253,7 @@ export function EventsQuickView({ blockNumber, extrinsicIndex, cacheRef }: Event
                                                             event.event_name as string
                                                         );
                                                         return (
-                                                            <IconComponent className="h-4 w-4 text-blue-500" />
+                                                            <IconComponent className="size-icon-sm text-brand" />
                                                         );
                                                     })()}
                                                     <span className="px-1.5 py-0.5 text-xs">
@@ -345,11 +345,11 @@ export function EventsQuickView({ blockNumber, extrinsicIndex, cacheRef }: Event
                                 >
                                     <CardContent className="flex h-full min-h-[80px] flex-col items-center justify-center p-3">
                                         <div className="flex flex-col items-center gap-2">
-                                            <div className="bg-primary/10 group-hover:bg-primary/20 rounded-full p-2 transition-colors">
+                                            <div className="bg-foreground/10 group-hover:bg-interactive-hover rounded-full p-2 transition-colors">
                                                 {isNavigating ? (
-                                                    <FiLoader className="text-primary h-4 w-4 animate-spin" />
+                                                    <FiLoader className="size-icon-sm text-foreground animate-spin" />
                                                 ) : (
-                                                    <FiPlus className="text-primary h-4 w-4" />
+                                                    <FiPlus className="size-icon-sm text-foreground" />
                                                 )}
                                             </div>
                                             <div className="text-center">
@@ -362,7 +362,7 @@ export function EventsQuickView({ blockNumber, extrinsicIndex, cacheRef }: Event
                                                         <div className="text-foreground mb-0.5 text-xs font-medium">
                                                             View More
                                                         </div>
-                                                        <div className="text-muted-foreground text-[10px]">
+                                                        <div className="text-muted-foreground text-xs">
                                                             +{events.length - (maxCards - 1)}{' '}
                                                             {events.length - (maxCards - 1) > 1
                                                                 ? 'events'
@@ -659,7 +659,7 @@ function formatEventValue(key: string, value: any): string | React.ReactNode {
             <Link
                 href={`/subnets/${value}`}
                 prefetch={false}
-                className="text-primary inline-flex items-center gap-1 hover:underline"
+                className="text-foreground inline-flex items-center gap-1 hover:underline"
             >
                 <SubnetLogo netuid={value} className="inline-block h-4 w-4" />
                 {value}

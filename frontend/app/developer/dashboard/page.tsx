@@ -98,7 +98,7 @@ export default function DeveloperDashboard() {
     if (authError) {
         return (
             <div className="container flex justify-center py-10">
-                <p className="text-red-500" aria-live="assertive">
+                <p className="text-down" aria-live="assertive">
                     {authError}
                 </p>
             </div>
@@ -113,7 +113,7 @@ export default function DeveloperDashboard() {
 
                     {userAddress && (
                         <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
-                            <div className="h-2 w-2 animate-pulse rounded-full bg-green-500"></div>
+                            <div className="bg-up h-2 w-2 animate-pulse rounded-full"></div>
                             <span className="text-muted-foreground hidden sm:inline">
                                 Connected:{' '}
                             </span>

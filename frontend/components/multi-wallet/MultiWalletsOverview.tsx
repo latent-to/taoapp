@@ -513,7 +513,7 @@ export function MultiWalletsOverview() {
                                             type="monotone"
                                             dataKey={displayInUSD ? 'value_usd' : 'value_tao'}
                                             name="Total"
-                                            stroke="#8884d8"
+                                            stroke="var(--chart-1)"
                                             strokeWidth={2}
                                             dot={false}
                                             isAnimationActive={true}

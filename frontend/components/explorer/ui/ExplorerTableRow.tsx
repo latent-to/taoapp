@@ -111,9 +111,9 @@ function ExplorerTableRowInner({
                                 {inactive && (
                                     <Badge
                                         variant="outline"
-                                        className="ml-2 flex h-5 items-center border-yellow-500/50 bg-yellow-500/20 text-[10px] text-yellow-500"
+                                        className="border-warning/50 bg-warning/20 text-warning ml-2 flex h-5 items-center text-xs"
                                     >
-                                        <FiAlertTriangle className="mr-1 h-3 w-3" />
+                                        <FiAlertTriangle className="size-icon-sm mr-1" />
                                         Inactive
                                     </Badge>
                                 )}

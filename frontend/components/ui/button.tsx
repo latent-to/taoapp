@@ -5,20 +5,18 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-[color,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+    "inline-flex min-h-target-min min-w-target-min items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-[color,background-color,border-color] duration-150 disabled:pointer-events-none disabled:bg-interactive-selected disabled:text-data-muted disabled:opacity-100 [&_svg]:pointer-events-none [&>svg:not([class*='size-'])]:size-icon-md shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
     {
         variants: {
             variant: {
-                default: 'bg-primary text-primary-foreground shadow-xs hover:bg-primary/90',
-                destructive:
-                    'bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40',
-                outline:
-                    'border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground',
-                secondary: 'bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80',
-                ghost: 'hover:bg-accent hover:text-accent-foreground',
-                link: 'text-primary underline-offset-4 hover:underline',
+                default: 'bg-foreground text-background hover:bg-foreground/90',
+                destructive: 'bg-destructive text-background hover:bg-destructive-hover',
+                outline: 'bg-surface hover:bg-interactive-hover hover:text-accent-foreground',
+                secondary: 'bg-secondary text-secondary-foreground hover:bg-interactive-hover',
+                ghost: 'hover:bg-interactive-hover hover:text-accent-foreground',
+                link: 'text-link underline-offset-4 hover:text-link-hover hover:underline',
                 walletAction:
-                    "border-wallet-action/40 hover:border-wallet-action-hover/60 relative border bg-wallet-action/10 text-[#c7cffd] transition-all after:absolute after:inset-x-0 after:-inset-y-1 after:content-[''] hover:bg-wallet-action/20 hover:text-white",
+                    "bg-surface text-foreground hover:bg-interactive-hover relative border after:absolute after:inset-x-0 after:-inset-y-1 after:content-['']",
             },
             size: {
                 default: 'h-9 px-4 py-2 has-[>svg]:px-3',

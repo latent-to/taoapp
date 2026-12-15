@@ -146,9 +146,9 @@ export function AuthCard() {
                     >
                         <AlertTitle>
                             {authStatus.success ? (
-                                <FiCheckCircle className="mr-2 inline" />
+                                <FiCheckCircle className="size-icon-sm mr-2 inline" />
                             ) : (
-                                <FiAlertTriangle className="mr-2 inline" />
+                                <FiAlertTriangle className="size-icon-sm mr-2 inline" />
                             )}
                             {authStatus.success ? 'Success' : 'Error'}
                         </AlertTitle>

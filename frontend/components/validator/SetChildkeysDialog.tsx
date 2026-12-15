@@ -359,14 +359,14 @@ export function SetChildkeysDialog({
                     </div>
 
                     {selectedNetuid !== null && childRows === null && !childLoadFailed && (
-                        <div className="flex items-center gap-2 text-xs text-zinc-400">
-                            <FiLoader className="h-3.5 w-3.5 shrink-0 animate-spin" />
+                        <div className="text-muted-foreground flex items-center gap-2 text-xs">
+                            <FiLoader className="size-icon-sm shrink-0 animate-spin" />
                             <span>Loading current child hotkeys…</span>
                         </div>
                     )}
                     {childLoadFailed && (
-                        <div className="flex items-center gap-2 text-xs text-zinc-400">
-                            <FiAlertCircle className="h-3.5 w-3.5 shrink-0" />
+                        <div className="text-muted-foreground flex items-center gap-2 text-xs">
+                            <FiAlertCircle className="size-icon-sm shrink-0" />
                             <span>
                                 Could not load the current child set.{' '}
                                 <button
@@ -386,7 +386,7 @@ export function SetChildkeysDialog({
                     )}
 
                     {childRows !== null && pendingInfo !== null && (
-                        <div className="flex items-start gap-2 rounded-lg border border-yellow-500/20 bg-yellow-500/10 px-3 py-2 text-yellow-500 sm:gap-3 sm:px-4 sm:py-3">
+                        <div className="border-warning/20 bg-warning/10 text-warning flex items-start gap-2 rounded-lg border px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
                             <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                             <span className="text-xs break-words sm:text-sm">
                                 A previous update is still pending and applies around block{' '}
@@ -420,7 +420,7 @@ export function SetChildkeysDialog({
                                 </span>
                             </div>
                             {childRows.length === 0 && (
-                                <p className="text-xs text-zinc-500">
+                                <p className="text-muted-foreground text-xs">
                                     No child hotkeys. Add one below, or submit an empty list to
                                     clear existing children.
                                 </p>
@@ -487,7 +487,7 @@ export function SetChildkeysDialog({
                         </div>
                     )}
 
-                    <div className="bg-muted/30 border-border space-y-1 rounded-md border px-3 py-2 text-xs text-zinc-400">
+                    <div className="bg-surface text-muted-foreground space-y-1 rounded-md border px-3 py-2 text-xs">
                         <p>
                             • Changes take effect after a chain-enforced cooldown, and successive
                             updates are rate-limited.
@@ -501,7 +501,7 @@ export function SetChildkeysDialog({
 
                     {error && (
                         <div className="bg-destructive/10 text-destructive border-destructive/20 flex items-start gap-2 rounded-lg border px-3 py-2 sm:items-center sm:gap-3 sm:px-4 sm:py-3">
-                            <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0 sm:h-5 sm:w-5" />
+                            <FiAlertCircle className="size-icon-sm sm:size-icon-lg mt-0.5 shrink-0 sm:mt-0" />
                             <span className="text-xs break-words sm:text-sm">{error}</span>
                         </div>
                     )}
@@ -548,9 +548,9 @@ export function SetChildkeysDialog({
                             {isSubmitting ? (
                                 <>
                                     {txStatus === 'finalized' ? (
-                                        <FiCheckCircle className="mr-2 h-4 w-4" />
+                                        <FiCheckCircle className="size-icon-md mr-2" />
                                     ) : (
-                                        <FiLoader className="mr-2 h-4 w-4 animate-spin" />
+                                        <FiLoader className="size-icon-md mr-2 animate-spin" />
                                     )}
                                     {txStatus === 'signing' && 'Signing...'}
                                     {txStatus === 'broadcasting' && 'Broadcasting...'}

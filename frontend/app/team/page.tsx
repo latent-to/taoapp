@@ -15,8 +15,8 @@ export default function TeamPage() {
         <div className="py-6">
             {/* Header */}
             <div className="mb-8 flex items-start gap-4">
-                <div className="bg-primary/10 flex h-12 w-12 shrink-0 items-center justify-center rounded-lg">
-                    <FiUsers className="text-primary h-6 w-6" />
+                <div className="bg-foreground/10 flex h-12 w-12 shrink-0 items-center justify-center rounded-lg">
+                    <FiUsers className="size-icon-xl text-foreground" />
                 </div>
                 <div>
                     <h2 className="text-foreground text-xl font-bold tracking-tight">

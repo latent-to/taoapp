@@ -234,7 +234,7 @@ export function ColdkeyIdentityTool() {
                             </Button>
                         </div>
                     </div>
-                    <div className="space-y-1.5">
+                    <div className="max-w-form space-y-1.5">
                         <Label htmlFor="coldkey-address" className="text-xs font-medium">
                             Address
                         </Label>
@@ -250,7 +250,7 @@ export function ColdkeyIdentityTool() {
                             disabled={busy}
                         />
                         {coldkey && !coldkeyValid && (
-                            <p className="text-xs text-red-500">Not a valid SS58 address.</p>
+                            <p className="text-destructive text-xs">Not a valid SS58 address.</p>
                         )}
                     </div>
                     {!isConnected && (
@@ -260,8 +260,8 @@ export function ColdkeyIdentityTool() {
                         </p>
                     )}
                     {chainLoad === 'error' && (
-                        <p className="flex items-center gap-1 text-xs text-amber-500">
-                            <FiAlertTriangle className="h-3.5 w-3.5" />
+                        <p className="text-warning flex items-center gap-1 text-xs">
+                            <FiAlertTriangle className="size-icon-sm" />
                             Could not read the current identity from chain. The form starts empty;
                             signing would replace the whole identity.
                         </p>
@@ -272,8 +272,8 @@ export function ColdkeyIdentityTool() {
                         </p>
                     )}
                     {hotkeyRegistered === false && (
-                        <p className="flex items-center gap-1 text-xs text-amber-500">
-                            <FiAlertTriangle className="h-3.5 w-3.5" />
+                        <p className="text-warning flex items-center gap-1 text-xs">
+                            <FiAlertTriangle className="size-icon-sm" />
                             None of this coldkey&apos;s hotkeys is registered on a subnet. The chain
                             rejects <code>setIdentity</code> until one is.
                         </p>
@@ -330,14 +330,14 @@ export function ColdkeyIdentityTool() {
                                             </li>
                                         ))}
                                     </ul>
-                                    <p className="text-muted-foreground mt-2 text-[11px]">
+                                    <p className="text-muted-foreground mt-2 text-xs">
                                         The call replaces the whole identity; unchanged fields are
                                         sent as they are.
                                     </p>
                                 </div>
                             )}
                             {fieldErrors.length > 0 && (
-                                <p className="text-xs text-red-500">
+                                <p className="text-destructive text-xs">
                                     Over the chain limit:{' '}
                                     {fieldErrors.map(e => FIELD_LABELS[e.field]).join(', ')}.
                                 </p>
@@ -387,7 +387,7 @@ export function ColdkeyIdentityTool() {
                                         'Signing…'
                                     ) : (
                                         <>
-                                            <FiCheckCircle className="mr-1.5 h-4 w-4" />
+                                            <FiCheckCircle className="size-icon-md mr-1.5" />
                                             Sign with{' '}
                                             {selectedAccount.name ||
                                                 formatAddress(selectedAccount.address)}
@@ -400,7 +400,7 @@ export function ColdkeyIdentityTool() {
                                 </Button>
                             )}
                             {isConnected && selectedAccount && coldkeyValid && !signerIsSubject && (
-                                <p className="text-muted-foreground text-[11px]">
+                                <p className="text-muted-foreground text-xs">
                                     The identity is written for the signing coldkey. Switch the
                                     connected account to {formatAddress(coldkey)} to sign, or export
                                     the call.

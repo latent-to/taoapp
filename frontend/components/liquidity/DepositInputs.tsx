@@ -79,7 +79,7 @@ export function DepositInputs({
                     <div className="flex items-center gap-2">
                         <FiAlertOctagon className="h-5 w-5 text-blue-300" />
                         <div className="text-left">
-                            <div className="text-xs font-semibold text-blue-300">
+                            <div className="text-brand text-xs font-semibold">
                                 Price is below range
                             </div>
                             <div className="text-xs text-blue-400/80">
@@ -91,7 +91,7 @@ export function DepositInputs({
             ) : (
                 <div className="rounded-lg border border-gray-800 bg-gray-900/20 p-2">
                     <div className="mb-1 flex items-center justify-between text-xs">
-                        <label className="font-medium text-gray-400">Deposit TAO</label>
+                        <label className="text-muted-foreground font-medium">Deposit TAO</label>
                         <span className="text-gray-500">MAX: {taoBalance.toFixed(4)}</span>
                     </div>
                     <div className="flex items-center gap-2">
@@ -99,12 +99,12 @@ export function DepositInputs({
                             type="number"
                             value={depositTao}
                             onChange={e => handleTaoChange(e.target.value)}
-                            className="h-9 flex-1 border-gray-700 bg-black/30 text-center font-mono text-sm"
+                            className="border-border bg-sunken/30 h-9 flex-1 text-center text-sm"
                             min={0}
                             max={taoBalance}
                             step={0.01}
                         />
-                        <div className="bg-primary text-primary-foreground flex h-9 w-12 items-center justify-center rounded text-xs font-semibold">
+                        <div className="bg-foreground text-background flex h-9 w-12 items-center justify-center rounded text-xs font-semibold">
                             TAO
                         </div>
                     </div>
@@ -113,16 +113,14 @@ export function DepositInputs({
 
             {/* Deposit subnet token */}
             {alphaDisabled ? (
-                <div className="flex items-center justify-center rounded-lg border border-gray-800 bg-gray-900/20 p-2">
+                <div className="bg-background/20 flex items-center justify-center rounded-lg border p-2">
                     <div className="flex items-center gap-2">
-                        <FiAlertOctagon className="h-5 w-5 text-blue-300" />
+                        <FiAlertOctagon className="size-icon-lg text-brand" />
                         <div className="text-left">
-                            <div className="text-xs font-semibold text-blue-300">
+                            <div className="text-brand text-xs font-semibold">
                                 Price is above range
                             </div>
-                            <div className="text-xs text-blue-400/80">
-                                Position will be 100% TAO
-                            </div>
+                            <div className="text-brand/80 text-xs">Position will be 100% TAO</div>
                         </div>
                     </div>
                 </div>
@@ -159,7 +157,7 @@ export function DepositInputs({
                                             </div>
                                         </div>
                                     }
-                                    icon={<FiUser />}
+                                    icon={<FiUser className="size-icon-sm" />}
                                     iconSize={8}
                                     side="top"
                                     buttonClassName="p-0 h-auto w-auto"
@@ -172,7 +170,7 @@ export function DepositInputs({
                             type="number"
                             value={depositAlpha}
                             onChange={e => handleAlphaChange(e.target.value)}
-                            className="h-9 flex-1 border-gray-700 bg-black/30 text-center font-mono text-sm"
+                            className="border-border bg-sunken/30 h-9 flex-1 text-center text-sm"
                             step={0.01}
                             min={0}
                             max={alphaBalance}

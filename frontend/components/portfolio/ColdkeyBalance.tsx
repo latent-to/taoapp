@@ -106,7 +106,7 @@ const CustomTooltip = ({ active, payload, label, hideValues }: any) => {
 
     return (
         <div className="rounded-lg border border-zinc-700 bg-zinc-900/95 px-3 py-2 text-xs shadow-xl backdrop-blur-sm">
-            <p className="mb-2 text-zinc-400">{formatDateTime(label)}</p>
+            <p className="text-muted-foreground mt-0 mb-2">{formatDateTime(label)}</p>
 
             <div className="mb-2 flex justify-between border-b border-zinc-700 pb-2 font-bold text-white">
                 <span>Total:</span>
@@ -475,7 +475,7 @@ export function ColdkeyBalance() {
                                     !dateRange && 'text-zinc-500'
                                 )}
                             >
-                                <FiCalendar className="mr-2 h-3 w-3" />
+                                <FiCalendar className="text-muted-foreground size-icon-sm" />
                                 {mounted ? formatDateRangeDisplay() : 'Select date range'}
                             </Button>
                         </PopoverTrigger>
@@ -618,7 +618,7 @@ export function ColdkeyBalance() {
                 )}
 
                 {!isLoading && error && (
-                    <div className="flex flex-1 items-center justify-center text-sm text-zinc-500">
+                    <div className="text-muted-foreground flex flex-1 items-center justify-center text-sm">
                         Error loading portfolio
                     </div>
                 )}
@@ -627,7 +627,7 @@ export function ColdkeyBalance() {
                     !error &&
                     filteredChartData.length === 0 &&
                     filteredStackedPortfolioValue.length === 0 && (
-                        <div className="flex flex-1 items-center justify-center text-sm text-zinc-500">
+                        <div className="text-muted-foreground flex flex-1 items-center justify-center text-sm">
                             No data available
                         </div>
                     )}

@@ -69,7 +69,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                                 <summary className="cursor-pointer font-medium">
                                     Error details
                                 </summary>
-                                <pre className="mt-2 overflow-auto rounded bg-black/10 p-2">
+                                <pre className="bg-sunken/10 mt-2 overflow-auto rounded p-2">
                                     {this.state.error.message}
                                 </pre>
                             </details>

@@ -78,7 +78,7 @@ export function NetworkSearchForm({
                                         variant="outline"
                                         className="h-8 w-full justify-start text-left font-normal"
                                     >
-                                        <FiCalendar className="mr-1 h-3 w-3" />
+                                        <FiCalendar className="size-icon-md mr-1" />
                                         <span className="text-xs">
                                             {format(startDate, 'MMM dd')}
                                         </span>
@@ -113,7 +113,7 @@ export function NetworkSearchForm({
                                         variant="outline"
                                         className="h-8 w-full justify-start text-left font-normal"
                                     >
-                                        <FiCalendar className="mr-1 h-3 w-3" />
+                                        <FiCalendar className="size-icon-md mr-1" />
                                         <span className="text-xs">{format(endDate, 'MMM dd')}</span>
                                     </Button>
                                 </PopoverTrigger>
@@ -143,7 +143,7 @@ export function NetworkSearchForm({
                                 className="h-8 px-4"
                                 size="sm"
                             >
-                                <FiSearch className="mr-1 h-3 w-3" />
+                                <FiSearch className="size-icon-md mr-1" />
                                 {isLoading ? 'Loading' : 'Search'}
                             </Button>
                         </div>

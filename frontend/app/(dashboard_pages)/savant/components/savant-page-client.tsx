@@ -208,9 +208,9 @@ export function SavantPageClient({ autoSubmitQuery }: SavantPageClientProps) {
                         }`}
                     >
                         {shareToast.type === 'success' ? (
-                            <FiCheck className="h-4 w-4" />
+                            <FiCheck className="size-icon-sm" />
                         ) : (
-                            <FiX className="h-4 w-4" />
+                            <FiX className="size-icon-sm" />
                         )}
                         <span className="text-sm font-medium">{shareToast.message}</span>
                     </div>
@@ -228,7 +228,7 @@ export function SavantPageClient({ autoSubmitQuery }: SavantPageClientProps) {
                                 className="h-8 w-8 p-0"
                                 title={showSidebar ? 'Hide history' : 'Show history'}
                             >
-                                <FiSidebar className="h-4 w-4" />
+                                <FiSidebar className="size-icon-md" />
                             </Button>
                         )}
                         <h2 className="hidden text-2xl font-bold md:block" suppressHydrationWarning>
@@ -249,9 +249,9 @@ export function SavantPageClient({ autoSubmitQuery }: SavantPageClientProps) {
                                 disabled={isSharing}
                             >
                                 {isSharing ? (
-                                    <FiLoader className="h-4 w-4 animate-spin" />
+                                    <FiLoader className="size-icon-md animate-spin" />
                                 ) : (
-                                    <FiShare2 className="h-4 w-4" />
+                                    <FiShare2 className="size-icon-md" />
                                 )}
                                 <span className="hidden md:inline" suppressHydrationWarning>
                                     {isSharing ? 'Sharing...' : 'Share'}

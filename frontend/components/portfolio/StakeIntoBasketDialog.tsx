@@ -461,7 +461,7 @@ export function StakeIntoBasketDialog({
                                             <button
                                                 type="button"
                                                 onClick={() => setBalanceAttempt(a => a + 1)}
-                                                className="text-blue-400 hover:underline"
+                                                className="text-brand hover:underline"
                                             >
                                                 Retry
                                             </button>
@@ -486,7 +486,7 @@ export function StakeIntoBasketDialog({
                                         <button
                                             type="button"
                                             onClick={() => setFeeAttempt(a => a + 1)}
-                                            className="text-blue-400 hover:underline"
+                                            className="text-brand hover:underline"
                                         >
                                             Retry
                                         </button>
@@ -534,7 +534,7 @@ export function StakeIntoBasketDialog({
                                 ) : (
                                     'Select a validator basket…'
                                 )}
-                                <FiChevronDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                                <FiChevronDown className="size-icon-md ml-2 shrink-0 opacity-50" />
                             </Button>
                         </PopoverTrigger>
                         <PopoverContent
@@ -710,7 +710,7 @@ export function StakeIntoBasketDialog({
                     )}
 
                     {isSuccess && (
-                        <div className="flex items-start gap-2 rounded-lg border border-green-500/20 bg-green-500/10 px-3 py-2 text-green-500 sm:items-center sm:gap-3">
+                        <div className="border-up/20 bg-up/10 text-up flex items-start gap-2 rounded-lg border px-3 py-2 sm:items-center sm:gap-3">
                             <FiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0" />
                             <span className="m-0 text-xs sm:text-sm">
                                 Success! Basket shares purchased.
@@ -759,9 +759,9 @@ export function StakeIntoBasketDialog({
                             {isStaking ? (
                                 <>
                                     {txStatus === 'finalized' ? (
-                                        <FiCheckCircle className="mr-2 h-4 w-4" />
+                                        <FiCheckCircle className="size-icon-md mr-2" />
                                     ) : (
-                                        <FiLoader className="mr-2 h-4 w-4 animate-spin" />
+                                        <FiLoader className="size-icon-md mr-2 animate-spin" />
                                     )}
                                     {txStatus === 'signing' && 'Signing...'}
                                     {txStatus === 'broadcasting' && 'Broadcasting...'}

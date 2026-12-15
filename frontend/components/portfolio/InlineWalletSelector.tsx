@@ -321,7 +321,9 @@ export function InlineWalletSelector() {
                                   (coldkey ? formatAddress(coldkey) : 'Select Wallet')}
                         </span>
                         {coldkey && displayLabel && (
-                            <span className="text-sm sm:inline">({formatAddress(coldkey)})</span>
+                            <span className="text-muted-foreground font-mono text-sm sm:inline">
+                                ({formatAddress(coldkey)})
+                            </span>
                         )}
                         {!isLoadingState && (
                             <FiChevronDown
@@ -371,7 +373,7 @@ export function InlineWalletSelector() {
                                                 </LocalBadge>
                                             )}
                                         </div>
-                                        <span className="text-xs text-zinc-500">
+                                        <span className="text-muted-foreground font-mono text-xs">
                                             {formatAddress(account.address)}
                                         </span>
                                     </div>
@@ -453,7 +455,7 @@ export function InlineWalletSelector() {
                                     {isCopied ? (
                                         <FiCheck className="h-3.5 w-3.5 text-emerald-400" />
                                     ) : (
-                                        <FiCopy className="h-3.5 w-3.5" />
+                                        <FiCopy className="size-icon-md" />
                                     )}
                                 </button>
                             </TooltipTrigger>
@@ -471,7 +473,7 @@ export function InlineWalletSelector() {
                                     {isMapLoading ? (
                                         <FiLoader className="h-3.5 w-3.5 animate-spin" />
                                     ) : (
-                                        <FiGitBranch className="h-3.5 w-3.5" />
+                                        <FiGitBranch className="size-icon-md" />
                                     )}
                                 </Link>
                             </TooltipTrigger>
@@ -489,9 +491,9 @@ export function InlineWalletSelector() {
                                     )}
                                 >
                                     {hideValues ? (
-                                        <FiEyeOff className="h-3.5 w-3.5" />
+                                        <FiEyeOff className="size-icon-md" />
                                     ) : (
-                                        <FiEye className="h-3.5 w-3.5" />
+                                        <FiEye className="size-icon-md" />
                                     )}
                                 </button>
                             </TooltipTrigger>

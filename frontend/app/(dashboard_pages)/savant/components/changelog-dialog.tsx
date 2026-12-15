@@ -40,7 +40,7 @@ export function ChangelogDialog() {
                     {/* Current Version */}
                     <div className="border-b pb-2">
                         <div className="mb-1 flex items-center gap-2">
-                            <span className="rounded bg-yellow-500/10 px-2 py-0.5 text-xs font-semibold text-yellow-500">
+                            <span className="bg-warning/10 text-warning rounded px-2 py-0.5 text-xs font-semibold">
                                 Alpha v0.12 (EXPERIMENTAL)
                             </span>
                         </div>
@@ -139,7 +139,7 @@ export function ChangelogDialog() {
                                     href="https://tao.app/subnets/4"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-primary inline-block break-all hover:underline"
+                                    className="text-foreground inline-block break-all hover:underline"
                                 >
                                     SN4 Targon
                                 </a>{' '}
@@ -148,7 +148,7 @@ export function ChangelogDialog() {
                                     href="https://tao.app/subnets/64"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-primary inline-block break-all hover:underline"
+                                    className="text-foreground inline-block break-all hover:underline"
                                 >
                                     SN64 Chutes
                                 </a>{' '}

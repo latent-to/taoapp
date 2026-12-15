@@ -63,7 +63,7 @@ function CustomTooltip({ active, payload, minPrice, maxPrice }: any) {
 
     return (
         <div className="rounded-lg border border-gray-700 bg-gray-900/95 p-3 shadow-xl backdrop-blur-sm">
-            <div className="mb-2 text-xs text-gray-400">
+            <div className="text-muted-foreground mb-2 text-xs">
                 {date.toLocaleString('en-US', {
                     month: 'short',
                     day: 'numeric',
@@ -72,7 +72,7 @@ function CustomTooltip({ active, payload, minPrice, maxPrice }: any) {
                     minute: '2-digit',
                 })}
             </div>
-            <div className="mb-2 text-sm font-semibold text-white">
+            <div className="text-foreground mb-2 text-sm font-semibold">
                 Price: {decimalFormatter(price, 6)} τ
             </div>
             {rangeStatus && (
@@ -103,7 +103,7 @@ export function LiquidityChart({
     return (
         <div className="rounded-lg border border-gray-800 bg-gray-900/20 p-3">
             <div className="mb-3 flex items-center justify-between">
-                <div className="text-xs font-medium text-gray-300">Price History</div>
+                <div className="text-muted-foreground text-xs font-medium">Price History</div>
                 <div className="flex gap-1.5">
                     {(['3d', '2w', '1m'] as TimeRange[]).map(range => (
                         <Button
@@ -205,11 +205,11 @@ export function LiquidityChart({
                                 onMouseDown={() => onStartDragging('min')}
                             >
                                 {enableDragging && (
-                                    <div className="flex items-center justify-center rounded bg-blue-500/15 p-1 backdrop-blur-sm transition-all hover:bg-blue-500/25">
-                                        <TbArrowsVertical className="h-4 w-4 text-blue-400" />
+                                    <div className="bg-brand/15 hover:bg-brand/25 flex items-center justify-center rounded p-1 transition-all">
+                                        <TbArrowsVertical className="size-icon-sm text-brand" />
                                     </div>
                                 )}
-                                <div className="rounded bg-blue-500/20 px-1.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
+                                <div className="bg-brand/20 text-background rounded px-1.5 py-1 text-xs font-medium">
                                     {decimalFormatter(parseFloat(minPrice), 4)}
                                 </div>
                             </div>
@@ -228,11 +228,11 @@ export function LiquidityChart({
                                 onMouseDown={() => onStartDragging('max')}
                             >
                                 {enableDragging && (
-                                    <div className="flex items-center justify-center rounded bg-purple-500/15 p-1 backdrop-blur-sm transition-all hover:bg-purple-500/25">
-                                        <TbArrowsVertical className="h-4 w-4 text-purple-400" />
+                                    <div className="bg-brand/15 hover:bg-brand/25 flex items-center justify-center rounded p-1 transition-all">
+                                        <TbArrowsVertical className="size-icon-sm text-brand" />
                                     </div>
                                 )}
-                                <div className="rounded bg-purple-500/20 px-1.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
+                                <div className="bg-brand/20 text-background rounded px-1.5 py-1 text-xs font-medium">
                                     {decimalFormatter(parseFloat(maxPrice), 4)}
                                 </div>
                             </div>

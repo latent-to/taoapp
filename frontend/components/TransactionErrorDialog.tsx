@@ -199,8 +199,8 @@ export function TransactionErrorDialog({ isOpen, onClose, orderId }: Transaction
             <Dialog open={isOpen} onOpenChange={handleOpenChange}>
                 <DialogContent className="flex max-h-[90vh] w-full max-w-6xl flex-col">
                     <DialogHeader className="flex-shrink-0">
-                        <DialogTitle className="flex items-center gap-2 text-base font-semibold text-zinc-200">
-                            <FiAlertCircle className="h-4 w-4 text-red-400" />
+                        <DialogTitle className="text-foreground flex items-center gap-2 text-base font-semibold">
+                            <FiAlertCircle className="size-icon-sm text-down" />
                             Error Details
                         </DialogTitle>
                         {orderId && (
@@ -215,7 +215,7 @@ export function TransactionErrorDialog({ isOpen, onClose, orderId }: Transaction
                                         href="https://discord.gg/WJuZU5jbRH"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-blue-400 underline hover:text-blue-300"
+                                        className="text-brand hover:text-brand-hover underline"
                                     >
                                         Discord
                                     </a>{' '}
@@ -224,7 +224,7 @@ export function TransactionErrorDialog({ isOpen, onClose, orderId }: Transaction
                                         href="https://x.com/taoapp_"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-blue-400 underline hover:text-blue-300"
+                                        className="text-brand hover:text-brand-hover underline"
                                     >
                                         X
                                     </a>
@@ -271,7 +271,7 @@ export function TransactionErrorDialog({ isOpen, onClose, orderId }: Transaction
                                             />
                                             <div className="flex items-center gap-1">
                                                 <span>Occurred at:</span>
-                                                <span className="font-mono text-zinc-200">
+                                                <span className="text-foreground">
                                                     {formatTimestamp(error.created_at)}
                                                 </span>
                                             </div>

@@ -335,7 +335,7 @@ export function ProxyAnnouncements({ account }: ProxyAnnouncementsProps) {
             <Card>
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2 text-lg">
-                        <FiClock className="h-5 w-5" />
+                        <FiClock className="size-icon-lg" />
                         Pending Proxy Announcements
                     </CardTitle>
                     <CardDescription>Loading announcements...</CardDescription>
@@ -395,7 +395,7 @@ export function ProxyAnnouncements({ account }: ProxyAnnouncementsProps) {
                 <div className="flex items-center justify-between">
                     <div>
                         <CardTitle className="flex items-center gap-2 text-lg">
-                            <FiClock className="h-5 w-5" />
+                            <FiClock className="size-icon-lg" />
                             Pending Proxy Announcements
                         </CardTitle>
                         <CardDescription>
@@ -519,13 +519,13 @@ export function ProxyAnnouncements({ account }: ProxyAnnouncementsProps) {
                                     <div className="flex items-center gap-2">
                                         <span className="text-sm font-medium">Status:</span>
                                         {announcement.canExecute ? (
-                                            <span className="text-primary flex items-center gap-1 text-sm">
-                                                <FiCheck className="h-4 w-4" />
+                                            <span className="text-foreground flex items-center gap-1 text-sm">
+                                                <FiCheck className="size-icon-sm" />
                                                 Ready to execute
                                             </span>
                                         ) : (
                                             <span className="text-muted-foreground flex items-center gap-1 text-sm">
-                                                <FiClock className="h-4 w-4" />
+                                                <FiClock className="size-icon-sm" />
                                                 Waiting ({announcement.blocksRemaining} blocks
                                                 remaining)
                                             </span>
@@ -565,7 +565,7 @@ export function ProxyAnnouncements({ account }: ProxyAnnouncementsProps) {
                                 >
                                     {executingHash === announcement.callHash ? (
                                         <>
-                                            <FiRefreshCw className="mr-2 h-4 w-4 animate-spin" />
+                                            <FiRefreshCw className="size-icon-md mr-2 animate-spin" />
                                             Executing...
                                         </>
                                     ) : (

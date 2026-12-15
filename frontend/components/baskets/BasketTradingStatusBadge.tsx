@@ -63,7 +63,7 @@ export function BasketTradingStatusBadge({ hotkey }: BasketTradingStatusBadgePro
 
     return (
         <span
-            className={cn('rounded border px-1.5 py-0.5 text-[10px]', tone)}
+            className={cn('rounded border px-1.5 py-0.5 text-xs', tone)}
             title={title}
             data-testid="basket-trading-status"
         >

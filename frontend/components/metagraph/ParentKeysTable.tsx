@@ -78,7 +78,11 @@ export function ParentKeysTable({
     };
 
     if (!parentKeys || parentKeys.length === 0) {
-        return <div className="py-4 text-center text-sm text-gray-400">No parent keys found</div>;
+        return (
+            <div className="text-muted-foreground py-4 text-center text-sm">
+                No parent keys found
+            </div>
+        );
     }
 
     return (
@@ -193,9 +197,7 @@ export function ParentKeysTable({
                     <TableBody>
                         {/* Child Validator Row */}
                         <TableRow className="group border-b-blue-500 bg-blue-900/20">
-                            <TableCell className="p-2 text-center font-semibold text-blue-400">
-                                Child
-                            </TableCell>
+                            <TableCell className="text-brand text-center">Child</TableCell>
                             <TableCell className="p-2">
                                 <div className="flex items-center gap-2">
                                     <Identicon value={childValidatorDisplay.address} size={16} />
@@ -254,7 +256,7 @@ export function ParentKeysTable({
                                     </Button>
                                 </div>
                             </TableCell>
-                            <TableCell className="p-2 text-right font-mono text-amber-400">
+                            <TableCell className="text-warning text-right">
                                 {decimalFormatter(childValidatorDisplay.stakeWeight, 2)}
                             </TableCell>
                             <TableCell className="p-2 text-right font-mono">
@@ -284,7 +286,7 @@ export function ParentKeysTable({
                                 key={`${parentKey.address}-${index}`}
                                 className="group border-gray-700"
                             >
-                                <TableCell className="p-2 text-center text-gray-400">
+                                <TableCell className="text-muted-foreground text-center">
                                     Parent
                                 </TableCell>
                                 <TableCell className="p-2">
@@ -344,7 +346,7 @@ export function ParentKeysTable({
                                         </Button>
                                     </div>
                                 </TableCell>
-                                <TableCell className="p-2 text-right font-mono text-amber-400">
+                                <TableCell className="text-warning text-right">
                                     {decimalFormatter(parentKey.stakeWeight, 2)}
                                 </TableCell>
                                 <TableCell className="p-2 text-right font-mono">

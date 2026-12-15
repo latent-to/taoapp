@@ -75,16 +75,16 @@ export function LiteTaoPrice({ initialMetrics, fetchedAt }: LiteTaoPriceProps) {
             <span className="font-semibold text-white tabular-nums">${priceLabel}</span>
             <span className={cn('inline-flex items-center gap-0.5 tabular-nums', changeClass)}>
                 {roundedChange > 0 ? (
-                    <FiTrendingUp className="size-3" aria-hidden />
+                    <FiTrendingUp className="size-icon-sm" aria-hidden />
                 ) : roundedChange < 0 ? (
-                    <FiTrendingDown className="size-3" aria-hidden />
+                    <FiTrendingDown className="size-icon-sm" aria-hidden />
                 ) : null}
                 {roundedChange.toFixed(2)}%
             </span>
             {metricsUserMessage ? (
                 <Tooltip>
                     <TooltipTrigger asChild>
-                        <span className="text-muted-foreground border-border shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-medium tracking-wide uppercase">
+                        <span className="text-muted-foreground shrink-0 rounded border px-1.5 py-0.5 text-xs font-medium tracking-wide uppercase">
                             Stale
                         </span>
                     </TooltipTrigger>

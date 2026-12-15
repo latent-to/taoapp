@@ -40,7 +40,7 @@ export function PaginationControls({
                         title="First page"
                         className="h-7 w-7 p-0"
                     >
-                        <FiChevronsLeft className="h-3 w-3" />
+                        <FiChevronsLeft className="size-icon-sm" />
                     </Button>
 
                     {/* Previous page */}
@@ -52,7 +52,7 @@ export function PaginationControls({
                         title="Previous page"
                         className="h-7 w-7 p-0"
                     >
-                        <FiChevronLeft className="h-3 w-3" />
+                        <FiChevronLeft className="size-icon-sm" />
                     </Button>
 
                     {/* Page numbers - compact display */}
@@ -113,7 +113,7 @@ export function PaginationControls({
                         title="Next page"
                         className="h-7 w-7 p-0"
                     >
-                        <FiChevronRight className="h-3 w-3" />
+                        <FiChevronRight className="size-icon-sm" />
                     </Button>
 
                     {/* Last page */}
@@ -125,7 +125,7 @@ export function PaginationControls({
                         title="Last page"
                         className="h-7 w-7 p-0"
                     >
-                        <FiChevronsRight className="h-3 w-3" />
+                        <FiChevronsRight className="size-icon-sm" />
                     </Button>
                 </div>
             )}

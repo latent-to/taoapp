@@ -1275,18 +1275,18 @@ export function AdditionalInfoCard({ netuid, additional }: { netuid: number; add
     if (!text) {
         return null;
     } else if (!isPayload) {
-        body = <div className="text-sm font-medium break-words">{text}</div>;
+        body = <div className="text-sm leading-relaxed break-words">{text}</div>;
     } else if (!settled) {
         return null; // decoding: nothing to show yet, no placeholder box
     } else if (!payload) {
         body = (
-            <div className="text-muted-foreground text-xs italic">
+            <div className="text-muted-foreground text-sm italic">
                 TAO.app payload (could not be displayed)
             </div>
         );
     } else if (payload.tagline || payload.category || payload.tags?.length) {
         body = (
-            <div className="space-y-1.5">
+            <div className="space-y-2">
                 {payload.tagline && <div className="text-sm font-medium">{payload.tagline}</div>}
                 <OwnerPayloadChips payload={payload} />
             </div>

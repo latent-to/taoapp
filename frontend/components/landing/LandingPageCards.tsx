@@ -7,15 +7,15 @@ export function MemberCard({ member }: { member: TeamMember }) {
     return (
         <div
             key={member.name}
-            className="group flex w-full flex-col items-center rounded-xl border border-neutral-900 bg-neutral-950/50 p-4 backdrop-blur-sm transition-all hover:border-neutral-700 sm:w-44 sm:rounded-2xl sm:p-5"
+            className="flex w-full flex-col items-center rounded-xl border border-neutral-900 bg-neutral-950/50 p-4 backdrop-blur-sm transition-all hover:border-neutral-700 sm:w-44 sm:rounded-2xl sm:p-5"
         >
-            <div className="mb-3 h-16 w-16 overflow-hidden rounded-full ring-2 ring-neutral-800 transition-all group-hover:ring-neutral-600">
+            <div className="ring-ring mb-3 h-16 w-16 overflow-hidden rounded-full ring-2">
                 <img src={member.image} alt={member.name} className="h-full w-full object-cover" />
             </div>
-            <h3 className="font-funnel mb-1 text-center text-sm font-semibold text-white">
+            <h3 className="font-funnel text-foreground mb-1 text-center text-sm font-semibold">
                 {member.name}
             </h3>
-            <p className="font-inter mb-3 text-xs text-neutral-300">{member.role}</p>
+            <p className="font-inter text-muted-foreground mb-3 text-xs">{member.role}</p>
             <div className="flex gap-3">
                 {member.x && (
                     <Link

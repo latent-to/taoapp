@@ -20,7 +20,7 @@ interface SessionHistoryProps {
 
 const EmptyState = ({ message }: { message: string }) => (
     <div className="flex h-full flex-col items-center justify-center px-4 py-6 text-center">
-        <div className="bg-muted/30 mb-2 rounded-full p-2.5">
+        <div className="bg-surface mb-2 rounded-full p-2.5">
             <FiMessageSquare className="text-muted-foreground h-5 w-5" />
         </div>
         <p className="text-muted-foreground text-xs">{message}</p>
@@ -116,10 +116,10 @@ export const SessionHistory = forwardRef<SessionHistoryHandle, SessionHistoryPro
                         onClick={onNewChat}
                         size="sm"
                         variant="ghost"
-                        className="hover:bg-accent h-7 gap-1.5 px-2.5"
+                        className="hover:bg-interactive-hover h-7 gap-1.5 px-2.5"
                         title="Start a new chat"
                     >
-                        <FiPlus className="h-3.5 w-3.5" />
+                        <FiPlus className="size-icon-md" />
                         <span className="text-xs font-medium">New</span>
                     </Button>
                 </div>
@@ -155,7 +155,7 @@ export const SessionHistory = forwardRef<SessionHistoryHandle, SessionHistoryPro
                                                 <div
                                                     className={`flex items-center gap-1 text-xs transition-colors ${isSelected ? 'text-muted-foreground/90' : 'text-muted-foreground'}`}
                                                 >
-                                                    <FiClock className="h-3 w-3" />
+                                                    <FiClock className="size-icon-sm" />
                                                     {formatDate(session.updated_at)}
                                                 </div>
                                                 <button
@@ -171,7 +171,7 @@ export const SessionHistory = forwardRef<SessionHistoryHandle, SessionHistoryPro
                                                     {deletingSessionId === session.session_id ? (
                                                         <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" />
                                                     ) : (
-                                                        <FiTrash2 className="h-3.5 w-3.5" />
+                                                        <FiTrash2 className="size-icon-md" />
                                                     )}
                                                 </button>
                                             </div>

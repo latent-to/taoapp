@@ -107,7 +107,7 @@ function SubnetHeaderInner({
                             >
                                 {showTransactions ? (
                                     <>
-                                        <FiEyeOff className="h-3.5 w-3.5" />
+                                        <FiEyeOff className="size-icon-md" />
                                         {isMobile ? (
                                             <span>Trades</span>
                                         ) : (
@@ -116,7 +116,7 @@ function SubnetHeaderInner({
                                     </>
                                 ) : (
                                     <>
-                                        <FiEye className="h-3.5 w-3.5" />
+                                        <FiEye className="size-icon-md" />
                                         {isMobile ? (
                                             <span>Trades</span>
                                         ) : (
@@ -139,7 +139,7 @@ function SubnetHeaderInner({
                                     className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 rounded border px-2 py-1 text-xs font-medium transition-colors"
                                     title="Edit this subnet's on-chain identity"
                                 >
-                                    <FiTool className="h-3.5 w-3.5" />
+                                    <FiTool className="size-icon-md" />
                                     {!isMobile && <span>Manage</span>}
                                 </Link>
                                 <OwnerLogoHealth netuid={subnetInfo.netuid} />
@@ -147,7 +147,7 @@ function SubnetHeaderInner({
                         )}
                 </div>
                 {payload?.tagline && (
-                    <p className="text-muted-foreground max-w-2xl text-sm">{payload.tagline}</p>
+                    <p className="text-muted-foreground text-sm">{payload.tagline}</p>
                 )}
             </div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">

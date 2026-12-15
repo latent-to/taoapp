@@ -368,7 +368,7 @@ export function AddLiquidityPositionDialog({
                             </DialogTitle>
                         </DialogHeader>
                         <div className="py-8 text-center">
-                            <p className="text-sm text-gray-400">
+                            <p className="text-muted-foreground text-sm">
                                 Please use a desktop browser to add liquidity positions.
                             </p>
                             <Button onClick={onClose} className="mt-6" variant="outline">
@@ -391,7 +391,7 @@ export function AddLiquidityPositionDialog({
                                                         'pulse-lightbulb 3s ease-in-out infinite',
                                                 }}
                                             >
-                                                <MdLightbulbOutline className="h-5 w-5 text-yellow-400" />
+                                                <MdLightbulbOutline className="size-icon-lg text-warning" />
                                             </div>
                                         </TooltipTrigger>
                                         <TooltipContent
@@ -454,7 +454,7 @@ export function AddLiquidityPositionDialog({
                                     </Tooltip>
                                 </TooltipProvider>
                             </DialogTitle>
-                            <DialogDescription className="mb-0 text-xs text-gray-400">
+                            <DialogDescription className="text-muted-foreground mb-0 text-xs">
                                 Use the sliders on the right to set your price range and deposit
                                 amounts to provide liquidity. The platform, TAOApp, does not charge
                                 a fee for adding, modifying, or removing liquidity.
@@ -528,7 +528,7 @@ export function AddLiquidityPositionDialog({
 
                             {/* Validation messages */}
                             {!priceRangeValid && (
-                                <div className="mt-2 text-center text-xs text-red-400">
+                                <div className="text-down mt-2 text-center text-xs">
                                     Min price must be less than max price and greater than 0
                                 </div>
                             )}
@@ -546,7 +546,7 @@ export function AddLiquidityPositionDialog({
                     )} */}
 
                             {priceRangeValid && parseFloat(depositTao) > ckTaoBalance && (
-                                <div className="mt-2 text-center text-xs text-red-400">
+                                <div className="text-down mt-2 text-center text-xs">
                                     Insufficient TAO balance
                                 </div>
                             )}

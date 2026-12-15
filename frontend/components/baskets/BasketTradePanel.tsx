@@ -142,7 +142,7 @@ export function BasketTradePanel({ hotkey, validatorName, displayPrice }: Basket
                             <span>
                                 Balance:{' '}
                                 {freeTao !== null ? (
-                                    <span className="font-mono text-gray-300">
+                                    <span className="text-foreground font-mono">
                                         {formatTao(freeTao, 4)}
                                     </span>
                                 ) : buy.balanceFailed ? (
@@ -177,7 +177,7 @@ export function BasketTradePanel({ hotkey, validatorName, displayPrice }: Basket
                                 <span className="text-muted-foreground">τ</span>
                                 <button
                                     type="button"
-                                    className="text-blue-400 hover:underline disabled:opacity-40"
+                                    className="text-link hover:underline disabled:opacity-40"
                                     disabled={buy.maxRao === null || buy.isSubmitting}
                                     onClick={() =>
                                         buy.maxRao !== null &&
@@ -228,24 +228,24 @@ export function BasketTradePanel({ hotkey, validatorName, displayPrice }: Basket
                         </div>
                     </div>
                     {buy.insufficient && (
-                        <p className="text-xs text-amber-400">
+                        <p className="text-warning text-xs">
                             Amount plus fee exceeds your free balance.
                         </p>
                     )}
                     {buy.error && (
-                        <div className="flex items-start gap-2 rounded-md border border-red-500/20 bg-red-500/10 px-3 py-2 text-xs text-red-400">
-                            <FiAlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {buy.error}
+                        <div className="border-destructive/20 bg-destructive/10 text-destructive flex items-start gap-2 rounded-md border px-3 py-2 text-xs">
+                            <FiAlertCircle className="size-icon-sm mt-0.5 shrink-0" /> {buy.error}
                         </div>
                     )}
                     {buy.txStatus === 'finalized' && (
-                        <div className="flex items-center gap-2 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-400">
-                            <FiCheckCircle className="h-3.5 w-3.5" /> Bought. Your position updates
+                        <div className="border-up/20 bg-up/10 text-up flex items-center gap-2 rounded-md border px-3 py-2 text-xs">
+                            <FiCheckCircle className="size-icon-sm" /> Bought. Your position updates
                             shortly.
                         </div>
                     )}
                     <Button
                         type="button"
-                        className="w-full bg-emerald-600 text-white hover:bg-emerald-700"
+                        className="w-full"
                         disabled={!buy.canSubmit}
                         onClick={async () => {
                             if (await buy.submit()) void refetch();
@@ -253,7 +253,7 @@ export function BasketTradePanel({ hotkey, validatorName, displayPrice }: Basket
                     >
                         {busy(buy.txStatus) ? (
                             <>
-                                <FiLoader className="mr-2 h-4 w-4 animate-spin" /> Buying…
+                                <FiLoader className="size-icon-md mr-2 animate-spin" /> Buying…
                             </>
                         ) : !BASKET_BUY_ENABLED ? (
                             'Buying disabled on chain'
@@ -261,7 +261,7 @@ export function BasketTradePanel({ hotkey, validatorName, displayPrice }: Basket
                             `Buy ${validatorName ? `${validatorName} ` : ''}Basket shares`
                         )}
                     </Button>
-                    <p className="text-muted-foreground text-[11px]">
+                    <p className="text-muted-foreground text-xs">
                         The actual mint uses on-chain NAV at execution.
                     </p>
                 </div>
@@ -270,7 +270,7 @@ export function BasketTradePanel({ hotkey, validatorName, displayPrice }: Basket
                     <div className="text-muted-foreground space-y-1 text-xs">
                         <div className="flex justify-between">
                             <span>You sell</span>
-                            <span className="font-mono text-gray-300">
+                            <span className="text-foreground font-sans">
                                 {position
                                     ? position.displayBeta !== null
                                         ? formatBeta(position.displayBeta)
@@ -292,39 +292,40 @@ export function BasketTradePanel({ hotkey, validatorName, displayPrice }: Basket
                         </div>
                     </div>
                     {positionUnavailable && (
-                        <p className="text-xs text-amber-400">
+                        <p className="text-warning text-xs">
                             Position unavailable from the connected node.
                         </p>
                     )}
-                    <p className="text-muted-foreground text-[11px]">
+                    <p className="text-muted-foreground text-xs">
                         Selling sells your whole position in this basket. The TAO is paid as root
                         stake with {validatorName || 'this validator'}, not to your free balance.
                     </p>
                     {sellError && (
-                        <div className="flex items-start gap-2 rounded-md border border-red-500/20 bg-red-500/10 px-3 py-2 text-xs text-red-400">
-                            <FiAlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {sellError}
+                        <div className="border-destructive/20 bg-destructive/10 text-destructive flex items-start gap-2 rounded-md border px-3 py-2 text-xs">
+                            <FiAlertCircle className="size-icon-sm mt-0.5 shrink-0" /> {sellError}
                         </div>
                     )}
                     {sellStatus === 'finalized' && (
-                        <div className="flex items-center gap-2 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-400">
-                            <FiCheckCircle className="h-3.5 w-3.5" /> Sold. The TAO is in your root
+                        <div className="border-up/20 bg-up/10 text-up flex items-center gap-2 rounded-md border px-3 py-2 text-xs">
+                            <FiCheckCircle className="size-icon-sm" /> Sold. The TAO is in your root
                             stake.
                         </div>
                     )}
                     <Button
                         type="button"
                         variant="outline"
-                        className="w-full border-rose-500/40 text-rose-300 hover:bg-rose-500/10"
+                        className="w-full"
                         disabled={!position || isSelling || !isConnected}
                         onClick={handleSell}
                     >
                         {busy(sellStatus) ? (
                             <>
-                                <FiLoader className="mr-2 h-4 w-4 animate-spin" /> Selling…
+                                <FiLoader className="size-icon-md mr-2 animate-spin" /> Selling…
                             </>
                         ) : positionLoading ? (
                             <>
-                                <FiLoader className="mr-2 h-4 w-4 animate-spin" /> Loading position…
+                                <FiLoader className="size-icon-md mr-2 animate-spin" /> Loading
+                                position…
                             </>
                         ) : (
                             'Sell all shares'

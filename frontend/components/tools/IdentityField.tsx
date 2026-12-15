@@ -78,8 +78,8 @@ export function IdentityField({
                 {counter && (
                     <span
                         className={cn(
-                            'font-mono text-[10px] tabular-nums',
-                            over ? 'text-red-500' : 'text-muted-foreground'
+                            'font-mono text-xs tabular-nums',
+                            over ? 'text-destructive' : 'text-muted-foreground'
                         )}
                     >
                         {counter}
@@ -92,7 +92,7 @@ export function IdentityField({
                 <Input {...common} onChange={e => onChange(e.target.value)} />
             )}
             {showError ? (
-                <p className="text-xs text-red-500">{showError}</p>
+                <p className="text-destructive text-xs">{showError}</p>
             ) : hint ? (
                 <div className="text-muted-foreground text-xs">{hint}</div>
             ) : null}

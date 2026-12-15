@@ -436,7 +436,7 @@ export function ColdkeyPieChart() {
                                                 className="shrink-0"
                                             />
                                         )}
-                                        <span className="truncate text-zinc-400">{entry.name}</span>
+                                        <span className="truncate">{entry.name}</span>
                                     </div>
                                 ))}
                                 {groupedAllocationData.length > 8 && (

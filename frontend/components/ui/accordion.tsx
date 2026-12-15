@@ -15,7 +15,7 @@ function AccordionItem({
     return (
         <AccordionPrimitive.Item
             data-slot="accordion-item"
-            className={cn('border-b last:border-b-0', className)}
+            className={cn('mb-2 last:mb-0', className)}
             {...props}
         />
     );
@@ -37,7 +37,7 @@ function AccordionTrigger({
                 {...props}
             >
                 {children}
-                <FiChevronDown className="group-hover:text-primary text-muted-foreground pointer-events-none size-4 shrink-0 transition-transform duration-200" />
+                <FiChevronDown className="size-icon-md group-hover:text-foreground text-muted-foreground pointer-events-none shrink-0 transition-transform duration-200" />
             </AccordionPrimitive.Trigger>
         </AccordionPrimitive.Header>
     );

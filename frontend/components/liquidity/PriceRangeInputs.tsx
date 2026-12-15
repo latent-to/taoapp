@@ -41,7 +41,7 @@ export function PriceRangeInputs({
             {/* Lower Bound */}
             <div className="rounded-lg border border-gray-800 bg-gray-900/20 p-2">
                 <div className="mb-1 flex items-center justify-between">
-                    <label className="text-xs font-medium text-gray-400">Lower Bound</label>
+                    <label className="text-muted-foreground text-xs font-medium">Lower Bound</label>
                     {lowerBoundPercentage !== null && (
                         <span className="text-xs text-gray-500">
                             {lowerBoundPercentage > 0 ? '+' : ''}
@@ -53,7 +53,7 @@ export function PriceRangeInputs({
                     type="number"
                     value={minPrice}
                     onChange={e => onMinPriceChange(e.target.value)}
-                    className="h-9 text-center font-mono text-sm"
+                    className="h-9 text-center text-sm"
                     step="0.0005"
                     placeholder="Min price"
                 />
@@ -62,7 +62,7 @@ export function PriceRangeInputs({
             {/* Upper Bound */}
             <div className="rounded-lg border border-gray-800 bg-gray-900/20 p-2">
                 <div className="mb-1 flex items-center justify-between">
-                    <label className="text-xs font-medium text-gray-400">Upper Bound</label>
+                    <label className="text-muted-foreground text-xs font-medium">Upper Bound</label>
                     {upperBoundPercentage !== null && (
                         <span className="text-xs text-gray-500">
                             {upperBoundPercentage > 0 ? '+' : ''}
@@ -74,7 +74,7 @@ export function PriceRangeInputs({
                     type="number"
                     value={maxPrice}
                     onChange={e => onMaxPriceChange(e.target.value)}
-                    className="h-9 text-center font-mono text-sm"
+                    className="h-9 text-center text-sm"
                     step="0.0005"
                     placeholder="Max price"
                 />

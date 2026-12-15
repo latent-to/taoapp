@@ -326,7 +326,7 @@ export function ClaimRootDialog({
                                                         type="button"
                                                         size="sm"
                                                         variant="outline"
-                                                        className="h-6 shrink-0 px-2 text-[11px]"
+                                                        className="h-6 shrink-0 px-2 text-xs"
                                                         disabled={
                                                             isClaiming ||
                                                             claimingHotkey !== null ||
@@ -337,7 +337,7 @@ export function ClaimRootDialog({
                                                         }
                                                     >
                                                         {claimingHotkey === position.hotkey ? (
-                                                            <FiLoader className="h-3 w-3 animate-spin" />
+                                                            <FiLoader className="size-icon-md animate-spin" />
                                                         ) : (
                                                             'Claim'
                                                         )}
@@ -353,14 +353,14 @@ export function ClaimRootDialog({
 
                     {error && (
                         <div className="bg-destructive/10 text-destructive border-destructive/20 flex items-start gap-2 rounded-lg border px-3 py-2 sm:items-center sm:gap-3 sm:px-4 sm:py-3">
-                            <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0 sm:h-5 sm:w-5" />
+                            <FiAlertCircle className="size-icon-sm sm:size-icon-lg mt-0.5 shrink-0 sm:mt-0" />
                             <span className="text-xs break-words sm:text-sm">{error}</span>
                         </div>
                     )}
 
                     {isSuccess && (
-                        <div className="flex items-start gap-2 rounded-lg border border-green-500/20 bg-green-500/10 px-3 py-2 text-green-500 sm:items-center sm:gap-3 sm:px-4 sm:py-3">
-                            <FiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0 sm:h-5 sm:w-5" />
+                        <div className="border-up/20 bg-up/10 text-up flex items-start gap-2 rounded-lg border px-3 py-2 sm:items-center sm:gap-3 sm:px-4 sm:py-3">
+                            <FiCheckCircle className="size-icon-sm sm:size-icon-lg mt-0.5 shrink-0 sm:mt-0" />
                             <span className="m-0 text-xs sm:text-sm">
                                 Success! Basket shares sold; the TAO is in your root stake.
                             </span>
@@ -403,7 +403,7 @@ export function ClaimRootDialog({
                         >
                             {claimingHotkey === scopedHotkey ? (
                                 <>
-                                    <FiLoader className="mr-2 h-4 w-4 animate-spin" />
+                                    <FiLoader className="size-icon-md mr-2 animate-spin" />
                                     Selling...
                                 </>
                             ) : (
@@ -420,9 +420,9 @@ export function ClaimRootDialog({
                             {isClaiming ? (
                                 <>
                                     {txStatus === 'finalized' ? (
-                                        <FiCheckCircle className="mr-2 h-4 w-4" />
+                                        <FiCheckCircle className="size-icon-md mr-2" />
                                     ) : (
-                                        <FiLoader className="mr-2 h-4 w-4 animate-spin" />
+                                        <FiLoader className="size-icon-md mr-2 animate-spin" />
                                     )}
                                     {txStatus === 'signing' && 'Signing...'}
                                     {txStatus === 'broadcasting' && 'Broadcasting...'}

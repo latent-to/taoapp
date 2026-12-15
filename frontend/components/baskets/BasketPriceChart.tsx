@@ -80,16 +80,16 @@ function ChartTooltip({ active, payload, label, series }: any) {
               : formatPrice(v, 2);
     return (
         <div className="rounded-md border border-gray-700 bg-[#101215] px-2.5 py-1.5 text-xs shadow-lg">
-            <div className="text-gray-400">{formatUtcDateTime(label)}</div>
-            <div className="mt-0.5 font-mono" style={{ color: UP_COLOR }}>
+            <div className="text-muted-foreground">{formatUtcDateTime(label)}</div>
+            <div className="mt-0.5 font-sans" style={{ color: UP_COLOR }}>
                 {SERIES_META[series as Series].label}: {fmt(row.basket)}
             </div>
             {series === 'nav' ? (
-                <div className="font-mono" style={{ color: REALIZABLE_COLOR }}>
+                <div className="font-sans" style={{ color: REALIZABLE_COLOR }}>
                     Realizable: {fmt(row.realizable)}
                 </div>
             ) : (
-                <div className="font-mono" style={{ color: INDEX_COLOR }}>
+                <div className="font-sans" style={{ color: INDEX_COLOR }}>
                     {SERIES_META[series as Series].index}: {fmt(row.index)}
                 </div>
             )}
@@ -191,11 +191,11 @@ export function BasketPriceChart({ hotkey }: { hotkey: string }) {
 
             <div style={{ height: standardChartConfig.height + 40 }}>
                 {isLoading ? (
-                    <div className="flex h-full items-center justify-center text-gray-500">
-                        <FiLoader className="h-5 w-5 animate-spin" />
+                    <div className="text-muted-foreground flex h-full items-center justify-center">
+                        <FiLoader className="size-icon-lg animate-spin" />
                     </div>
                 ) : error || rows.length === 0 ? (
-                    <div className="flex h-full items-center justify-center text-xs text-gray-500">
+                    <div className="text-muted-foreground flex h-full items-center justify-center text-xs">
                         {error
                             ? 'Failed to load history'
                             : series === 'nav'

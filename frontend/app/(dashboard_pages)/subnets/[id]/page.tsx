@@ -129,7 +129,7 @@ export default async function SubnetPage(props: PageProps) {
             <Suspense
                 fallback={
                     <div className="flex items-center justify-center gap-2 py-12">
-                        <FiLoader className="h-6 w-6 animate-spin" />
+                        <FiLoader className="size-icon-xl animate-spin" />
                         <p className="text-muted-foreground">Loading subnet data...</p>
                     </div>
                 }

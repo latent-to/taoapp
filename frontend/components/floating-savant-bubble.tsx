@@ -477,7 +477,7 @@ export function FloatingSavantBubble() {
                 }}
                 aria-label="Open Savant Chat"
             >
-                <FiMessageCircle className="h-6 w-6 transition-transform group-hover:rotate-12" />
+                <FiMessageCircle className="size-icon-xl transition-transform group-hover:rotate-12" />
 
                 {/* Pulse animation when not dragging */}
                 {!isDragging && (
@@ -526,7 +526,7 @@ export function FloatingSavantBubble() {
                                         : 'cursor-not-allowed text-white/30'
                                 )}
                             >
-                                <FiSend className="h-4 w-4" />
+                                <FiSend className="size-icon-md" />
                             </button>
                         </div>
                     </form>
@@ -540,8 +540,8 @@ export function FloatingSavantBubble() {
                                     onClick={() => handleQueryClick(query)}
                                     className={cn(
                                         'rounded-md px-3 py-2.5 text-left text-sm',
-                                        'transition-colors hover:bg-[#1e293b]',
-                                        'text-white/90 hover:text-white'
+                                        'hover:bg-interactive-hover transition-colors',
+                                        'text-foreground/90 hover:text-foreground'
                                     )}
                                 >
                                     {query}

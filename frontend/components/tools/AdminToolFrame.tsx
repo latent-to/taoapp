@@ -25,7 +25,7 @@ export function AdminToolFrame({ title, description, children }: AdminToolFrameP
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <Button asChild variant="outline" size="sm">
                     <Link href="/subnet-admin">
-                        <FiArrowLeft className="mr-1.5 h-3.5 w-3.5" />
+                        <FiArrowLeft className="size-icon-md mr-1.5" />
                         Subnet Admin
                     </Link>
                 </Button>
@@ -33,7 +33,7 @@ export function AdminToolFrame({ title, description, children }: AdminToolFrameP
             </div>
             <div>
                 <h2 className="text-xl font-bold">{title}</h2>
-                <p className="text-muted-foreground text-sm">{description}</p>
+                <p className="max-w-reading text-muted-foreground text-sm">{description}</p>
             </div>
             {children}
         </div>
@@ -60,10 +60,10 @@ export function ConnectionStrip() {
                 <button
                     type="button"
                     onClick={openModal}
-                    className="bg-muted/60 hover:bg-muted inline-flex items-center gap-1.5 rounded-md border px-2 py-1 font-mono transition-colors"
+                    className="bg-surface hover:bg-interactive-hover inline-flex items-center gap-1.5 rounded-md border px-2 py-1 font-mono transition-colors"
                     title="Switch account"
                 >
-                    <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden />
+                    <span className="bg-up h-2 w-2 rounded-full" aria-hidden />
                     {selectedAccount.name || formatAddress(selectedAccount.address)}
                 </button>
             ) : (

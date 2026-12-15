@@ -427,7 +427,7 @@ export function AddProxyAccountModal({
                 return <p className="text-muted-foreground text-xs">Verifying on-chain...</p>;
             case 'verified':
                 return (
-                    <p className="text-xs text-green-600">
+                    <p className="text-up text-xs">
                         {`${onChainProxies.length} proxy relationship${onChainProxies.length !== 1 ? 's' : ''} found on-chain`}
                     </p>
                 );
@@ -438,8 +438,8 @@ export function AddProxyAccountModal({
 
                 return (
                     <div className="space-y-3">
-                        <div className="rounded-md border border-amber-500/30 bg-amber-500/5 p-3">
-                            <p className="text-sm font-medium text-amber-600 dark:text-amber-400">
+                        <div className="border-warning/30 bg-warning/5 rounded-md border p-3">
+                            <p className="text-warning text-sm font-medium">
                                 No proxy relationship found on-chain
                             </p>
                             <p className="text-muted-foreground mt-1 text-xs">
@@ -488,7 +488,7 @@ export function AddProxyAccountModal({
                         </p>
 
                         <div className="relative w-full">
-                            <code className="text-muted-foreground block w-full overflow-x-auto rounded bg-black/5 py-1.5 pr-9 pl-2 font-mono text-[11px] leading-tight dark:bg-white/5">
+                            <code className="text-muted-foreground bg-sunken/5 dark:bg-foreground/5 block w-full overflow-x-auto rounded py-1.5 pr-9 pl-2 font-mono text-xs leading-tight">
                                 {btcliCmd}
                             </code>
                             <div className="absolute top-1/2 right-1 -translate-y-1/2">
@@ -502,7 +502,7 @@ export function AddProxyAccountModal({
                                 href="https://docs.learnbittensor.org/keys/proxies/create-proxy"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="cursor-pointer underline hover:text-amber-600 dark:hover:text-amber-400"
+                                className="hover:text-warning cursor-pointer underline"
                             >
                                 proxy documentation
                             </a>{' '}
@@ -701,10 +701,8 @@ export function AddProxyAccountModal({
                         </Popover>
                         {proxyStatusIndicator()}
                         {errors.real && (
-                            <div className="rounded-md border border-amber-500/30 bg-amber-500/5 p-3">
-                                <p className="text-sm font-medium text-amber-600 dark:text-amber-400">
-                                    {errors.real}
-                                </p>
+                            <div className="border-warning/30 bg-warning/5 rounded-md border p-3">
+                                <p className="text-warning text-sm font-medium">{errors.real}</p>
                             </div>
                         )}
                     </div>
@@ -768,7 +766,7 @@ export function AddProxyAccountModal({
                                                             {`delay: ${proxy.delay} block${proxy.delay !== 1 ? 's' : ''}`}
                                                         </span>
                                                         {isAlreadyAdded && (
-                                                            <span className="text-xs text-green-600">
+                                                            <span className="text-up text-xs">
                                                                 Already added
                                                             </span>
                                                         )}
@@ -787,7 +785,7 @@ export function AddProxyAccountModal({
                                                                 className={`h-8 text-sm ${nameError ? 'border-amber-500 focus-visible:ring-amber-500' : ''}`}
                                                             />
                                                             {nameError && (
-                                                                <p className="text-xs font-medium text-amber-600 dark:text-amber-400">
+                                                                <p className="text-warning text-xs font-medium">
                                                                     {nameError}
                                                                 </p>
                                                             )}
@@ -817,7 +815,7 @@ export function AddProxyAccountModal({
                             <Button
                                 type="button"
                                 variant="outline"
-                                className="hover:border-green-500/10 hover:bg-green-500/10 hover:text-green-400"
+                                className="hover:border-up/10 hover:bg-up/10 hover:text-up"
                                 onClick={() => setCreateProxyOpen(true)}
                                 disabled={isSubmitting}
                             >

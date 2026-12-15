@@ -61,16 +61,16 @@ export function StatusIndicator({ status, message, submessage, progress }: Statu
         <div className="space-y-4 py-6">
             <div className="flex items-center gap-4">
                 {status === 'error' ? (
-                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100">
-                        <FiAlertCircle className="h-6 w-6 text-red-500" />
+                    <div className="bg-down/10 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full">
+                        <FiAlertCircle className="size-icon-xl text-down" />
                     </div>
                 ) : status === 'success' ? (
-                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-green-100">
-                        <FiCheckCircle className="h-6 w-6 text-green-500" />
+                    <div className="bg-up/10 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full">
+                        <FiCheckCircle className="size-icon-xl text-up" />
                     </div>
                 ) : (
-                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-blue-100">
-                        <FiLoader className="h-6 w-6 animate-spin text-blue-500" />
+                    <div className="bg-brand/10 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full">
+                        <FiLoader className="size-icon-xl text-brand animate-spin" />
                     </div>
                 )}
                 <div className="flex-grow">
@@ -109,11 +109,11 @@ export function ErrorState({
 }) {
     return (
         <div className="py-6 text-center">
-            <p className="mb-4 text-red-500">{message}</p>
+            <p className="text-down mb-4">{message}</p>
             {actionLabel && onAction && (
                 <button
                     onClick={onAction}
-                    className="bg-primary text-primary-foreground hover:bg-primary/90 rounded px-4 py-2"
+                    className="bg-primary text-primary-foreground hover:bg-foreground/90 rounded px-4 py-2"
                 >
                     {actionLabel}
                 </button>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function MetagraphGuidePage() {
     return (
-        <article className="mx-auto w-full max-w-3xl space-y-6 px-4 py-8 sm:px-6">
+        <article className="max-w-reading mx-auto w-full space-y-6 px-4 py-8 sm:px-6">
             <Link href="/developer" className="text-sm underline underline-offset-4">
                 Developer API
             </Link>

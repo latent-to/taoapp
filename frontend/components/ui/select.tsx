@@ -79,14 +79,14 @@ const SelectItem = React.forwardRef<
     <SelectPrimitive.Item
         ref={ref}
         className={cn(
-            'focus:bg-accent focus:text-accent-foreground relative flex w-full cursor-default items-center rounded-sm py-1.5 pr-8 pl-2 text-sm outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+            'focus:bg-interactive-hover focus:text-accent-foreground relative flex w-full cursor-default items-center rounded-sm py-1.5 pr-8 pl-2 text-sm outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
             className
         )}
         {...props}
     >
-        <span className="absolute right-2 flex h-3.5 w-3.5 items-center justify-center">
+        <span className="size-icon-md absolute right-2 flex items-center justify-center">
             <SelectPrimitive.ItemIndicator>
-                <FiCheck className="h-4 w-4" />
+                <FiCheck className="size-icon-sm" />
             </SelectPrimitive.ItemIndicator>
         </span>
         <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>

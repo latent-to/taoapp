@@ -210,7 +210,7 @@ function TokenSelector({
                 {subnetLabel(selected)}
             </span>
             <span className="@2xs:hidden">{tokenLabel(value)}</span>
-            {!locked && <FiChevronDown className="h-4 w-4 opacity-70" />}
+            {!locked && <FiChevronDown className="size-icon-md text-muted-foreground" />}
         </button>
     );
 
@@ -247,7 +247,7 @@ function TokenSelector({
             <PopoverTrigger asChild>{pill}</PopoverTrigger>
             <PopoverContent align="end" sideOffset={8} className="w-[280px] p-0">
                 <div className="border-border flex items-center gap-2 border-b px-3 py-2">
-                    <FiSearch className="text-muted-foreground h-4 w-4 flex-shrink-0" />
+                    <FiSearch className="size-icon-md text-muted-foreground flex-shrink-0" />
                     <input
                         autoFocus
                         value={query}
@@ -272,7 +272,7 @@ function TokenSelector({
                             <span className="truncate">{subnetLabel(subnet)}</span>
                             <span className="ml-auto flex items-center gap-2 pl-2">
                                 {staked.get(subnet.netuid) !== undefined && (
-                                    <span className="text-muted-foreground font-mono text-xs">
+                                    <span className="text-muted-foreground text-xs">
                                         {formatNumber(staked.get(subnet.netuid)!)} τ
                                     </span>
                                 )}
@@ -2820,7 +2820,7 @@ export default function SubnetSwap({
                                                     </span>
                                                 </div>
                                                 {lastChecked && (
-                                                    <div className="mt-1 text-[10px] opacity-70">
+                                                    <div className="mt-1 text-xs opacity-70">
                                                         Last checked:{' '}
                                                         {lastChecked.toLocaleTimeString()}
                                                     </div>
@@ -3523,7 +3523,7 @@ export default function SubnetSwap({
                                     <span>
                                         {estimatedFee.isLoading ? (
                                             <span className="flex items-center">
-                                                <FiLoader className="mr-1 h-3 w-3 animate-spin" />
+                                                <FiLoader className="size-icon-sm mr-1 animate-spin" />
                                                 Calculating...
                                             </span>
                                         ) : estimatedFee.alpha === 'Error' ? (
@@ -3648,8 +3648,8 @@ export default function SubnetSwap({
                                                         liveSubnetInfo.net_volume_tao_1h == null
                                                             ? ''
                                                             : liveSubnetInfo.net_volume_tao_1h >= 0
-                                                              ? 'text-green-500'
-                                                              : 'text-red-500'
+                                                              ? 'text-up'
+                                                              : 'text-down'
                                                     }
                                                 >
                                                     {formatNumber(liveSubnetInfo.net_volume_tao_1h)}{' '}
@@ -3665,8 +3665,8 @@ export default function SubnetSwap({
                                                         liveSubnetInfo.net_volume_tao_24h == null
                                                             ? ''
                                                             : liveSubnetInfo.net_volume_tao_24h >= 0
-                                                              ? 'text-green-500'
-                                                              : 'text-red-500'
+                                                              ? 'text-up'
+                                                              : 'text-down'
                                                     }
                                                 >
                                                     {formatNumber(
@@ -3684,8 +3684,8 @@ export default function SubnetSwap({
                                                         liveSubnetInfo.net_volume_tao_7d == null
                                                             ? ''
                                                             : liveSubnetInfo.net_volume_tao_7d >= 0
-                                                              ? 'text-green-500'
-                                                              : 'text-red-500'
+                                                              ? 'text-up'
+                                                              : 'text-down'
                                                     }
                                                 >
                                                     {formatNumber(liveSubnetInfo.net_volume_tao_7d)}{' '}
@@ -3789,7 +3789,7 @@ export default function SubnetSwap({
             {/* Lite: immediate success banner (session-only) */}
             {liteMode && justSucceededTxId && (
                 <div className="mt-3 w-full rounded-xl border border-green-500/25 bg-green-500/5 px-3 py-3">
-                    <div className="mb-2 flex items-center gap-2 text-sm font-medium text-green-400">
+                    <div className="text-up mb-2 flex items-center gap-2 text-sm font-medium">
                         <FiCheck className="h-4 w-4 shrink-0" />
                         Transaction successful
                     </div>
@@ -3814,9 +3814,9 @@ export default function SubnetSwap({
                             }}
                         >
                             {copiedTxId === justSucceededTxId ? (
-                                <FiCheck className="h-3.5 w-3.5 text-green-400" />
+                                <FiCheck className="size-icon-md text-up" />
                             ) : (
-                                <FiCopy className="h-3.5 w-3.5" />
+                                <FiCopy className="size-icon-md" />
                             )}
                         </button>
                     </div>
@@ -3852,9 +3852,9 @@ export default function SubnetSwap({
                                     }}
                                 >
                                     {copiedTxId === tx.id ? (
-                                        <FiCheck className="h-3.5 w-3.5 text-green-400" />
+                                        <FiCheck className="size-icon-md text-up" />
                                     ) : (
-                                        <FiCopy className="h-3.5 w-3.5" />
+                                        <FiCopy className="size-icon-md" />
                                     )}
                                 </button>
                             </li>

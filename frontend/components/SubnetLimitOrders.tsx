@@ -468,7 +468,7 @@ export default function SubnetLimitOrders({ subnetInfo }: SubnetLimitOrdersProps
                             Available:
                             {isBalanceLoading ? (
                                 <span className="flex items-center gap-1">
-                                    <FiLoader className="h-3 w-3 animate-spin" />
+                                    <FiLoader className="size-icon-sm animate-spin" />
                                 </span>
                             ) : (
                                 <div className="flex items-center gap-1 text-xs">
@@ -515,7 +515,7 @@ export default function SubnetLimitOrders({ subnetInfo }: SubnetLimitOrdersProps
                             max={availableBalance.toString()}
                             inputMode="decimal"
                             pattern="^\d*(\.\d{0,8})?$"
-                            className="border-0 bg-transparent p-0 text-lg font-medium focus-visible:ring-0 focus-visible:ring-offset-0"
+                            className="border-0 bg-transparent p-0 text-lg font-medium focus-visible:ring-2 focus-visible:ring-offset-0"
                         />
                         <div className="bg-primary text-primary-foreground rounded px-2 py-1 text-sm font-medium">
                             {orderType === 'sell' ? liveSubnetInfo.symbol : <TaoSymbol />}
@@ -543,7 +543,9 @@ export default function SubnetLimitOrders({ subnetInfo }: SubnetLimitOrdersProps
                                     <ClickableInfoTooltip
                                         content="You are about to spend all of your available balance. Consider leaving some TAO for transaction fees."
                                         side="top"
-                                        icon={<FiAlertTriangle className="text-amber-500" />}
+                                        icon={
+                                            <FiAlertTriangle className="size-icon-sm text-warning" />
+                                        }
                                     />
                                 ) : null}
                             </span>
@@ -583,7 +585,7 @@ export default function SubnetLimitOrders({ subnetInfo }: SubnetLimitOrdersProps
                             min="0"
                             inputMode="decimal"
                             pattern="^\\d*(\\.\\d{0,8})?$"
-                            className="border-0 bg-transparent p-0 text-lg font-medium focus-visible:ring-0 focus-visible:ring-offset-0"
+                            className="border-0 bg-transparent p-0 text-lg font-medium focus-visible:ring-2 focus-visible:ring-offset-0"
                         />
                         <div
                             className="bg-primary text-primary-foreground ml-2 flex items-center justify-center rounded px-2 py-1 text-sm font-medium whitespace-nowrap"
@@ -633,10 +635,10 @@ export default function SubnetLimitOrders({ subnetInfo }: SubnetLimitOrdersProps
             </div>
 
             {isLiquidityEnabled === false && (
-                <div className="mb-3 rounded-md border border-yellow-200 bg-yellow-50 p-3 dark:border-yellow-800 dark:bg-yellow-950">
+                <div className="border-warning bg-warning/10 mb-3 rounded-md border p-3">
                     <div className="flex items-start">
-                        <FiAlertCircle className="mt-0.5 mr-2 h-4 w-4 flex-shrink-0 text-yellow-600" />
-                        <span className="text-xs text-yellow-800 dark:text-yellow-200">
+                        <FiAlertCircle className="text-warning mt-0.5 mr-2 h-4 w-4 flex-shrink-0" />
+                        <span className="text-warning text-xs">
                             User Liquidity Provision is not yet enabled on this subnet.
                         </span>
                     </div>
@@ -662,12 +664,12 @@ export default function SubnetLimitOrders({ subnetInfo }: SubnetLimitOrdersProps
                 >
                     {isSubmitting ? (
                         <span className="flex items-center">
-                            <FiLoader className="mr-2 h-4 w-4 animate-spin" />
+                            <FiLoader className="size-icon-md mr-2 animate-spin" />
                             Creating Limit Order...
                         </span>
                     ) : isLiquidityLoading ? (
                         <span className="flex items-center">
-                            <FiLoader className="mr-2 h-4 w-4 animate-spin" />
+                            <FiLoader className="size-icon-md mr-2 animate-spin" />
                             Checking Liquidity...
                         </span>
                     ) : isLiquidityEnabled === false ? (

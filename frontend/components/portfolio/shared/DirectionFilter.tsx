@@ -25,7 +25,7 @@ export function DirectionFilter({ selectedDirection, onDirectionChange }: Direct
             <SelectContent>
                 <SelectItem value="all">
                     <span className="flex items-center gap-2">
-                        <FiFilter className="h-3 w-3" />
+                        <FiFilter className="size-icon-md" />
                         All
                     </span>
                 </SelectItem>

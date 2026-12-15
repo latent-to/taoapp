@@ -171,9 +171,7 @@ export function TransactionConfirmationDialog({
         >
             <div className="mb-2 flex items-center gap-2">
                 <FiAlertTriangle className="text-amber-500 dark:text-amber-400" size={16} />
-                <h4 className="font-medium text-amber-700 dark:text-amber-300">
-                    Trade Confirmation Required
-                </h4>
+                <h4 className="text-warning font-medium">Trade Confirmation Required</h4>
             </div>
 
             <div className="space-y-3">
@@ -220,10 +218,8 @@ export function TransactionConfirmationDialog({
                             </div>
 
                             <div className="flex h-7 items-center justify-between">
-                                <span className="font-medium text-amber-700 dark:text-amber-300">
-                                    Subnet:
-                                </span>
-                                <span className="flex items-center gap-2 text-gray-700 dark:text-gray-300">
+                                <span className="text-warning font-medium">Subnet:</span>
+                                <span className="text-muted-foreground flex items-center gap-2">
                                     <SubnetLogo netuid={polkadotPayload.params.netuid} size="sm" />
                                     <span>
                                         SN{polkadotPayload.params.netuid}{' '}
@@ -233,10 +229,8 @@ export function TransactionConfirmationDialog({
                             </div>
 
                             <div className="flex h-7 items-center justify-between">
-                                <span className="font-medium text-amber-700 dark:text-amber-300">
-                                    Operation:
-                                </span>
-                                <span className="text-gray-700 capitalize dark:text-gray-300">
+                                <span className="text-warning font-medium">Operation:</span>
+                                <span className="text-muted-foreground capitalize">
                                     <span
                                         className={`capitalize ${
                                             transactionData.polkadot_payload?.operation.toLowerCase() ===
@@ -254,9 +248,7 @@ export function TransactionConfirmationDialog({
                         {/* Right Column - Amount and Validator */}
                         <div className="grid grid-cols-1 gap-2">
                             <div className="flex h-7 items-center justify-between">
-                                <span className="font-medium text-amber-700 dark:text-amber-300">
-                                    Amount:
-                                </span>
+                                <span className="text-warning font-medium">Amount:</span>
                                 <div className="flex items-center gap-2">
                                     <input
                                         type="number"
@@ -264,7 +256,7 @@ export function TransactionConfirmationDialog({
                                         onChange={e => handleAmountChange(e.target.value)}
                                         step="0.001"
                                         min="0"
-                                        className="w-24 rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-right text-sm text-gray-700 focus:border-amber-500 focus:outline-none dark:border-amber-800 dark:bg-amber-900/30 dark:text-gray-300"
+                                        className="border-warning bg-warning/10 text-muted-foreground dark:bg-warning/30 w-24 rounded border px-2 py-0.5 text-right text-sm"
                                     />
                                     <span className="text-sm text-gray-700 dark:text-gray-300">
                                         {polkadotPayload.operation.toLowerCase() === 'stake'
@@ -275,9 +267,7 @@ export function TransactionConfirmationDialog({
                             </div>
 
                             <div className="flex h-7 items-center justify-between">
-                                <span className="font-medium text-amber-700 dark:text-amber-300">
-                                    Validator:
-                                </span>
+                                <span className="text-warning font-medium">Validator:</span>
 
                                 {isUnstakeOperation ? (
                                     <div className="h-full flex-1 text-right">
@@ -354,7 +344,7 @@ export function TransactionConfirmationDialog({
                                         </div>
                                     </div>
                                 ) : (
-                                    <span className="text-gray-700 dark:text-gray-300">
+                                    <span className="text-muted-foreground">
                                         {transactionData.validator_info?.validator_name ||
                                             'Auto-selected'}
                                     </span>
@@ -363,7 +353,7 @@ export function TransactionConfirmationDialog({
 
                             {isUnstakeOperation && selectedValidator?.stake ? (
                                 <div className="flex h-7 items-center justify-between">
-                                    <span className="font-medium text-amber-700 dark:text-amber-300">
+                                    <span className="text-warning font-medium">
                                         Available to Unstake:
                                     </span>
                                     <span className="font-medium text-emerald-600 dark:text-emerald-400">
@@ -373,7 +363,7 @@ export function TransactionConfirmationDialog({
                                 </div>
                             ) : (
                                 <div className="flex h-7 items-center justify-between">
-                                    <span className="font-medium text-amber-700 dark:text-amber-300">
+                                    <span className="text-warning font-medium">
                                         Available to Stake:
                                     </span>
                                     <span className="font-medium text-emerald-600 dark:text-emerald-400">
@@ -391,13 +381,13 @@ export function TransactionConfirmationDialog({
                         <>
                             <button
                                 onClick={onReject}
-                                className="flex-1 rounded-md border border-red-200 bg-red-50 px-4 py-1.5 text-sm text-red-700 transition-colors hover:bg-red-100 dark:border-red-900/50 dark:bg-red-900/20 dark:text-red-300 dark:hover:bg-red-900/30"
+                                className="border-down bg-down/10 text-down hover:bg-down/20 dark:border-down/50 dark:bg-down/20 dark:hover:bg-down/30 flex-1 rounded-md border px-4 py-1.5 text-sm transition-colors"
                             >
                                 Cancel
                             </button>
                             <button
                                 onClick={connect}
-                                className="flex-1 rounded-md bg-amber-600 px-4 py-1.5 text-sm text-white transition-colors hover:bg-amber-700 dark:bg-amber-700 dark:hover:bg-amber-800"
+                                className="bg-warning text-background hover:bg-warning/90 flex-1 rounded-md px-4 py-1.5 text-sm transition-colors"
                             >
                                 Connect Wallet
                             </button>
@@ -406,7 +396,7 @@ export function TransactionConfirmationDialog({
                         <>
                             <button
                                 onClick={onReject}
-                                className="flex-1 rounded-md border border-red-200 bg-red-50 px-4 py-1.5 text-sm text-red-700 transition-colors hover:bg-red-100 dark:border-red-900/50 dark:bg-red-900/20 dark:text-red-300 dark:hover:bg-red-900/30"
+                                className="border-down bg-down/10 text-down hover:bg-down/20 dark:border-down/50 dark:bg-down/20 dark:hover:bg-down/30 flex-1 rounded-md border px-4 py-1.5 text-sm transition-colors"
                                 disabled={isProcessing}
                             >
                                 Reject

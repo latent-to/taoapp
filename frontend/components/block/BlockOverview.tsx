@@ -886,7 +886,7 @@ export function BlockOverview({
                                         </span>
                                     )}
                                     {estimatedTime && (
-                                        <span className="mt-1 block text-blue-400">
+                                        <span className="text-brand mt-1 block">
                                             Estimated time: {estimatedTime}
                                         </span>
                                     )}
@@ -908,7 +908,7 @@ export function BlockOverview({
     if ((error || extrinsics.length === 0) && !eventsTabStandalone) {
         return (
             <div className="flex h-full flex-col items-center justify-center px-4">
-                <div className="bg-background/50 w-full max-w-md rounded-lg border border-gray-800 p-6">
+                <div className="bg-background/50 w-full max-w-md rounded-lg border p-6">
                     <div className="text-center">
                         <FiActivity className="text-muted-foreground mx-auto h-12 w-12" />
                         <h3 className="mt-2 text-sm font-semibold">Block not found</h3>
@@ -918,7 +918,7 @@ export function BlockOverview({
                         </p>
                         <Button asChild variant="outline" className="mt-4">
                             <Link href="/blocks">
-                                <FiActivity className="mr-2 h-4 w-4" />
+                                <FiActivity className="size-icon-md mr-2" />
                                 View latest blocks
                             </Link>
                         </Button>
@@ -939,9 +939,9 @@ export function BlockOverview({
             className="h-auto p-1 text-xs"
         >
             {copiedField === field ? (
-                <FiCheck className="h-3 w-3 text-green-500" />
+                <FiCheck className="size-icon-md text-up" />
             ) : (
-                <FiCopy className="h-3 w-3" />
+                <FiCopy className="size-icon-md" />
             )}
             <span className="sr-only">Copy {label}</span>
         </Button>
@@ -1001,7 +1001,7 @@ export function BlockOverview({
                             >
                                 {isNavigating === 'prev' ? (
                                     <>
-                                        <FiLoader className="mr-1 h-3 w-3 animate-spin" />
+                                        <FiLoader className="size-icon-md mr-1 animate-spin" />
                                         {isMobile ? '←' : '← Prev'}
                                     </>
                                 ) : (
@@ -1017,7 +1017,7 @@ export function BlockOverview({
                             >
                                 {isNavigating === 'next' ? (
                                     <>
-                                        <FiLoader className="mr-1 h-3 w-3 animate-spin" />
+                                        <FiLoader className="size-icon-md mr-1 animate-spin" />
                                         {isMobile ? '→' : 'Next →'}
                                     </>
                                 ) : (
@@ -1039,18 +1039,18 @@ export function BlockOverview({
                             >
                                 {showUTC ? (
                                     <>
-                                        <FiToggleRight className="mr-1 h-3 w-3" />
+                                        <FiToggleRight className="size-icon-md mr-1" />
                                         UTC
                                     </>
                                 ) : (
                                     <>
-                                        <FiToggleLeft className="mr-1 h-3 w-3" />
+                                        <FiToggleLeft className="size-icon-md mr-1" />
                                         Local
                                     </>
                                 )}
                             </Button>
                             <div className="flex items-center gap-2">
-                                <FiClock className="text-muted-foreground h-4 w-4" />
+                                <FiClock className="size-icon-sm text-muted-foreground" />
                                 <span className="text-sm">
                                     {showUTC
                                         ? format(
@@ -1071,7 +1071,7 @@ export function BlockOverview({
                 <Tabs value={activeTab} onValueChange={handleTabChange} className="mt-4">
                     <TabsList>
                         <TabsTrigger value="extrinsics" className="flex items-center gap-2">
-                            <FiActivity className="h-4 w-4" />
+                            <FiActivity className="size-icon-md" />
                             Extrinsics ({isLoading ? '…' : extrinsics.length})
                         </TabsTrigger>
                         {/* Kept enabled during the live preview even though system
@@ -1092,7 +1092,7 @@ export function BlockOverview({
                                     : undefined
                             }
                         >
-                            <FiLayers className="h-4 w-4" />
+                            <FiLayers className="size-icon-md" />
                             System Events
                         </TabsTrigger>
                     </TabsList>
@@ -1106,7 +1106,7 @@ export function BlockOverview({
                             </div>
                         ) : error || extrinsics.length === 0 ? (
                             <div className="flex h-[70vh] items-center justify-center px-4">
-                                <div className="bg-background/50 w-full max-w-md rounded-lg border border-gray-800 p-6 text-center">
+                                <div className="bg-background/50 w-full max-w-md rounded-lg border p-6 text-center">
                                     <FiActivity className="text-muted-foreground mx-auto h-12 w-12" />
                                     <h3 className="mt-2 text-sm font-semibold">
                                         Extrinsics unavailable
@@ -1122,27 +1122,13 @@ export function BlockOverview({
                                 <Table noScrollWrapper>
                                     <TableHeader>
                                         <TableRow>
-                                            <TableHead className="text-left font-bold">
-                                                Extrinsic
-                                            </TableHead>
-                                            <TableHead className="text-center font-bold">
-                                                Status
-                                            </TableHead>
-                                            <TableHead className="text-left font-bold">
-                                                Module
-                                            </TableHead>
-                                            <TableHead className="text-left font-bold">
-                                                Function
-                                            </TableHead>
-                                            <TableHead className="text-left font-bold">
-                                                From
-                                            </TableHead>
-                                            <TableHead className="text-center font-bold">
-                                                Signature
-                                            </TableHead>
-                                            <TableHead className="text-center font-bold">
-                                                Events
-                                            </TableHead>
+                                            <TableHead className="text-left">Extrinsic</TableHead>
+                                            <TableHead className="text-center">Status</TableHead>
+                                            <TableHead className="text-left">Module</TableHead>
+                                            <TableHead className="text-left">Function</TableHead>
+                                            <TableHead className="text-left">From</TableHead>
+                                            <TableHead className="text-center">Signature</TableHead>
+                                            <TableHead className="text-center">Events</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
@@ -1174,7 +1160,7 @@ export function BlockOverview({
                                                                 {`${blockNumber}-${extrinsic.extrinsic_index}`}
                                                             </Link>
                                                         )}
-                                                        <span className="text-muted-foreground ml-2 font-mono text-[11px]">
+                                                        <span className="text-muted-foreground ml-2 font-mono text-xs">
                                                             {extrinsic.extrinsic_hash.slice(0, 10)}
                                                             ...
                                                         </span>
@@ -1312,9 +1298,9 @@ export function BlockOverview({
                                                                 {expandedRows.has(
                                                                     extrinsic.extrinsic_index
                                                                 ) ? (
-                                                                    <FiChevronDown className="mr-1 h-3 w-3" />
+                                                                    <FiChevronDown className="size-icon-md mr-1" />
                                                                 ) : (
-                                                                    <FiChevronRight className="mr-1 h-3 w-3" />
+                                                                    <FiChevronRight className="size-icon-md mr-1" />
                                                                 )}
                                                                 {expandedRows.has(
                                                                     extrinsic.extrinsic_index
@@ -1364,7 +1350,7 @@ export function BlockOverview({
                 >
                     {isNavigating === 'prev' ? (
                         <>
-                            <FiLoader className="mr-2 h-4 w-4 animate-spin" />←{' '}
+                            <FiLoader className="size-icon-md mr-2 animate-spin" />←{' '}
                             {isMobile ? 'Prev' : 'Previous Block'}
                         </>
                     ) : (
@@ -1379,7 +1365,7 @@ export function BlockOverview({
                 >
                     {isNavigating === 'next' ? (
                         <>
-                            <FiLoader className="mr-2 h-4 w-4 animate-spin" />
+                            <FiLoader className="size-icon-md mr-2 animate-spin" />
                             {isMobile ? 'Next' : 'Next Block'} →
                         </>
                     ) : (

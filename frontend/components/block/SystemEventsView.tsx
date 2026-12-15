@@ -213,7 +213,7 @@ export function SystemEventsView({ blockNumber }: SystemEventsViewProps) {
     if (currentError) {
         return (
             <div className="flex h-full flex-col items-center justify-center px-4 py-8">
-                <div className="bg-background/50 w-full max-w-md rounded-lg border border-gray-800 p-6">
+                <div className="bg-background/50 w-full max-w-md rounded-lg border p-6">
                     <div className="text-center">
                         <FiPackage className="text-muted-foreground mx-auto h-12 w-12" />
                         <h3 className="mt-2 text-sm font-semibold">System events unavailable</h3>
@@ -303,8 +303,8 @@ export function SystemEventsView({ blockNumber }: SystemEventsViewProps) {
                                         id={`event-${event.event_idx}`}
                                         className={
                                             highlightActive && event.event_idx === highlightEventIdx
-                                                ? 'border-blue-500/60 ring-2 ring-blue-500/60'
-                                                : 'border-border/50'
+                                                ? 'bg-interactive-selected'
+                                                : 'bg-card'
                                         }
                                     >
                                         <CardHeader className="px-3 py-2 pb-2">
@@ -315,7 +315,7 @@ export function SystemEventsView({ blockNumber }: SystemEventsViewProps) {
                                                             event.event_name as string
                                                         );
                                                         return (
-                                                            <IconComponent className="h-4 w-4 text-blue-500" />
+                                                            <IconComponent className="size-icon-sm text-brand" />
                                                         );
                                                     })()}
                                                     <span className="px-1.5 py-0.5 text-sm font-medium">
@@ -323,16 +323,16 @@ export function SystemEventsView({ blockNumber }: SystemEventsViewProps) {
                                                     </span>
                                                 </CardTitle>
                                                 <button
-                                                    className="text-muted-foreground hover:text-primary flex items-center gap-1 font-mono text-xs transition-colors"
+                                                    className="text-muted-foreground hover:text-foreground flex items-center gap-1 text-xs transition-colors"
                                                     onClick={() =>
                                                         copyEventLink(event.event_idx as number)
                                                     }
                                                     title="Copy link to this event"
                                                 >
                                                     {copiedEventIdx === event.event_idx ? (
-                                                        <FiCheck className="h-3 w-3 text-green-500" />
+                                                        <FiCheck className="size-icon-md text-up" />
                                                     ) : (
-                                                        <FiLink className="h-3 w-3" />
+                                                        <FiLink className="size-icon-md" />
                                                     )}
                                                     #{event.event_idx as number}
                                                 </button>

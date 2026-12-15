@@ -1213,7 +1213,7 @@ export default function TransferAlpha() {
                                                         </span>
                                                     </div>
                                                     {lastChecked && (
-                                                        <div className="mt-1 text-[10px] opacity-70">
+                                                        <div className="mt-1 text-xs opacity-70">
                                                             Last checked:{' '}
                                                             {lastChecked.toLocaleTimeString()}
                                                         </div>
@@ -1394,9 +1394,9 @@ export default function TransferAlpha() {
                                     {destinationColdkey && (
                                         <div className="absolute top-1/2 right-3 -translate-y-1/2 transform">
                                             {isValidColdkey(destinationColdkey) ? (
-                                                <FiCheck className="h-5 w-5 text-green-500" />
+                                                <FiCheck className="size-icon-lg text-up" />
                                             ) : (
-                                                <FiX className="h-5 w-5 text-red-500" />
+                                                <FiX className="size-icon-lg text-down" />
                                             )}
                                         </div>
                                     )}
@@ -1606,7 +1606,7 @@ export default function TransferAlpha() {
                                 </div>
                                 {isApyDataLoading ? (
                                     <div className="text-muted-foreground border-border bg-background/50 flex items-center justify-center rounded border py-3 text-sm">
-                                        <FiLoader className="mr-2 h-4 w-4 animate-spin" />
+                                        <FiLoader className="size-icon-sm mr-2 animate-spin" />
                                         Loading validators...
                                     </div>
                                 ) : validators.length === 0 ? (
@@ -1706,7 +1706,7 @@ export default function TransferAlpha() {
                                             >
                                                 MAX
                                             </Button>
-                                            <div className="bg-primary text-primary-foreground flex h-10 items-center justify-center rounded px-3 font-medium">
+                                            <div className="bg-foreground text-background flex h-10 items-center justify-center rounded px-3 font-medium">
                                                 <Ticker symbol={selectedTokenSymbol} />
                                             </div>
                                         </div>
@@ -1750,7 +1750,7 @@ export default function TransferAlpha() {
                     >
                         {(isLoading && txStatus === 'idle') || isApyDataLoading ? (
                             <>
-                                <FiLoader className="mr-2 h-4 w-4 animate-spin" />
+                                <FiLoader className="size-icon-md mr-2 animate-spin" />
                                 Loading
                             </>
                         ) : !selectedAccount ? (

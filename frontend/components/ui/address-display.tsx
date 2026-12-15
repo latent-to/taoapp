@@ -107,12 +107,12 @@ export function AddressDisplay({
         <Link
             href={target}
             title={title}
-            className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 hover:underline"
+            className="text-foreground decoration-muted-foreground inline-flex items-center gap-1 underline decoration-dotted underline-offset-2 hover:decoration-solid"
         >
             {body}
         </Link>
     ) : (
-        <span title={title} className="inline-flex items-center gap-1">
+        <span title={title} className="inline-flex min-w-0 items-center gap-1.5">
             {body}
         </span>
     );

@@ -20,7 +20,7 @@ function SubnetCell({ netuid }: { netuid: number }) {
     if (netuid === 0) {
         return (
             <span className="flex items-center gap-2">
-                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-gray-700 font-mono text-[9px]">
+                <span className="bg-surface flex h-4 w-4 items-center justify-center rounded-full font-sans text-xs">
                     τ
                 </span>
                 <span>TAO slot</span>

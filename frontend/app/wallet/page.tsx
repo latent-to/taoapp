@@ -321,12 +321,12 @@ export default function WalletPage() {
                                 disabled={isLoading}
                                 className="font-mono"
                             >
-                                <FiCreditCard className="mr-2" />
+                                <FiCreditCard className="size-icon-md mr-2" />
                                 {isLoading ? 'Connecting...' : 'Connect Wallet'}
                             </Button>
                             {error && (
                                 <p
-                                    className="text-destructive mt-4 font-mono text-sm"
+                                    className="text-destructive mt-4 text-sm"
                                     dangerouslySetInnerHTML={{ __html: error }}
                                 />
                             )}
@@ -358,7 +358,7 @@ export default function WalletPage() {
                                                 size="sm"
                                                 onClick={handleRefreshWallets}
                                                 disabled={isReconnecting}
-                                                className="flex h-8 w-full items-center justify-center gap-2 px-2 text-xs hover:border-green-500/10 hover:bg-green-500/10 hover:text-green-400 sm:w-auto sm:text-sm"
+                                                className="hover:border-up/10 hover:bg-up/10 hover:text-up flex h-8 w-full items-center justify-center gap-2 px-2 text-xs sm:w-auto sm:text-sm"
                                             >
                                                 <FiRefreshCw
                                                     className={`h-4 w-4 ${isReconnecting ? 'animate-spin' : ''}`}
@@ -379,9 +379,9 @@ export default function WalletPage() {
                                                 variant="outline"
                                                 size="sm"
                                                 onClick={openModal}
-                                                className="flex h-8 w-full items-center justify-center gap-1 px-2 text-xs hover:border-blue-500/10 hover:bg-blue-500/10 hover:text-blue-400 sm:w-auto sm:text-sm"
+                                                className="hover:bg-interactive-hover hover:text-foreground flex h-8 w-full items-center justify-center gap-1 px-2 text-xs sm:w-auto sm:text-sm"
                                             >
-                                                <FiPlus className="h-4 w-4" />
+                                                <FiPlus className="size-icon-md" />
                                                 <span className="hidden sm:inline">Add Wallet</span>
                                                 <span className="sm:hidden">Add</span>
                                             </Button>
@@ -396,9 +396,9 @@ export default function WalletPage() {
                                                 variant="outline"
                                                 size="sm"
                                                 onClick={disconnect}
-                                                className="flex h-8 w-full items-center justify-center gap-1 border-red-500/30 px-2 text-xs text-red-400 hover:border-red-500/10 hover:bg-red-500/10 hover:text-red-300 sm:w-auto sm:text-sm"
+                                                className="border-down/30 text-down hover:border-down/10 hover:bg-down/10 hover:text-down flex h-8 w-full items-center justify-center gap-1 px-2 text-xs sm:w-auto sm:text-sm"
                                             >
-                                                <FiX className="h-4 w-4" />
+                                                <FiX className="size-icon-md" />
                                                 <span className="hidden sm:inline">
                                                     Disconnect All
                                                 </span>
@@ -419,9 +419,9 @@ export default function WalletPage() {
                                                 size="sm"
                                                 onClick={() => setIsCreateProxyOpen(true)}
                                                 disabled={connectedAccounts.length === 0}
-                                                className="flex h-8 w-full items-center justify-center gap-1 px-2 text-xs hover:border-green-500/10 hover:bg-green-500/10 hover:text-green-400 sm:w-auto sm:text-sm"
+                                                className="hover:border-up/10 hover:bg-up/10 hover:text-up flex h-8 w-full items-center justify-center gap-1 px-2 text-xs sm:w-auto sm:text-sm"
                                             >
-                                                <FiLink className="h-4 w-4" />
+                                                <FiLink className="size-icon-md" />
                                                 <span className="hidden sm:inline">
                                                     Create Proxy
                                                 </span>
@@ -439,9 +439,9 @@ export default function WalletPage() {
                                                 size="sm"
                                                 onClick={() => setIsAddProxyModalOpen(true)}
                                                 disabled={connectedAccounts.length === 0}
-                                                className="flex h-8 w-full items-center justify-center gap-1 px-2 text-xs hover:border-blue-500/10 hover:bg-blue-500/10 hover:text-blue-400 sm:w-auto sm:text-sm"
+                                                className="hover:bg-interactive-hover hover:text-foreground flex h-8 w-full items-center justify-center gap-1 px-2 text-xs sm:w-auto sm:text-sm"
                                             >
-                                                <FiPlus className="h-4 w-4" />
+                                                <FiPlus className="size-icon-md" />
                                                 <span className="hidden sm:inline">Add Proxy</span>
                                                 <span className="sm:hidden">Add</span>
                                             </Button>
@@ -460,9 +460,9 @@ export default function WalletPage() {
                                                     setIsRevokeProxyOpen(true);
                                                 }}
                                                 disabled={connectedAccounts.length === 0}
-                                                className="flex h-8 w-full items-center justify-center gap-1 px-2 text-xs hover:border-orange-500/10 hover:bg-orange-500/10 hover:text-orange-400 sm:w-auto sm:text-sm"
+                                                className="hover:border-warning/10 hover:bg-warning/10 hover:text-warning flex h-8 w-full items-center justify-center gap-1 px-2 text-xs sm:w-auto sm:text-sm"
                                             >
-                                                <FiSlash className="h-4 w-4" />
+                                                <FiSlash className="size-icon-md" />
                                                 <span className="hidden sm:inline">
                                                     Revoke Proxy
                                                 </span>
@@ -480,9 +480,9 @@ export default function WalletPage() {
                                                 size="sm"
                                                 onClick={() => setIsRemoveAllProxiesOpen(true)}
                                                 disabled={proxyAccounts.length === 0}
-                                                className="flex h-8 w-full items-center justify-center gap-1 border-red-500/30 px-2 text-xs text-red-400 hover:border-red-500/10 hover:bg-red-500/10 hover:text-red-300 sm:w-auto sm:text-sm"
+                                                className="border-down/30 text-down hover:border-down/10 hover:bg-down/10 hover:text-down flex h-8 w-full items-center justify-center gap-1 px-2 text-xs sm:w-auto sm:text-sm"
                                             >
-                                                <FiX className="h-4 w-4" />
+                                                <FiX className="size-icon-md" />
                                                 <span className="hidden sm:inline">Forget All</span>
                                                 <span className="sm:hidden">Forget</span>
                                             </Button>
@@ -500,10 +500,10 @@ export default function WalletPage() {
                         <div className="space-y-4">
                             <div className="border-border/50 space-y-3 border-b pb-3">
                                 <div>
-                                    <h3 className="mb-1 text-sm font-medium text-green-700 dark:text-green-400">
+                                    <h3 className="text-up mb-1 text-sm font-medium">
                                         Active Account
                                     </h3>
-                                    <p className="text-primary text-lg font-semibold">
+                                    <p className="text-foreground text-lg font-semibold">
                                         {selectedAccount.name || 'Unnamed Account'}
                                     </p>
                                 </div>
@@ -616,7 +616,7 @@ export default function WalletPage() {
                                                         className="flex-1 gap-1.5"
                                                     >
                                                         Connected Accounts
-                                                        <span className="bg-muted-foreground/20 rounded-full px-1.5 py-0.5 text-[10px] leading-none">
+                                                        <span className="bg-muted-foreground/20 rounded-full px-1.5 py-0.5 text-xs leading-none">
                                                             {connectedAccounts.length}
                                                         </span>
                                                     </TabsTrigger>
@@ -634,7 +634,7 @@ export default function WalletPage() {
                                                         className="flex-1 gap-1.5"
                                                     >
                                                         Added Proxies
-                                                        <span className="bg-muted-foreground/20 rounded-full px-1.5 py-0.5 text-[10px] leading-none">
+                                                        <span className="bg-muted-foreground/20 rounded-full px-1.5 py-0.5 text-xs leading-none">
                                                             {proxyAccounts.length}
                                                         </span>
                                                     </TabsTrigger>
@@ -677,7 +677,7 @@ export default function WalletPage() {
                                                                 size={32}
                                                             />
                                                             <div className="flex min-w-0 flex-1 flex-col">
-                                                                <span className="truncate text-sm font-medium">
+                                                                <span className="truncate text-sm font-normal">
                                                                     {account.name ||
                                                                         'Unnamed Account'}
                                                                 </span>
@@ -693,7 +693,7 @@ export default function WalletPage() {
                                                                     >
                                                                         <Tooltip>
                                                                             <TooltipTrigger asChild>
-                                                                                <span className="mt-1 inline-flex w-fit cursor-default rounded bg-blue-500/15 px-1.5 py-0.5 text-[10px] font-medium text-blue-400 sm:hidden">
+                                                                                <span className="bg-brand/15 text-brand mt-1 inline-flex w-fit cursor-default rounded px-1.5 py-0.5 text-xs font-medium sm:hidden">
                                                                                     {providerLabel}
                                                                                 </span>
                                                                             </TooltipTrigger>
@@ -710,7 +710,7 @@ export default function WalletPage() {
                                                                 <TooltipProvider delayDuration={0}>
                                                                     <Tooltip>
                                                                         <TooltipTrigger asChild>
-                                                                            <span className="hidden shrink-0 cursor-default rounded bg-blue-500/15 px-1.5 py-0.5 text-[10px] font-medium text-blue-400 sm:inline-flex">
+                                                                            <span className="bg-brand/15 text-brand hidden shrink-0 cursor-default rounded px-1.5 py-0.5 text-xs font-medium sm:inline-flex">
                                                                                 {providerLabel}
                                                                             </span>
                                                                         </TooltipTrigger>
@@ -747,7 +747,7 @@ export default function WalletPage() {
                                                                                 );
                                                                             }}
                                                                         >
-                                                                            <IoEyeOff className="h-3.5 w-3.5" />
+                                                                            <IoEyeOff className="size-icon-md" />
                                                                         </Button>
                                                                     </TooltipTrigger>
                                                                     <TooltipContent side="top">
@@ -772,7 +772,7 @@ export default function WalletPage() {
                                 <TabsContent value="proxy">
                                     {verifyingProxies && (
                                         <div className="text-muted-foreground mb-2 flex items-center gap-2 text-xs">
-                                            <FiRefreshCw className="h-3 w-3 animate-spin" />
+                                            <FiRefreshCw className="size-icon-md animate-spin" />
                                             Verifying proxies on-chain...
                                         </div>
                                     )}
@@ -845,7 +845,7 @@ export default function WalletPage() {
                                                                             to use —{' '}
                                                                             <button
                                                                                 type="button"
-                                                                                className="cursor-pointer underline hover:text-amber-400"
+                                                                                className="hover:text-warning cursor-pointer underline"
                                                                                 onClick={e => {
                                                                                     e.stopPropagation();
                                                                                     openModal();
@@ -858,8 +858,8 @@ export default function WalletPage() {
                                                                 )}
                                                                 {isStale && (
                                                                     <div className="mt-1.5 flex items-center gap-1.5">
-                                                                        <FiAlertTriangle className="h-3 w-3 shrink-0 text-amber-500" />
-                                                                        <span className="text-xs text-amber-500">
+                                                                        <FiAlertTriangle className="size-icon-sm text-warning shrink-0" />
+                                                                        <span className="text-warning text-xs">
                                                                             Not found on-chain. This
                                                                             proxy may have been
                                                                             revoked.
@@ -871,7 +871,7 @@ export default function WalletPage() {
                                                                 <TooltipProvider delayDuration={0}>
                                                                     <Tooltip>
                                                                         <TooltipTrigger asChild>
-                                                                            <span className="cursor-default rounded-full bg-blue-500/15 px-2 py-0.5 text-[10px] font-medium text-blue-400">
+                                                                            <span className="bg-brand/15 text-brand cursor-default rounded-full px-2 py-0.5 text-xs font-medium">
                                                                                 {account.proxy
                                                                                     ?.forceProxyType ||
                                                                                     'Any'}
@@ -885,7 +885,7 @@ export default function WalletPage() {
                                                                 <TooltipProvider delayDuration={0}>
                                                                     <Tooltip>
                                                                         <TooltipTrigger asChild>
-                                                                            <span className="text-muted-foreground cursor-default rounded-full bg-white/5 px-2 py-0.5 text-[10px] font-medium">
+                                                                            <span className="text-muted-foreground bg-foreground/5 cursor-default rounded-full px-2 py-0.5 text-xs font-medium">
                                                                                 {account.proxy
                                                                                     ?.delay ??
                                                                                     0}{' '}
@@ -915,7 +915,7 @@ export default function WalletPage() {
                                                                                     <Button
                                                                                         variant="ghost"
                                                                                         size="icon"
-                                                                                        className="text-muted-foreground/90 h-6 w-6 shrink-0 transition-colors hover:text-orange-400"
+                                                                                        className="text-muted-foreground/90 hover:text-warning h-6 w-6 shrink-0 transition-colors"
                                                                                         disabled={
                                                                                             !realConnected
                                                                                         }
@@ -951,7 +951,7 @@ export default function WalletPage() {
                                                                                             }
                                                                                         }}
                                                                                     >
-                                                                                        <FiSlash className="h-3.5 w-3.5" />
+                                                                                        <FiSlash className="size-icon-md" />
                                                                                     </Button>
                                                                                 </TooltipTrigger>
                                                                                 <TooltipContent
@@ -1000,7 +1000,7 @@ export default function WalletPage() {
                                                                                 );
                                                                             }}
                                                                         >
-                                                                            <FiX className="h-3.5 w-3.5" />
+                                                                            <FiX className="size-icon-md" />
                                                                         </Button>
                                                                     </TooltipTrigger>
                                                                     <TooltipContent
@@ -1061,9 +1061,9 @@ export default function WalletPage() {
                             <span>See hidden accounts in </span>
                             <span
                                 onClick={() => openModal()}
-                                className="text-primary hover:text-primary/80 flex cursor-pointer items-center gap-1 underline"
+                                className="text-foreground hover:text-foreground/80 flex cursor-pointer items-center gap-1 underline"
                             >
-                                <MdOutlineAddCard className="inline-block h-3 w-3" />{' '}
+                                <MdOutlineAddCard className="size-icon-sm inline-block" />{' '}
                                 <span>Manage Wallets</span>
                             </span>
                         </p>
@@ -1130,7 +1130,7 @@ export default function WalletPage() {
                     <DialogContent className="sm:max-w-2xl">
                         <DialogHeader>
                             <div className="flex items-center gap-2">
-                                <FiAlertTriangle className="h-5 w-5 shrink-0 text-red-400" />
+                                <FiAlertTriangle className="text-down h-5 w-5 shrink-0" />
                                 <DialogTitle>Forget All Proxy Accounts</DialogTitle>
                             </div>
                             <DialogDescription className="pt-2">

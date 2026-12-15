@@ -366,12 +366,12 @@ export function PortfolioContent({ initialTab }: { initialTab: TabType }) {
                 <PortfolioStatsBanner />
                 <div className="grid gap-4 lg:grid-cols-5">
                     <div className="lg:col-span-2">
-                        <div className="h-[340px] overflow-hidden rounded-lg border">
+                        <div className="h-[340px] overflow-hidden border">
                             <ColdkeyPieChart />
                         </div>
                     </div>
                     <div className="lg:col-span-3">
-                        <div className="h-[340px] overflow-hidden rounded-lg border">
+                        <div className="h-[340px] overflow-hidden border">
                             <ColdkeyBalance />
                         </div>
                     </div>
@@ -397,7 +397,7 @@ function WalletHeader() {
         <>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 {/* Left: Inline wallet selector with copy/map */}
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                     <InlineWalletSelector />
                     <AddressLabelControl key={coldkey} address={coldkey} />
                 </div>

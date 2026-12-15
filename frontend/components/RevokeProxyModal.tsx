@@ -385,7 +385,7 @@ export function RevokeProxyModal({
 
                             {loading && (
                                 <div className="text-muted-foreground flex items-center gap-2 py-4 text-sm">
-                                    <FiLoader className="h-4 w-4 animate-spin" />
+                                    <FiLoader className="size-icon-sm animate-spin" />
                                     Loading proxies...
                                 </div>
                             )}
@@ -436,7 +436,7 @@ export function RevokeProxyModal({
                                                                 disabled={status === 'submitting'}
                                                                 className="cursor-pointer"
                                                             />
-                                                            <span className="rounded-full bg-blue-500/15 px-2 py-0.5 text-[10px] font-medium text-blue-400">
+                                                            <span className="bg-brand/15 text-brand rounded-full px-2 py-0.5 text-xs font-medium">
                                                                 {proxy.proxyType}
                                                             </span>
                                                             <span className="text-muted-foreground text-xs">
@@ -484,10 +484,10 @@ export function RevokeProxyModal({
                     )}
 
                     {hasInsufficientBalance && (
-                        <div className="rounded-md border border-amber-500/20 bg-amber-500/5 p-3">
+                        <div className="border-warning/20 bg-warning/5 rounded-md border p-3">
                             <div className="flex items-start">
-                                <FiAlertCircle className="mt-0.5 mr-2 h-4 w-4 shrink-0 text-amber-500" />
-                                <span className="text-xs text-amber-600 dark:text-amber-400">
+                                <FiAlertCircle className="text-warning mt-0.5 mr-2 h-4 w-4 shrink-0" />
+                                <span className="text-warning text-xs">
                                     Insufficient balance to cover the transaction fee.
                                 </span>
                             </div>
@@ -496,15 +496,15 @@ export function RevokeProxyModal({
 
                     {/* Status messages */}
                     {status === 'submitting' && statusMessage && (
-                        <div className="flex items-center text-blue-500">
-                            <FiLoader className="mr-2 h-3 w-3 animate-spin" />
+                        <div className="text-brand flex items-center">
+                            <FiLoader className="size-icon-sm mr-2 animate-spin" />
                             <span className="text-xs">{statusMessage}</span>
                         </div>
                     )}
 
                     {status === 'success' && (
-                        <div className="flex items-center text-green-600">
-                            <FiCheck className="mr-2 h-4 w-4" />
+                        <div className="text-up flex items-center">
+                            <FiCheck className="size-icon-sm mr-2" />
                             <span className="text-sm font-medium">{statusMessage}</span>
                         </div>
                     )}
@@ -540,7 +540,7 @@ export function RevokeProxyModal({
                             >
                                 {status === 'submitting' ? (
                                     <>
-                                        <FiLoader className="mr-2 h-4 w-4 animate-spin" />
+                                        <FiLoader className="size-icon-md mr-2 animate-spin" />
                                         Revoking...
                                     </>
                                 ) : status === 'error' ? (
@@ -561,7 +561,7 @@ export function RevokeProxyModal({
                 <DialogContent className="sm:max-w-lg">
                     <DialogHeader>
                         <div className="flex items-center gap-2">
-                            <FiAlertTriangle className="h-5 w-5 shrink-0 text-red-400" />
+                            <FiAlertTriangle className="text-down h-5 w-5 shrink-0" />
                             <DialogTitle>Confirm Revoke</DialogTitle>
                         </div>
                         <DialogDescription asChild className="pt-2">

@@ -237,7 +237,7 @@ export function RegisterHotkeyDialog({
                             </SelectContent>
                         </Select>
                         {subnetScreenerItems.length === 0 && screenerLoadError && (
-                            <p className="text-xs text-zinc-400">
+                            <p className="text-muted-foreground text-xs">
                                 Could not load the subnet list.{' '}
                                 <button
                                     type="button"
@@ -269,7 +269,7 @@ export function RegisterHotkeyDialog({
                                 <>
                                     <p>
                                         • Current registration cost:{' '}
-                                        <span className="font-medium text-zinc-200">
+                                        <span className="text-foreground font-medium">
                                             {formatNumber(burnTao, 4)} τ
                                         </span>{' '}
                                         (burned, non-refundable)
@@ -289,7 +289,7 @@ export function RegisterHotkeyDialog({
 
                     {registrationClosed && (
                         <div className="bg-destructive/10 text-destructive border-destructive/20 flex items-start gap-2 rounded-lg border px-3 py-2 sm:items-center sm:gap-3 sm:px-4 sm:py-3">
-                            <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0 sm:h-5 sm:w-5" />
+                            <FiAlertCircle className="size-icon-sm sm:size-icon-lg mt-0.5 shrink-0 sm:mt-0" />
                             <span className="text-xs break-words sm:text-sm">
                                 Registration is currently disabled on this subnet.
                             </span>
@@ -298,14 +298,14 @@ export function RegisterHotkeyDialog({
 
                     {error && (
                         <div className="bg-destructive/10 text-destructive border-destructive/20 flex items-start gap-2 rounded-lg border px-3 py-2 sm:items-center sm:gap-3 sm:px-4 sm:py-3">
-                            <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0 sm:h-5 sm:w-5" />
+                            <FiAlertCircle className="size-icon-sm sm:size-icon-lg mt-0.5 shrink-0 sm:mt-0" />
                             <span className="text-xs break-words sm:text-sm">{error}</span>
                         </div>
                     )}
 
                     {isSuccess && (
-                        <div className="flex items-start gap-2 rounded-lg border border-green-500/20 bg-green-500/10 px-3 py-2 text-green-500 sm:items-center sm:gap-3 sm:px-4 sm:py-3">
-                            <FiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0 sm:h-5 sm:w-5" />
+                        <div className="border-up/20 bg-up/10 text-up flex items-start gap-2 rounded-lg border px-3 py-2 sm:items-center sm:gap-3 sm:px-4 sm:py-3">
+                            <FiCheckCircle className="size-icon-sm sm:size-icon-lg mt-0.5 shrink-0 sm:mt-0" />
                             <span className="m-0 text-xs sm:text-sm">
                                 Success! Your hotkey is registered.
                             </span>
@@ -344,9 +344,9 @@ export function RegisterHotkeyDialog({
                             {isSubmitting ? (
                                 <>
                                     {txStatus === 'finalized' ? (
-                                        <FiCheckCircle className="mr-2 h-4 w-4" />
+                                        <FiCheckCircle className="size-icon-md mr-2" />
                                     ) : (
-                                        <FiLoader className="mr-2 h-4 w-4 animate-spin" />
+                                        <FiLoader className="size-icon-md mr-2 animate-spin" />
                                     )}
                                     {txStatus === 'signing' && 'Signing...'}
                                     {txStatus === 'broadcasting' && 'Broadcasting...'}

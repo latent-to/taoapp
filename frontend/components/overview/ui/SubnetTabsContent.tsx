@@ -12,8 +12,8 @@ import SubnetHyperparams from '@/components/SubnetHyperparams';
 import SubnetHoldersTable from '@/components/SubnetHolders';
 
 const TabSkeleton = () => (
-    <div className="bg-muted/20 flex min-h-[300px] w-full animate-pulse items-center justify-center rounded-lg">
-        <FiLoader className="text-muted-foreground h-6 w-6 animate-spin" />
+    <div className="bg-surface flex min-h-[300px] w-full animate-pulse items-center justify-center rounded-lg">
+        <FiLoader className="size-icon-xl text-muted-foreground animate-spin" />
     </div>
 );
 
@@ -83,8 +83,8 @@ interface SubnetTabsContentProps {
 
 // Chart loader component
 const ChartLoader = () => (
-    <div className="bg-muted/20 flex h-[250px] w-full animate-pulse items-center justify-center rounded-lg">
-        <FiLoader className="text-muted-foreground h-6 w-6 animate-spin" />
+    <div className="bg-surface flex h-[250px] w-full animate-pulse items-center justify-center rounded-lg">
+        <FiLoader className="size-icon-xl text-muted-foreground animate-spin" />
     </div>
 );
 

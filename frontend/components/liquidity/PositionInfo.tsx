@@ -31,7 +31,7 @@ export function PositionInfo({
                 {/* Position Size */}
                 <div>
                     <div className="mb-1.5 flex items-center justify-between">
-                        <span className="font-medium text-gray-300">Position Size:</span>
+                        <span className="text-muted-foreground font-medium">Position Size:</span>
                         <span className="font-mono font-semibold text-white">
                             {(taoAmount + alphaAmount * currentPrice).toFixed(6)} τ
                         </span>
@@ -64,7 +64,7 @@ export function PositionInfo({
                 {/* Claimable Fees */}
                 <div>
                     <div className="mb-1.5 flex items-center justify-between">
-                        <span className="font-medium text-gray-300">Claimable Fees:</span>
+                        <span className="text-muted-foreground font-medium">Claimable Fees:</span>
                         <span className="font-mono font-semibold text-white">
                             {(feesTao + feesAlpha * currentPrice).toFixed(6)} τ
                         </span>

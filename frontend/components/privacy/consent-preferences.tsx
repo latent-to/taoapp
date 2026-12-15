@@ -21,7 +21,7 @@ export function ConsentPreferences() {
 
     if (!mounted) {
         return (
-            <div className="bg-muted/30 mt-4 flex items-center gap-3 rounded-lg border p-3">
+            <div className="bg-surface mt-4 flex items-center gap-3 rounded-lg border p-3">
                 <div className="bg-muted h-6 w-11 animate-pulse rounded-full" />
                 <span className="text-muted-foreground text-sm">Loading preference…</span>
             </div>
@@ -29,7 +29,7 @@ export function ConsentPreferences() {
     }
 
     return (
-        <div className="bg-muted/30 mt-4 flex flex-wrap items-center gap-3 rounded-lg border p-3">
+        <div className="bg-surface mt-4 flex flex-wrap items-center gap-3 rounded-lg border p-3">
             <Switch id="analytics-consent" checked={checked} onCheckedChange={handleToggle} />
             <Label
                 htmlFor="analytics-consent"

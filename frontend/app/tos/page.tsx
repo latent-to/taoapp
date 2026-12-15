@@ -44,7 +44,7 @@ function Section({
     return (
         <section id={id} className="scroll-mt-6">
             <h2 className="text-foreground mb-3 flex items-center gap-2 text-lg font-semibold">
-                <span className="bg-primary/10 text-primary flex h-6 w-6 items-center justify-center rounded text-xs font-bold">
+                <span className="bg-foreground/10 text-foreground flex h-6 w-6 items-center justify-center rounded text-xs font-bold">
                     {number}
                 </span>
                 {title}
@@ -61,8 +61,8 @@ export default function TermsOfServicePage() {
         <div className="container max-w-6xl py-6">
             {/* Header */}
             <div className="mb-6 flex items-start gap-4">
-                <div className="bg-primary/10 flex h-12 w-12 shrink-0 items-center justify-center rounded-lg">
-                    <HiOutlineDocumentText className="text-primary h-6 w-6" />
+                <div className="bg-foreground/10 flex h-12 w-12 shrink-0 items-center justify-center rounded-lg">
+                    <HiOutlineDocumentText className="size-icon-xl text-foreground" />
                 </div>
                 <div>
                     <h2 className="text-foreground text-xl font-bold tracking-tight">
@@ -77,7 +77,7 @@ export default function TermsOfServicePage() {
                 <Card className="border-border/50">
                     <CardContent className="p-6">
                         {/* Intro */}
-                        <div className="bg-muted/30 mb-6 rounded-lg border p-4">
+                        <div className="bg-surface mb-6 rounded-lg border p-4">
                             <p className="text-muted-foreground text-sm leading-relaxed">
                                 This Terms of Service Agreement (&ldquo;Terms&rdquo;) governs your
                                 access to and use of TAOApp, all pages of TAOApp and any of its
@@ -411,13 +411,13 @@ export default function TermsOfServicePage() {
                         </div>
 
                         {/* Footer */}
-                        <div className="bg-muted/30 mt-6 flex flex-col gap-2 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="bg-surface mt-6 flex flex-col gap-2 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between">
                             <div className="text-muted-foreground flex items-center gap-2 text-sm">
-                                <HiOutlineClock className="h-4 w-4" />
+                                <HiOutlineClock className="size-icon-sm" />
                                 <span>Last Updated: May 12, 2025</span>
                             </div>
                             <div className="text-muted-foreground flex items-center gap-2 text-sm">
-                                <HiOutlineEnvelope className="h-4 w-4" />
+                                <HiOutlineEnvelope className="size-icon-sm" />
                                 <a
                                     href="mailto:legal@latent.to"
                                     className="hover:text-foreground transition-colors"
@@ -443,7 +443,7 @@ export default function TermsOfServicePage() {
                                             <a
                                                 key={section.id}
                                                 href={`#${section.id}`}
-                                                className="text-muted-foreground hover:text-foreground hover:bg-muted/50 block rounded px-2 py-1.5 text-xs transition-colors"
+                                                className="text-muted-foreground hover:text-foreground hover:bg-interactive-hover block rounded px-2 py-1.5 text-xs transition-colors"
                                             >
                                                 <span className="text-muted-foreground/60 mr-1.5">
                                                     {section.number}.

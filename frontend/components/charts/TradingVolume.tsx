@@ -144,7 +144,7 @@ export function TradingVolume(props: any) {
 
             {loading && (
                 <div className="flex h-64 items-center justify-center">
-                    <FiLoader className="h-8 w-8 animate-spin" />
+                    <FiLoader className="size-icon-2xl animate-spin" />
                 </div>
             )}
 
@@ -202,14 +202,14 @@ export function TradingVolume(props: any) {
                             />
                             <Bar
                                 dataKey="positive"
-                                fill="#4ade80"
+                                fill="var(--up)"
                                 stackId="stack"
                                 radius={[4, 4, 0, 0]}
                                 isAnimationActive={false}
                             />
                             <Bar
                                 dataKey="negative"
-                                fill="#f43f5e"
+                                fill="var(--down)"
                                 stackId="stack"
                                 radius={[4, 4, 0, 0]}
                                 isAnimationActive={false}

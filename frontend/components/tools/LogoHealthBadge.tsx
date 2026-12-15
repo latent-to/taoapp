@@ -31,19 +31,19 @@ export function LogoHealthBadge({
         switch (health.status) {
             case 'unset':
                 return {
-                    icon: <FiImage className="h-3.5 w-3.5" />,
+                    icon: <FiImage className="size-icon-sm" />,
                     text: 'No logo set',
                     tone: 'text-amber-500 border-amber-500/40 bg-amber-500/10',
                 };
             case 'checking':
                 return {
-                    icon: <FiLoader className="h-3.5 w-3.5 animate-spin" />,
+                    icon: <FiLoader className="size-icon-sm animate-spin" />,
                     text: 'Checking logo…',
                     tone: 'text-muted-foreground border-border',
                 };
             case 'ok':
                 return {
-                    icon: <FiCheckCircle className="h-3.5 w-3.5" />,
+                    icon: <FiCheckCircle className="size-icon-sm" />,
                     text: 'Logo loads',
                     tone: 'text-emerald-500 border-emerald-500/40 bg-emerald-500/10',
                 };
@@ -65,7 +65,7 @@ export function LogoHealthBadge({
     return (
         <span
             className={cn(
-                'inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[11px] font-medium',
+                'inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-xs font-medium',
                 view.tone,
                 className
             )}

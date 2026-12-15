@@ -156,7 +156,7 @@ export function MyValidatorsPage() {
     if (!selectedAccount) {
         return (
             <div className="flex h-full flex-col items-center justify-center px-4 py-16">
-                <div className="bg-background/50 w-full max-w-md rounded-lg border border-gray-800 p-6 text-center">
+                <div className="bg-background/50 w-full max-w-md rounded-lg border p-6 text-center">
                     <FiUsers className="text-muted-foreground mx-auto h-12 w-12" />
                     <h3 className="mt-2 text-sm font-semibold">Connect your wallet</h3>
                     <p className="text-muted-foreground mt-1 text-sm">
@@ -186,7 +186,7 @@ export function MyValidatorsPage() {
     if (hotkeysQuery.isError && !hotkeys) {
         return (
             <div className="flex h-full flex-col items-center justify-center px-4 py-16">
-                <div className="bg-background/50 w-full max-w-md rounded-lg border border-gray-800 p-6 text-center">
+                <div className="bg-background/50 w-full max-w-md rounded-lg border p-6 text-center">
                     <h3 className="text-sm font-semibold">Could not load your hotkeys</h3>
                     <p className="text-muted-foreground mt-1 text-sm">
                         {(hotkeysQuery.error as Error)?.message || 'Chain read failed.'}
@@ -230,7 +230,7 @@ export function MyValidatorsPage() {
             )}
 
             {hotkeys && hotkeys.length === 0 && (
-                <div className="bg-background/50 rounded-lg border border-gray-800 p-6 text-center">
+                <div className="bg-background/50 rounded-lg border p-6 text-center">
                     <h3 className="text-sm font-semibold">No hotkeys found</h3>
                     <p className="text-muted-foreground mt-1 text-sm">
                         This coldkey does not own any hotkeys on chain. Hotkeys are created in your
@@ -371,10 +371,10 @@ export function MyValidatorsPage() {
                                                         className={cn(
                                                             'text-right',
                                                             blocksAgo !== null && blocksAgo > 1000
-                                                                ? 'text-red-500'
+                                                                ? 'text-destructive'
                                                                 : blocksAgo !== null &&
                                                                     blocksAgo > 500
-                                                                  ? 'text-yellow-500'
+                                                                  ? 'text-warning'
                                                                   : undefined
                                                         )}
                                                     >
@@ -384,9 +384,7 @@ export function MyValidatorsPage() {
                                                     </TableCell>
                                                     <TableCell className="text-right">
                                                         {row.validatorPermit ? (
-                                                            <span className="text-emerald-500">
-                                                                Yes
-                                                            </span>
+                                                            <span className="text-up">Yes</span>
                                                         ) : (
                                                             <span className="text-muted-foreground">
                                                                 No

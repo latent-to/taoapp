@@ -153,7 +153,7 @@ export function FearGreedIndexChart({ chartData, loading, error }: FearGreedChar
 
             {loading && (
                 <div className="flex h-48 items-center justify-center">
-                    <FiLoader className="h-8 w-8 animate-spin" />
+                    <FiLoader className="size-icon-2xl animate-spin" />
                 </div>
             )}
 
@@ -307,7 +307,7 @@ export function FearGreedIndexChart({ chartData, loading, error }: FearGreedChar
                         {/* Subtle tao.app watermark in top-right */}
                         <div className="pointer-events-none absolute top-2 right-4 z-0 select-none">
                             <span
-                                className="text-base font-bold tracking-tight text-white/10 dark:text-white/10"
+                                className="text-foreground/10 text-base font-bold tracking-tight"
                                 style={{ letterSpacing: '0.05em', fontFamily: 'Geist, sans-serif' }}
                             >
                                 tao.app
@@ -363,7 +363,7 @@ export function FearGreedIndexChart({ chartData, loading, error }: FearGreedChar
                                     y="12%"
                                     textAnchor="start"
                                     fill="#00b16a"
-                                    className="text-[9px] md:block"
+                                    className="text-xs md:block"
                                 >
                                     Extreme Greed
                                 </text>
@@ -372,7 +372,7 @@ export function FearGreedIndexChart({ chartData, loading, error }: FearGreedChar
                                     y="32%"
                                     textAnchor="start"
                                     fill="#7cb518"
-                                    className="text-[9px] md:block"
+                                    className="text-xs md:block"
                                 >
                                     Greed
                                 </text>
@@ -381,7 +381,7 @@ export function FearGreedIndexChart({ chartData, loading, error }: FearGreedChar
                                     y="45%"
                                     textAnchor="start"
                                     fill="#ffd166"
-                                    className="text-[9px] md:block"
+                                    className="text-xs md:block"
                                 >
                                     Neutral
                                 </text>
@@ -390,7 +390,7 @@ export function FearGreedIndexChart({ chartData, loading, error }: FearGreedChar
                                     y="59%"
                                     textAnchor="start"
                                     fill="#ef7b45"
-                                    className="text-[9px] md:block"
+                                    className="text-xs md:block"
                                 >
                                     Fear
                                 </text>
@@ -399,7 +399,7 @@ export function FearGreedIndexChart({ chartData, loading, error }: FearGreedChar
                                     y="79%"
                                     textAnchor="start"
                                     fill="#d62828"
-                                    className="text-[9px] md:block"
+                                    className="text-xs md:block"
                                 >
                                     Extreme Fear
                                 </text>

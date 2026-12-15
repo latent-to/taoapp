@@ -136,13 +136,13 @@ export function LiquidityRangeChart({
                     <div className="mb-2 flex items-center justify-between">
                         <div className="flex items-center gap-2">
                             {data.isCurrentPriceRange && (
-                                <div className="h-2 w-2 animate-pulse rounded-full bg-amber-400"></div>
+                                <div className="bg-warning h-2 w-2 animate-pulse rounded-full"></div>
                             )}
-                            <span className="text-xs font-medium tracking-wide text-gray-300 uppercase">
+                            <span className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
                                 Price Range
                             </span>
                         </div>
-                        <span className="font-mono text-sm font-semibold text-white">
+                        <span className="text-foreground text-sm font-semibold">
                             {decimalFormatter(data.minPrice, 4)} -{' '}
                             {decimalFormatter(data.maxPrice, 4)}
                         </span>
@@ -181,24 +181,22 @@ export function LiquidityRangeChart({
                     </div>
 
                     {/* Total Row */}
-                    <div className="mt-2 flex items-center justify-between border-t border-gray-700/50 pt-2">
-                        <span className="text-sm font-semibold text-gray-200">Total</span>
+                    <div className="border-border/50 mt-2 flex items-center justify-between border-t pt-2">
+                        <span className="text-foreground text-sm font-semibold">Total</span>
                         <div className="flex items-center gap-2">
-                            <span className="font-mono text-sm font-bold text-white">
+                            <span className="text-foreground text-sm font-bold">
                                 {decimalFormatter(totalValue, 4)}
                             </span>
-                            <span className="text-xs text-gray-400">TAO</span>
+                            <span className="text-muted-foreground text-xs">TAO</span>
                         </div>
                     </div>
 
                     {/* Current Price Range Indicator */}
                     {data.isCurrentPriceRange && (
                         <div className="mt-2 flex items-center justify-center">
-                            <div className="flex items-center gap-1 rounded-full border border-green-500/30 bg-green-500/20 px-2 py-1">
-                                <div className="h-1 w-1 animate-pulse rounded-full bg-green-400"></div>
-                                <span className="text-xs font-medium text-green-400">
-                                    ACTIVE RANGE
-                                </span>
+                            <div className="border-up/30 bg-up/20 flex items-center gap-1 rounded-full border px-2 py-1">
+                                <div className="bg-up h-1 w-1 animate-pulse rounded-full"></div>
+                                <span className="text-up text-xs font-medium">ACTIVE RANGE</span>
                             </div>
                         </div>
                     )}
@@ -211,7 +209,7 @@ export function LiquidityRangeChart({
     if (loading) {
         return (
             <div className="flex h-64 items-center justify-center">
-                <div className="text-sm text-gray-400">Loading liquidity chart...</div>
+                <div className="text-muted-foreground text-sm">Loading liquidity chart...</div>
             </div>
         );
     }
@@ -219,7 +217,7 @@ export function LiquidityRangeChart({
     if (!bucketData.length) {
         return (
             <div className="flex h-64 items-center justify-center">
-                <div className="text-sm text-gray-400">No liquidity data available</div>
+                <div className="text-muted-foreground text-sm">No liquidity data available</div>
             </div>
         );
     }
@@ -229,7 +227,7 @@ export function LiquidityRangeChart({
             <div className="mb-6">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                        <h4 className="text-md font-semibold text-white">Distribution</h4>
+                        <h4 className="text-md text-foreground font-semibold">Distribution</h4>
                         <ClickableInfoTooltip
                             content={
                                 'Liquidity across price ranges. Buckets set chart granularity. Only showing 0 to 2x current price to avoid cluttering the chart.'
@@ -237,12 +235,12 @@ export function LiquidityRangeChart({
                         />
                     </div>
                     <div className="text-right">
-                        <p className="mb-2 hidden text-xs text-gray-500 sm:block">
+                        <p className="text-muted-foreground mb-2 hidden text-xs sm:block">
                             Total Positions: {positions.length}
                         </p>
                         {/* Bucket Count Slider */}
                         <div className="flex items-center gap-3">
-                            <span className="text-xs text-gray-400">Buckets:</span>
+                            <span className="text-muted-foreground text-xs">Buckets:</span>
                             <div className="relative flex h-5 w-16 items-center">
                                 <input
                                     type="range"
@@ -324,7 +322,7 @@ export function LiquidityRangeChart({
                     >
                         <CartesianGrid
                             strokeDasharray="3 3"
-                            className="stroke-gray-700"
+                            className="stroke-muted-foreground"
                             vertical={false}
                         />
                         <XAxis
@@ -351,7 +349,7 @@ export function LiquidityRangeChart({
                         <Bar
                             dataKey="taoAmount"
                             stackId="liquidity"
-                            fill="#3b82f6"
+                            fill="var(--chart-1)"
                             name="TAO"
                             radius={[0, 0, 0, 0]}
                         />

@@ -768,11 +768,11 @@ export function SubnetTransactionsTable({
                             title={timeDisplayModeTitle(timeMode)}
                         >
                             {timeMode === 'relative' ? (
-                                <MdSchedule className="h-3 w-3" />
+                                <MdSchedule className="size-icon-sm" />
                             ) : timeMode === 'utc' ? (
-                                <FiGlobe className="h-3 w-3" />
+                                <FiGlobe className="size-icon-sm" />
                             ) : (
-                                <MdCalendarToday className="h-3 w-3" />
+                                <MdCalendarToday className="size-icon-sm" />
                             )}
                         </Button>
                     </div>
@@ -958,7 +958,7 @@ export function SubnetTransactionsTable({
                 textAlign: 'right',
                 width: '180px',
                 format: (value: string) => (
-                    <ExtrinsicIdLink id={value} className="text-primary hover:underline" />
+                    <ExtrinsicIdLink id={value} className="text-foreground hover:underline" />
                 ),
             },
         ],
@@ -1043,7 +1043,7 @@ export function SubnetTransactionsTable({
                             {internalLoading || isSearchFetching ? (
                                 <FiLoader className="h-4 w-4 animate-spin md:mr-1" />
                             ) : (
-                                <FiRefreshCw className="h-4 w-4 md:mr-1" />
+                                <FiRefreshCw className="size-icon-sm md:size-icon-md" />
                             )}
                             <span className="hidden text-sm md:inline">Refresh</span>
                         </Button>
@@ -1247,8 +1247,8 @@ export function SubnetTransactionsTable({
                 </div>
 
                 {isLoading && localTransactions.length === 0 ? (
-                    <div className="flex items-center justify-center rounded-md border py-16">
-                        <FiLoader className="h-8 w-8 animate-spin" />
+                    <div className="flex items-center justify-center py-10">
+                        <FiLoader className="size-icon-2xl animate-spin" />
                     </div>
                 ) : (
                     <DragScrollWrapper className="h-[70vh] overflow-y-auto" ref={scrollRef}>
@@ -1368,7 +1368,7 @@ export function SubnetTransactionsTable({
                                         >
                                             {(internalLoading || isSearchFetching) && (
                                                 <div className="flex h-10 items-center justify-center">
-                                                    <FiLoader className="mr-2 h-4 w-4 animate-spin" />
+                                                    <FiLoader className="size-icon-sm mr-2 animate-spin" />
                                                     <span className="text-xs">
                                                         {isSearchFetching
                                                             ? 'Searching...'

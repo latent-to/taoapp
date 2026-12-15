@@ -1334,6 +1334,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource/commit-mono@npm:5.3.0":
+  version: 5.3.0
+  resolution: "@fontsource/commit-mono@npm:5.3.0"
+  checksum: 10c0/a659501cc7dfacb541c4b950ccf42e7e25338d81361c86dcc20761d2f948aa0fcd73055667f99dd6cecae51d728d41250afe2d5969dd6b60e4a18b688f3f3085
+  languageName: node
+  linkType: hard
+
 "@gemini-wallet/core@npm:0.3.2":
   version: 0.3.2
   resolution: "@gemini-wallet/core@npm:0.3.2"
@@ -15315,6 +15322,7 @@ __metadata:
     "@dnd-kit/core": "npm:6.3.1"
     "@dnd-kit/sortable": "npm:10.0.0"
     "@dnd-kit/utilities": "npm:3.2.2"
+    "@fontsource/commit-mono": "npm:5.3.0"
     "@layerzerolabs/lz-definitions": "npm:3.0.158"
     "@layerzerolabs/lz-v2-utilities": "npm:3.0.159"
     "@noble/ciphers": "npm:2.1.1"

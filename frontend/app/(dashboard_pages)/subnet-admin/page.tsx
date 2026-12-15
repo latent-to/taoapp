@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 
 export default function SubnetAdminPage() {
     return (
-        <div className="mx-auto w-full max-w-5xl">
+        <div className="w-full">
             <SubnetAdminHome />
         </div>
     );

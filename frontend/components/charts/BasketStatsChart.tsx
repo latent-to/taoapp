@@ -175,7 +175,7 @@ export function BasketStatsChart({
 
             {loading && (
                 <div className="flex h-64 items-center justify-center">
-                    <FiLoader className="h-8 w-8 animate-spin" />
+                    <FiLoader className="size-icon-2xl animate-spin" />
                 </div>
             )}
 
@@ -195,7 +195,7 @@ export function BasketStatsChart({
                 <div className="relative h-64">
                     <div className="pointer-events-none absolute top-2 right-4 z-0 select-none">
                         <span
-                            className="text-base font-bold tracking-tight text-white/10 dark:text-white/10"
+                            className="text-foreground/10 text-base font-bold tracking-tight"
                             style={{ letterSpacing: '0.05em', fontFamily: 'Geist' }}
                         >
                             tao.app

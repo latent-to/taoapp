@@ -157,8 +157,8 @@ export default function ProxyAuth({
         return (
             <div className="mb-4 rounded-lg border border-green-200 bg-green-50 p-4 dark:border-green-800 dark:bg-green-950">
                 <div className="mb-2 flex items-center justify-between">
-                    <div className="flex items-center text-green-600 dark:text-green-400">
-                        <FiCheck className="mr-2 h-4 w-4" />
+                    <div className="text-up flex items-center">
+                        <FiCheck className="size-icon-sm mr-2" />
                         <span className="font-semibold">Proxy Authorized</span>
                     </div>
                     <Button
@@ -200,7 +200,7 @@ export default function ProxyAuth({
                     href="https://wiki.polkadot.network/learn/learn-proxies/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-600 underline hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+                    className="text-brand hover:text-brand-hover underline"
                 >
                     proxy account
                 </a>{' '}
@@ -234,10 +234,10 @@ export default function ProxyAuth({
             </div>
 
             {hasInsufficientBalance && (
-                <div className="mb-3 rounded-md border border-yellow-200 bg-yellow-50 p-3 dark:border-yellow-800 dark:bg-yellow-950">
+                <div className="border-warning bg-warning/10 mb-3 rounded-md border p-3">
                     <div className="flex items-start">
-                        <FiAlertCircle className="mt-0.5 mr-2 h-4 w-4 flex-shrink-0 text-yellow-600" />
-                        <span className="text-xs text-yellow-800 dark:text-yellow-200">
+                        <FiAlertCircle className="text-warning mt-0.5 mr-2 h-4 w-4 flex-shrink-0" />
+                        <span className="text-warning text-xs">
                             Insufficient balance: at least {MIN_PROXY_BALANCE} TAO is required to
                             set up a proxy.
                         </span>
@@ -246,17 +246,17 @@ export default function ProxyAuth({
             )}
 
             {authError && (
-                <div className="mb-3 rounded-md border border-red-200 bg-red-50 p-3 dark:border-red-800 dark:bg-red-950">
+                <div className="border-down bg-down/10 mb-3 rounded-md border p-3">
                     <div className="flex items-start">
-                        <FiAlertCircle className="mt-0.5 mr-2 h-4 w-4 flex-shrink-0 text-red-500" />
-                        <span className="text-xs text-red-700 dark:text-red-300">{authError}</span>
+                        <FiAlertCircle className="text-down mt-0.5 mr-2 h-4 w-4 flex-shrink-0" />
+                        <span className="text-down text-xs">{authError}</span>
                     </div>
                 </div>
             )}
 
             {transactionStatus && !authError && (
-                <div className="mb-3 flex items-center text-blue-500">
-                    <FiLoader className="mr-1 h-3 w-3 animate-spin" />
+                <div className="text-brand mb-3 flex items-center">
+                    <FiLoader className="size-icon-sm mr-1 animate-spin" />
                     <span className="text-xs">{transactionStatus}</span>
                 </div>
             )}
@@ -273,7 +273,7 @@ export default function ProxyAuth({
             >
                 {proxyAuthStatus === 'authorizing' ? (
                     <>
-                        <FiLoader className="mr-2 h-4 w-4 animate-spin" />
+                        <FiLoader className="size-icon-md mr-2 animate-spin" />
                         Setting up Proxy...
                     </>
                 ) : (

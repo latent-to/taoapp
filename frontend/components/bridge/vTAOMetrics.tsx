@@ -181,7 +181,7 @@ export function VTAOMetrics() {
 
             <CardContent className="relative z-10 space-y-3">
                 {/* Exchange Rate */}
-                <div className="bg-muted/50 space-y-1.5 rounded-lg p-3">
+                <div className="bg-surface space-y-1.5 rounded-lg p-3">
                     <div className="flex items-center justify-between">
                         <span className="text-muted-foreground text-sm">Exchange Rate</span>
                         <span className="text-muted-foreground text-xs">TAO per vTAO</span>
@@ -197,7 +197,7 @@ export function VTAOMetrics() {
                 </div>
 
                 {/* Current Stake */}
-                <div className="bg-muted/50 space-y-1.5 rounded-lg p-3">
+                <div className="bg-surface space-y-1.5 rounded-lg p-3">
                     <div className="flex items-center justify-between">
                         <span className="text-muted-foreground text-sm">Total Staked</span>
                         <span className="text-muted-foreground text-xs">TAO</span>
@@ -213,7 +213,7 @@ export function VTAOMetrics() {
                 </div>
 
                 {/* Total Supply */}
-                <div className="bg-muted/50 space-y-1.5 rounded-lg p-3">
+                <div className="bg-surface space-y-1.5 rounded-lg p-3">
                     <div className="flex items-center justify-between">
                         <span className="text-muted-foreground text-sm">Total Supply</span>
                         <span className="text-muted-foreground text-xs">vTAO</span>

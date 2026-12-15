@@ -50,12 +50,12 @@ const TYPE_COLOR: Record<BasketEventType, string> = {
 };
 
 const TYPE_ICON: Record<BasketEventType, React.ReactNode> = {
-    deposit: <FiArrowRight className="h-3.5 w-3.5 shrink-0" />,
-    buy_in: <FiArrowRight className="h-3.5 w-3.5 shrink-0" />,
-    claim: <FiArrowLeft className="h-3.5 w-3.5 shrink-0" />,
-    swap: <FiRefreshCw className="h-3.5 w-3.5 shrink-0" />,
-    conversion: <FiAlertTriangle className="h-3.5 w-3.5 shrink-0" />,
-    write_off: <FiXCircle className="h-3.5 w-3.5 shrink-0" />,
+    deposit: <FiArrowRight className="size-icon-sm shrink-0" />,
+    buy_in: <FiArrowRight className="size-icon-sm shrink-0" />,
+    claim: <FiArrowLeft className="size-icon-sm shrink-0" />,
+    swap: <FiRefreshCw className="size-icon-md shrink-0" />,
+    conversion: <FiAlertTriangle className="size-icon-sm shrink-0" />,
+    write_off: <FiXCircle className="size-icon-sm shrink-0" />,
 };
 
 /** Filter-bar chip colours (border + text) per type, active state only. */
@@ -210,15 +210,17 @@ export function BasketActivityFeed({
             </div>
 
             {query.isLoading ? (
-                <div className="flex justify-center py-8 text-gray-500">
-                    <FiLoader className="h-5 w-5 animate-spin" />
+                <div className="text-muted-foreground flex justify-center py-8">
+                    <FiLoader className="size-icon-lg animate-spin" />
                 </div>
             ) : query.error ? (
-                <div className="py-6 text-center text-xs text-gray-500">
+                <div className="text-muted-foreground py-6 text-center text-xs">
                     Failed to load activity
                 </div>
             ) : items.length === 0 ? (
-                <div className="py-6 text-center text-xs text-gray-500">No activity yet</div>
+                <div className="text-muted-foreground py-6 text-center text-xs">
+                    No activity yet
+                </div>
             ) : (
                 <div className="overflow-x-auto">
                     <Table noScrollWrapper>
@@ -231,7 +233,7 @@ export function BasketActivityFeed({
                                 {head('shares', 'Shares', 'right')}
                                 {head('netuid', 'Subnet')}
                                 {head('alpha', 'Alpha', 'right')}
-                                <TableHead className="py-1.5 text-right font-bold">Block</TableHead>
+                                <TableHead className="text-right">Block</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -275,7 +277,7 @@ export function BasketActivityFeed({
                                         </TableCell>
                                         <TableCell
                                             className={cn(
-                                                'text-right font-mono whitespace-nowrap',
+                                                'text-right whitespace-nowrap',
                                                 item.shares ? color : undefined
                                             )}
                                         >
@@ -291,13 +293,13 @@ export function BasketActivityFeed({
                                                 <SubnetRef netuid={item.netuid} />
                                             )}
                                         </TableCell>
-                                        <TableCell className="text-right font-mono whitespace-nowrap">
+                                        <TableCell className="text-right whitespace-nowrap">
                                             {alphaCell(item)}
                                         </TableCell>
                                         <TableCell className="text-right">
                                             <Link
                                                 href={eventHref(item)}
-                                                className="font-mono text-blue-400 hover:underline"
+                                                className="text-link font-mono hover:underline"
                                                 title={
                                                     item.event_type === 'buy_in' ||
                                                     item.event_type === 'claim' ||
@@ -327,7 +329,7 @@ export function BasketActivityFeed({
                         disabled={query.isFetchingNextPage}
                     >
                         {query.isFetchingNextPage ? (
-                            <FiLoader className="h-4 w-4 animate-spin" />
+                            <FiLoader className="size-icon-md animate-spin" />
                         ) : (
                             'Load older'
                         )}

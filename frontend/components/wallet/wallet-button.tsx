@@ -91,7 +91,7 @@ function AccountFunds({
     }
 
     return (
-        <div className="flex shrink-0 flex-col items-end font-mono text-[10px] leading-tight tabular-nums [font-variant-ligatures:none]">
+        <div className="flex shrink-0 flex-col items-end text-xs leading-tight tabular-nums [font-variant-ligatures:none]">
             <span className="text-foreground">Balance: {formatTaoAmount(balance, 4)} τ</span>
             <span className="text-muted-foreground">Stake: {formatTaoAmount(stake ?? 0, 3)} τ</span>
         </div>
@@ -267,11 +267,11 @@ export function WalletButton() {
                         <span className="truncate text-xs font-medium sm:text-sm">
                             {selectedAccount.name || 'Wallet'}
                         </span>
-                        <span className="text-muted-foreground font-mono text-[10px] [font-variant-ligatures:none]">
+                        <span className="text-muted-foreground font-mono text-xs [font-variant-ligatures:none]">
                             {formatAddress(selectedAccount.address)}
                         </span>
                     </span>
-                    <FiChevronDown className="text-muted-foreground h-3.5 w-3.5 shrink-0" />
+                    <FiChevronDown className="size-icon-md text-muted-foreground shrink-0" />
                 </Button>
             </DropdownMenuTrigger>
             {/* Backdrop blur sits at z-99, so the menu itself has to stay above it. */}
@@ -299,10 +299,10 @@ export function WalletButton() {
                 <div className="flex items-center gap-2.5 px-2 py-2">
                     <Identicon value={selectedAccount.address} size={28} className="shrink-0" />
                     <div className="min-w-0 flex-1">
-                        <div className="truncate text-sm font-medium">
+                        <div className="truncate text-sm font-normal">
                             {selectedAccount.name || 'Wallet'}
                         </div>
-                        <div className="text-muted-foreground font-mono text-[10px] [font-variant-ligatures:none]">
+                        <div className="text-muted-foreground font-mono text-xs [font-variant-ligatures:none]">
                             {formatAddress(selectedAccount.address)}
                         </div>
                     </div>
@@ -324,7 +324,7 @@ export function WalletButton() {
                 {accounts.length > 1 && (
                     <>
                         <DropdownMenuSeparator />
-                        <DropdownMenuLabel className="text-muted-foreground text-[10px]">
+                        <DropdownMenuLabel className="text-muted-foreground text-xs">
                             Switch Account
                         </DropdownMenuLabel>
                         {/* Height tracks the space Radix reports minus the fixed header and footer
@@ -357,10 +357,10 @@ export function WalletButton() {
                                             className="shrink-0"
                                         />
                                         <div className="min-w-0 flex-1">
-                                            <div className="truncate text-sm font-medium">
+                                            <div className="truncate text-sm font-normal">
                                                 {account.name || 'Wallet'}
                                             </div>
-                                            <div className="text-muted-foreground font-mono text-[10px] [font-variant-ligatures:none]">
+                                            <div className="text-muted-foreground font-mono text-xs [font-variant-ligatures:none]">
                                                 {formatAddress(account.address)}
                                             </div>
                                         </div>
@@ -379,20 +379,20 @@ export function WalletButton() {
                 <DropdownMenuSeparator />
 
                 <DropdownMenuItem
-                    className="cursor-pointer font-mono text-xs focus:bg-white/10 data-[highlighted]:bg-white/10"
+                    className="focus:bg-interactive-hover data-[highlighted]:bg-interactive-hover cursor-pointer text-xs"
                     onClick={openModal}
                 >
-                    <MdOutlineAddCard className="mr-2 h-4 w-4" />
+                    <MdOutlineAddCard className="size-icon-md mr-2" />
                     Manage Wallets
                 </DropdownMenuItem>
 
                 <DropdownMenuSeparator />
 
                 <DropdownMenuItem
-                    className="cursor-pointer font-mono text-xs text-red-400 focus:bg-red-500/15 focus:text-red-300 data-[highlighted]:bg-red-500/15 data-[highlighted]:text-red-300"
+                    className="text-down focus:bg-down/15 focus:text-down data-[highlighted]:bg-down/15 data-[highlighted]:text-down cursor-pointer text-xs"
                     onClick={disconnect}
                 >
-                    <FiLogOut className="mr-2 h-4 w-4 text-red-400" />
+                    <FiLogOut className="size-icon-md text-down mr-2" />
                     Disconnect
                 </DropdownMenuItem>
             </DropdownMenuContent>

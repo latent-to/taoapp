@@ -172,7 +172,7 @@ export function EmissionPctPieChart({
 
             <div className="relative flex flex-1 items-center justify-center">
                 {loading && (
-                    <div className="bg-card/70 absolute inset-0 z-10 backdrop-blur-[1px]">
+                    <div className="bg-loading-overlay absolute inset-0 z-10">
                         <LoadingSpinner message="Loading data..." size="lg" />
                     </div>
                 )}

@@ -38,7 +38,7 @@ NavigationMenuList.displayName = NavigationMenuPrimitive.List.displayName;
 const NavigationMenuItem = NavigationMenuPrimitive.Item;
 
 const navigationMenuTriggerStyle = cva(
-    'group inline-flex h-10 w-full items-center justify-start bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50'
+    'group inline-flex h-10 w-full items-center justify-start bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-interactive-hover hover:text-accent-foreground focus:bg-interactive-hover focus:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-interactive-selected data-[state=open]:bg-interactive-hover'
 );
 
 const NavigationMenuTrigger = React.forwardRef<

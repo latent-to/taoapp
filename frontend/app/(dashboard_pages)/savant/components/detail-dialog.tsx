@@ -127,14 +127,14 @@ export function DetailDialog({
                     {/* Tools Used */}
                     <div>
                         <div className="mb-2 text-sm font-medium">Tools Used:</div>
-                        <div className="bg-secondary/20 max-h-48 overflow-x-hidden overflow-y-auto rounded-lg p-3">
+                        <div className="bg-surface max-h-48 overflow-x-hidden overflow-y-auto rounded-lg p-3">
                             {toolsUsed ? (
                                 Array.isArray(toolsUsed) && toolsUsed.length > 0 ? (
                                     <ul className="space-y-1">
                                         {toolsUsed.map((tool: any, idx: number) => (
                                             <li
                                                 key={idx}
-                                                className="text-foreground font-mono text-xs break-words"
+                                                className="text-foreground text-xs break-words"
                                             >
                                                 {typeof tool === 'string'
                                                     ? tool
@@ -160,14 +160,14 @@ export function DetailDialog({
                     {/* Parameters Used */}
                     <div>
                         <div className="mb-2 text-sm font-medium">Parameters Used:</div>
-                        <div className="bg-secondary/20 max-h-48 overflow-x-hidden overflow-y-auto rounded-lg p-3">
+                        <div className="bg-surface max-h-48 overflow-x-hidden overflow-y-auto rounded-lg p-3">
                             {paramsUsed ? (
                                 Array.isArray(paramsUsed) && paramsUsed.length > 0 ? (
                                     <div className="space-y-2">
                                         {paramsUsed.map((params: any, idx: number) => (
                                             <div
                                                 key={idx}
-                                                className="border-border bg-background/50 overflow-hidden rounded border p-2"
+                                                className="border-border bg-surface overflow-hidden rounded border p-2"
                                             >
                                                 <pre className="text-muted-foreground font-mono text-xs break-words whitespace-pre-wrap">
                                                     {typeof params === 'string'
@@ -195,7 +195,7 @@ export function DetailDialog({
                     {/* Model Used */}
                     <div>
                         <div className="mb-2 text-sm font-medium">Model Used:</div>
-                        <div className="bg-secondary/20 rounded-lg p-3">
+                        <div className="bg-surface rounded-lg p-3">
                             <div className="text-muted-foreground text-sm">{modelUsed}</div>
                         </div>
                     </div>
@@ -204,7 +204,7 @@ export function DetailDialog({
                 <div className="flex flex-shrink-0 justify-end border-t p-4">
                     <button
                         onClick={onClose}
-                        className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-md px-4 py-2 text-sm transition-colors"
+                        className="bg-primary text-primary-foreground hover:bg-brand-hover rounded-md px-4 py-2 text-sm transition-colors"
                     >
                         Close
                     </button>

@@ -7,7 +7,7 @@ export function ExtrinsicStatusIcon({ success }: { success: boolean | null | und
     if (success === true) {
         return (
             <span className="inline-flex" title="Extrinsic succeeded">
-                <FiCheckCircle className="h-4 w-4 text-green-500" aria-hidden="true" />
+                <FiCheckCircle className="size-icon-md text-up" aria-hidden="true" />
                 <span className="sr-only">Success</span>
             </span>
         );
@@ -15,7 +15,7 @@ export function ExtrinsicStatusIcon({ success }: { success: boolean | null | und
     if (success === false) {
         return (
             <span className="inline-flex" title="Extrinsic failed">
-                <FiXCircle className="h-4 w-4 text-red-500" aria-hidden="true" />
+                <FiXCircle className="size-icon-md text-down" aria-hidden="true" />
                 <span className="sr-only">Failed</span>
             </span>
         );

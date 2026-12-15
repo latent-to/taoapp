@@ -314,7 +314,7 @@ export function OrdersTable({
 
                     return (
                         <span className={`flex items-center justify-end gap-1 ${config.color}`}>
-                            <Icon className="h-3 w-3" />
+                            <Icon className="size-icon-sm" />
                             {value === 'completed'
                                 ? 'Done'
                                 : value.charAt(0).toUpperCase() + value.slice(1)}
@@ -332,7 +332,7 @@ export function OrdersTable({
                     <Link
                         href={`/subnets/${value}`}
                         prefetch={false}
-                        className="text-primary flex items-center justify-end gap-1 font-medium hover:underline"
+                        className="text-foreground flex items-center justify-start gap-1 font-medium hover:underline"
                     >
                         <SubnetLogo netuid={value} className="h-4 w-4" />
                         {value}
@@ -347,13 +347,13 @@ export function OrdersTable({
                 width: '110px',
                 format: (value: string) =>
                     value === 'buy' ? (
-                        <span className="flex items-center justify-end gap-1 text-emerald-400">
-                            <FiArrowRight className="h-4 w-4" />
+                        <span className="text-up flex items-center justify-start gap-1">
+                            <FiArrowRight className="size-icon-sm" />
                             Buy
                         </span>
                     ) : (
-                        <span className="flex items-center justify-end gap-1 text-rose-400">
-                            <FiArrowLeft className="h-4 w-4" />
+                        <span className="text-down flex items-center justify-start gap-1">
+                            <FiArrowLeft className="size-icon-sm" />
                             Sell
                         </span>
                     ),
@@ -374,7 +374,7 @@ export function OrdersTable({
                 tooltip: 'Execution frequency for the TWAP order',
                 textAlign: 'right',
                 width: '110px',
-                format: (value: string) => <span className="font-mono text-xs">{value}</span>,
+                format: (value: string) => <span className="text-xs">{value}</span>,
             },
             {
                 key: 'running_time_minutes',
@@ -383,7 +383,7 @@ export function OrdersTable({
                 textAlign: 'right',
                 width: '140px',
                 format: (value: number) => (
-                    <span className="font-mono text-xs">{formatRunningTime(value)}</span>
+                    <span className="text-xs">{formatRunningTime(value)}</span>
                 ),
             },
             {
@@ -412,11 +412,11 @@ export function OrdersTable({
                             title={timeDisplayModeTitle(timeMode)}
                         >
                             {timeMode === 'relative' ? (
-                                <MdSchedule className="h-3 w-3" />
+                                <MdSchedule className="size-icon-md" />
                             ) : timeMode === 'utc' ? (
-                                <FiGlobe className="h-3 w-3" />
+                                <FiGlobe className="size-icon-md" />
                             ) : (
-                                <MdCalendarToday className="h-3 w-3" />
+                                <MdCalendarToday className="size-icon-md" />
                             )}
                         </Button>
                     </div>
@@ -503,12 +503,12 @@ export function OrdersTable({
                                                     }
                                                 }}
                                                 disabled={isLoading}
-                                                className="h-6 w-6 p-0 hover:bg-yellow-500/20"
+                                                className="hover:bg-warning/20 h-6 w-6 p-0"
                                             >
                                                 {isLoading ? (
-                                                    <FiLoader className="h-3 w-3 animate-spin" />
+                                                    <FiLoader className="size-icon-md animate-spin" />
                                                 ) : (
-                                                    <FiEyeOff className="h-3 w-3 text-yellow-400" />
+                                                    <FiEyeOff className="size-icon-md text-warning" />
                                                 )}
                                             </Button>
                                         </TooltipTrigger>
@@ -531,12 +531,12 @@ export function OrdersTable({
                                                 size="sm"
                                                 onClick={() => handlePauseOrder(item.id)}
                                                 disabled={isLoading}
-                                                className="h-6 w-6 p-0 hover:bg-yellow-500/20"
+                                                className="hover:bg-warning/20 h-6 w-6 p-0"
                                             >
                                                 {isLoading ? (
-                                                    <FiLoader className="h-3 w-3 animate-spin" />
+                                                    <FiLoader className="size-icon-md animate-spin" />
                                                 ) : (
-                                                    <FiPause className="h-3 w-3 text-yellow-400" />
+                                                    <FiPause className="size-icon-md text-warning" />
                                                 )}
                                             </Button>
                                         </TooltipTrigger>
@@ -553,12 +553,12 @@ export function OrdersTable({
                                                 size="sm"
                                                 onClick={() => handleResumeOrder(item.id)}
                                                 disabled={isLoading}
-                                                className="h-6 w-6 p-0 hover:bg-green-500/20"
+                                                className="hover:bg-up/20 h-6 w-6 p-0"
                                             >
                                                 {isLoading ? (
-                                                    <FiLoader className="h-3 w-3 animate-spin" />
+                                                    <FiLoader className="size-icon-md animate-spin" />
                                                 ) : (
-                                                    <FiPlay className="h-3 w-3 text-green-400" />
+                                                    <FiPlay className="size-icon-md text-up" />
                                                 )}
                                             </Button>
                                         </TooltipTrigger>
@@ -574,9 +574,9 @@ export function OrdersTable({
                                                 variant="ghost"
                                                 size="sm"
                                                 onClick={() => handleViewErrors(item.id.toString())}
-                                                className="h-6 w-6 p-0 text-red-400 hover:bg-red-500/20 hover:text-red-300"
+                                                className="text-down hover:bg-down/20 hover:text-down h-6 w-6 p-0"
                                             >
-                                                <FiAlertOctagon className="h-3 w-3" />
+                                                <FiAlertOctagon className="size-icon-md" />
                                             </Button>
                                         </TooltipTrigger>
                                         <TooltipContent side="left">
@@ -609,12 +609,12 @@ export function OrdersTable({
                                                 }
                                             }}
                                             disabled={isLoading}
-                                            className="h-6 w-6 p-0 hover:bg-red-500/20"
+                                            className="hover:bg-down/20 h-6 w-6 p-0"
                                         >
                                             {isLoading ? (
-                                                <FiLoader className="h-3 w-3 animate-spin" />
+                                                <FiLoader className="size-icon-md animate-spin" />
                                             ) : (
-                                                <FiXCircle className="h-3 w-3 text-red-400" />
+                                                <FiXCircle className="size-icon-md text-down" />
                                             )}
                                         </Button>
                                     </TooltipTrigger>
@@ -750,7 +750,7 @@ export function OrdersTable({
                                             onClick={() => setShowFilters(!showFilters)}
                                             className={`h-8 border-gray-700 bg-black/20 px-2 ${showFilters ? 'text-primary' : ''}`}
                                         >
-                                            <FiFilter className="mr-1 h-3 w-3" />
+                                            <FiFilter className="size-icon-md mr-1" />
                                             Filters
                                         </Button>
                                     </TooltipTrigger>
@@ -767,9 +767,9 @@ export function OrdersTable({
                                 className="h-8 border-gray-700 bg-black/20 px-2"
                             >
                                 {effectiveLoading ? (
-                                    <FiLoader className="mr-1 h-3 w-3 animate-spin" />
+                                    <FiLoader className="size-icon-md mr-1 animate-spin" />
                                 ) : (
-                                    <FiRefreshCcw className="mr-1 h-3 w-3" />
+                                    <FiRefreshCcw className="size-icon-md mr-1" />
                                 )}
                                 Refresh
                             </Button>
@@ -785,21 +785,21 @@ export function OrdersTable({
                                 {/* Status filter */}
                                 <div className="flex min-w-[140px] flex-col gap-1">
                                     <label className="text-muted-foreground flex items-center text-xs">
-                                        <FiTag className="mr-1 h-3 w-3" /> Status
+                                        <FiTag className="size-icon-sm mr-1" /> Status
                                     </label>
                                     <DropdownMenu>
                                         <DropdownMenuTrigger asChild>
                                             <Button
                                                 variant="outline"
                                                 size="sm"
-                                                className="h-7 justify-between border-gray-700 bg-black/30 text-xs"
+                                                className="bg-sunken/30 h-7 justify-between text-xs"
                                             >
                                                 {STATUS_FILTERS.find(s => s.value === statusFilter)
                                                     ?.label || 'All statuses'}
-                                                <FiArrowDown className="ml-1 h-3 w-3" />
+                                                <FiArrowDown className="size-icon-md ml-1" />
                                             </Button>
                                         </DropdownMenuTrigger>
-                                        <DropdownMenuContent className="min-w-[140px] border-gray-700 bg-black/90">
+                                        <DropdownMenuContent className="bg-sunken/90 min-w-[140px]">
                                             {STATUS_FILTERS.map(option => (
                                                 <DropdownMenuItem
                                                     key={option.value}
@@ -816,7 +816,7 @@ export function OrdersTable({
                                 {/* Netuid filter */}
                                 <div className="flex min-w-[120px] flex-col gap-1">
                                     <label className="text-muted-foreground flex items-center text-xs">
-                                        <FiHash className="mr-1 h-3 w-3" /> Subnet ID
+                                        <FiHash className="size-icon-sm mr-1" /> Subnet ID
                                     </label>
                                     <Input
                                         type="number"
@@ -832,7 +832,7 @@ export function OrdersTable({
                                 {/* Hide filter */}
                                 <div className="flex min-w-[200px] flex-col gap-1">
                                     <label className="text-muted-foreground flex items-center text-xs">
-                                        <FiEyeOff className="mr-1 h-3 w-3" /> Hide Orders
+                                        <FiEyeOff className="size-icon-sm mr-1" /> Hide Orders
                                     </label>
                                     <div className="flex h-7 items-center space-x-2 rounded-md border border-gray-700 bg-black/30 px-2">
                                         <Checkbox
@@ -883,8 +883,8 @@ export function OrdersTable({
                     </div>
 
                     {effectiveLoading && twapOrders.length === 0 ? (
-                        <div className="flex items-center justify-center rounded-md border py-16">
-                            <FiLoader className="h-8 w-8 animate-spin" />
+                        <div className="flex items-center justify-center py-8">
+                            <FiLoader className="size-icon-2xl animate-spin" />
                         </div>
                     ) : (
                         <DragScrollWrapper className="max-h-[70vh] overflow-y-auto">

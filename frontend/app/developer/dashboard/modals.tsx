@@ -349,7 +349,7 @@ export function SubscriptionModal({
             <>
                 <DialogHeader>
                     <DialogTitle className="flex items-center text-xl">
-                        <FiPackage className="mr-2" /> Choose a Plan
+                        <FiPackage className="size-icon-sm mr-2" /> Choose a Plan
                     </DialogTitle>
                     <DialogDescription>Select a plan for your API key</DialogDescription>
                 </DialogHeader>
@@ -433,7 +433,7 @@ export function SubscriptionModal({
                         >
                             {acceptedAttribution ? (
                                 <>
-                                    <FiCheckCircle className="mr-2" /> Agreed
+                                    <FiCheckCircle className="size-icon-md mr-2" /> Agreed
                                 </>
                             ) : (
                                 'I agree'
@@ -449,9 +449,9 @@ export function SubscriptionModal({
                 <DialogHeader>
                     <DialogTitle className="flex items-center text-xl">
                         {paymentStatus === 'error' ? (
-                            <FiAlertCircle className="mr-2 text-red-500" />
+                            <FiAlertCircle className="size-icon-sm text-down mr-2" />
                         ) : (
-                            <FiPackage className="mr-2" />
+                            <FiPackage className="size-icon-sm mr-2" />
                         )}
                         {paymentStatus === 'error' ? 'Payment Failed' : 'Processing'}
                     </DialogTitle>
@@ -490,7 +490,7 @@ export function SubscriptionModal({
             <>
                 <DialogHeader>
                     <DialogTitle className="flex items-center text-xl">
-                        <FiKey className="mr-2" /> Your New API Key
+                        <FiKey className="size-icon-sm mr-2" /> Your New API Key
                     </DialogTitle>
                     <DialogDescription>
                         Your {keyName} has been created successfully. Please copy and store this key
@@ -511,11 +511,11 @@ export function SubscriptionModal({
                         >
                             {isCopied ? (
                                 <>
-                                    <FiCheckCircle className="mr-2" /> Copied
+                                    <FiCheckCircle className="size-icon-md mr-2" /> Copied
                                 </>
                             ) : (
                                 <>
-                                    <FiCopy className="mr-2" /> Copy
+                                    <FiCopy className="size-icon-md mr-2" /> Copy
                                 </>
                             )}
                         </Button>
@@ -561,7 +561,7 @@ export function SubscriptionModal({
                 <DialogContent className="max-w-sm">
                     <DialogHeader>
                         <DialogTitle className="flex items-center gap-2">
-                            <FiAlertCircle className="h-5 w-5 text-yellow-500" />
+                            <FiAlertCircle className="size-icon-lg text-warning" />
                             Attribution Required
                         </DialogTitle>
                         <DialogDescription>
@@ -684,7 +684,7 @@ export function CORSModal({ isOpen, onClose, apiKey, onUpdateCORSOrigins }: CORS
             <DialogContent className="sm:max-w-[500px]">
                 <DialogHeader>
                     <DialogTitle className="flex items-center">
-                        <FiGlobe className="mr-2" />
+                        <FiGlobe className="size-icon-sm mr-2" />
                         Manage CORS Origins
                     </DialogTitle>
                     <DialogDescription>
@@ -716,7 +716,7 @@ export function CORSModal({ isOpen, onClose, apiKey, onUpdateCORSOrigins }: CORS
                                             onClick={() => handleRemoveOrigin(origin)}
                                             className="h-6 w-6 p-0"
                                         >
-                                            <FiX className="h-3 w-3" />
+                                            <FiX className="size-icon-md" />
                                         </Button>
                                     </div>
                                 ))
@@ -742,7 +742,7 @@ export function CORSModal({ isOpen, onClose, apiKey, onUpdateCORSOrigins }: CORS
                                             handleAddOrigin();
                                         }
                                     }}
-                                    className={validationError ? 'border-red-500' : ''}
+                                    className={validationError ? 'border-down' : ''}
                                 />
                                 <Button
                                     type="button"
@@ -756,7 +756,7 @@ export function CORSModal({ isOpen, onClose, apiKey, onUpdateCORSOrigins }: CORS
 
                             {/* Validation error display */}
                             {validationError && (
-                                <p className="text-sm text-red-600">{validationError}</p>
+                                <p className="text-down text-sm">{validationError}</p>
                             )}
 
                             {/* Help text */}

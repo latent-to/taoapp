@@ -497,7 +497,7 @@ export function DetailedValidatorPage({ hotkey }: DetailedValidatorPageProps) {
         !childKeyTakeDataset &&
         (isChildKeyTakeLoadingQuery || isChildKeyTakeFetching);
     const renderFieldLoading = (widthClass = 'w-12') => (
-        <span className={cn('inline-block h-3 animate-pulse rounded bg-gray-700/60', widthClass)} />
+        <span className={cn('bg-accent/60 inline-block h-3 animate-pulse rounded', widthClass)} />
     );
 
     // Search state
@@ -608,16 +608,16 @@ export function DetailedValidatorPage({ hotkey }: DetailedValidatorPageProps) {
                     if (value === 'Infra') {
                         return (
                             <div className="flex items-center justify-center gap-1">
-                                <FiServer className="h-4 w-4 text-green-500" />
-                                <span className="text-green-500">{value}</span>
+                                <FiServer className="size-icon-sm text-up" />
+                                <span className="text-up">{value}</span>
                             </div>
                         );
                     }
                     if (value === 'Child') {
                         return (
                             <div className="flex items-center justify-center gap-1">
-                                <LuHandCoins className="h-4 w-4 text-red-400" />
-                                <span className="text-red-400">{value}</span>
+                                <LuHandCoins className="size-icon-sm text-down" />
+                                <span className="text-down">{value}</span>
                             </div>
                         );
                     }
@@ -736,20 +736,12 @@ export function DetailedValidatorPage({ hotkey }: DetailedValidatorPageProps) {
                     const validatorType = item?.validatorType;
 
                     if (validatorType === 'Infra') {
-                        return (
-                            <span className="font-mono text-green-500 tabular-nums">
-                                +{percentage}%
-                            </span>
-                        );
+                        return <span className="text-up tabular-nums">+{percentage}%</span>;
                     }
                     if (validatorType === 'Child') {
-                        return (
-                            <span className="font-mono text-red-400 tabular-nums">
-                                -{percentage}%
-                            </span>
-                        );
+                        return <span className="text-down tabular-nums">-{percentage}%</span>;
                     }
-                    return <span className="font-mono tabular-nums">{percentage}%</span>;
+                    return <span className="tabular-nums">{percentage}%</span>;
                 },
             },
             {
@@ -763,7 +755,7 @@ export function DetailedValidatorPage({ hotkey }: DetailedValidatorPageProps) {
                 sortable: true,
                 sortType: 'number',
                 format: (value: number | null) => (
-                    <span className="font-mono tabular-nums">
+                    <span className="tabular-nums">
                         {value !== null ? `${decimalFormatter(value * 100, 2, true)}` : '-'}
                     </span>
                 ),
@@ -783,9 +775,9 @@ export function DetailedValidatorPage({ hotkey }: DetailedValidatorPageProps) {
 
                     const symbol = subnetSymbols.get(item?.netuid || 0) || 'τ';
                     return (
-                        <span className="font-mono tabular-nums">
+                        <span className="tabular-nums">
                             {decimalFormatter(value, 2)}{' '}
-                            <span className="text-gray-400">
+                            <span className="text-muted-foreground">
                                 <Ticker symbol={symbol} />
                             </span>
                         </span>
@@ -853,9 +845,9 @@ export function DetailedValidatorPage({ hotkey }: DetailedValidatorPageProps) {
                         typeof value === 'string' ? value.replace(/,/g, '') : value.toString();
                     const blocksAgo = Math.max(0, currentBlockNumber - Number(cleanValue));
                     return blocksAgo > 1000 ? (
-                        <span className="text-red-400">{blocksAgo}</span>
+                        <span className="text-down">{blocksAgo}</span>
                     ) : blocksAgo > 500 ? (
-                        <span className="text-yellow-400">{blocksAgo}</span>
+                        <span className="text-warning">{blocksAgo}</span>
                     ) : (
                         blocksAgo
                     );
@@ -879,10 +871,7 @@ export function DetailedValidatorPage({ hotkey }: DetailedValidatorPageProps) {
                     const cleanValue =
                         typeof value === 'string' ? value.replace(/,/g, '') : value.toString();
                     return (
-                        <Link
-                            href={`/block/${cleanValue}`}
-                            className="text-blue-400 hover:underline"
-                        >
+                        <Link href={`/block/${cleanValue}`} className="text-brand hover:underline">
                             {Number(cleanValue).toLocaleString()}
                         </Link>
                     );
@@ -1029,7 +1018,7 @@ export function DetailedValidatorPage({ hotkey }: DetailedValidatorPageProps) {
         return (
             <div className="flex h-32 items-center justify-center">
                 <div className="text-center">
-                    <p className="text-sm text-red-400">Failed to load validator details</p>
+                    <p className="text-down text-sm">Failed to load validator details</p>
                     <p className="text-muted-foreground mt-1 text-xs">
                         {(baseError as Error).message ||
                             'Unexpected error while fetching table data.'}
@@ -1092,7 +1081,7 @@ export function DetailedValidatorPage({ hotkey }: DetailedValidatorPageProps) {
                             delegateInfo && (
                                 <div className="flex flex-wrap items-center gap-4 text-xs">
                                     <div className="flex items-center gap-1.5">
-                                        <span className="text-gray-500">Owner:</span>
+                                        <span className="text-muted-foreground">Owner:</span>
                                         <AddressDisplay
                                             address={delegateInfo.ownerSs58}
                                             head={8}
@@ -1102,14 +1091,14 @@ export function DetailedValidatorPage({ hotkey }: DetailedValidatorPageProps) {
                                     </div>
 
                                     <div className="flex items-center gap-1">
-                                        <span className="text-gray-500">Take:</span>
+                                        <span className="text-muted-foreground">Take:</span>
                                         <span className="font-mono">
                                             {(delegateInfo.take * 100).toFixed(2)}%
                                         </span>
                                     </div>
 
                                     <div className="flex items-center gap-1">
-                                        <span className="text-gray-500">Nominators:</span>
+                                        <span className="text-muted-foreground">Nominators:</span>
                                         <span className="font-mono">
                                             {delegateInfo.nominators.toLocaleString()}
                                         </span>
@@ -1121,21 +1110,21 @@ export function DetailedValidatorPage({ hotkey }: DetailedValidatorPageProps) {
 
                     {/* Right side: Search */}
                     <div className="relative">
-                        <FiSearch className="absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-gray-400" />
+                        <FiSearch className="size-icon-md text-muted-foreground absolute top-1/2 left-2.5 -translate-y-1/2" />
                         <Input
                             placeholder="Search..."
                             value={searchTerm}
                             onChange={e => setSearchTerm(e.target.value)}
-                            className="h-7 w-64 border-gray-700 bg-[rgb(28,28,28)]/20 pr-7 pl-8 text-xs"
+                            className="border-border h-7 w-64 bg-[rgb(28,28,28)]/20 pr-7 pl-8 text-xs"
                         />
                         {searchTerm && (
                             <Button
                                 variant="ghost"
                                 size="sm"
-                                className="absolute top-1/2 right-1 h-5 w-5 -translate-y-1/2 p-0 hover:bg-gray-700"
+                                className="hover:bg-interactive-hover absolute top-1/2 right-1 h-5 w-5 -translate-y-1/2 p-0"
                                 onClick={() => setSearchTerm('')}
                             >
-                                <FiX className="h-2.5 w-2.5" />
+                                <FiX className="size-icon-md" />
                             </Button>
                         )}
                     </div>
@@ -1207,7 +1196,7 @@ export function DetailedValidatorPage({ hotkey }: DetailedValidatorPageProps) {
                                 <TableBody
                                     key={`subnet-table-body-${netuid}`}
                                     className={cn(
-                                        'group border-b border-gray-700/50 has-first:has-first:hover:bg-black/20',
+                                        'group border-border/50 hover:bg-interactive-hover border-b',
                                         { 'border-b-0': index === pageSize - 1 }
                                     )}
                                 >

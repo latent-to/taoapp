@@ -368,17 +368,17 @@ export function SharedConversationClient({ messages, error }: SharedConversation
         return (
             <div className="flex h-screen items-center justify-center p-4">
                 <div className="max-w-md text-center">
-                    <div className="bg-muted/30 mb-4 inline-flex rounded-full p-3">
-                        <FiAlertCircle className="text-muted-foreground h-8 w-8" />
+                    <div className="bg-surface mb-4 inline-flex rounded-full p-3">
+                        <FiAlertCircle className="size-icon-2xl text-muted-foreground" />
                     </div>
                     <h1 className="mb-2 text-2xl font-bold">Conversation Not Found</h1>
                     <p className="text-muted-foreground mb-6">{error}</p>
                     <Link
                         href="/savant"
-                        className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center gap-2 px-6 py-3 font-medium transition-colors"
+                        className="bg-primary text-primary-foreground hover:bg-brand-hover inline-flex items-center gap-2 px-6 py-3 font-medium transition-colors"
                     >
                         Try TAOApp Savant
-                        <FiExternalLink className="h-4 w-4" />
+                        <FiExternalLink className="size-icon-md" />
                     </Link>
                 </div>
             </div>
@@ -456,7 +456,7 @@ export function SharedConversationClient({ messages, error }: SharedConversation
             <div className="border-border border-t pb-20 md:pb-0">
                 <div className="mx-auto max-w-4xl px-4 py-3">
                     <div className="text-muted-foreground mb-2 flex items-center gap-1.5 text-xs">
-                        <FiMessageCircle className="h-3.5 w-3.5" />
+                        <FiMessageCircle className="size-icon-sm" />
                         <span>Continue with Savant · replies are not saved</span>
                     </div>
                     <MessageInput

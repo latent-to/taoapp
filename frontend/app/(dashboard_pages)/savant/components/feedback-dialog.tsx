@@ -81,7 +81,7 @@ export function FeedbackDialog({
                     {/* Message preview */}
                     <div>
                         <div className="mb-2 text-sm font-medium">Assistant Response:</div>
-                        <div className="bg-secondary/20 rounded-lg p-3">
+                        <div className="bg-surface rounded-lg p-3">
                             <div className="text-muted-foreground line-clamp-3 text-sm">
                                 {messageContent.length > 150
                                     ? `${messageContent.substring(0, 150)}...`
@@ -111,7 +111,7 @@ export function FeedbackDialog({
                                     className="mt-0.5 flex-none text-green-600"
                                     size={14}
                                 />
-                                <div className="text-sm text-green-700">
+                                <div className="text-up text-sm">
                                     Feedback submitted successfully! Thank you for helping us
                                     improve.
                                 </div>
@@ -141,7 +141,7 @@ export function FeedbackDialog({
                         <button
                             type="button"
                             onClick={handleClose}
-                            className="border-input bg-background hover:bg-accent hover:text-accent-foreground rounded-md border px-4 py-2 text-sm transition-colors"
+                            className="border-input bg-background hover:bg-interactive-hover hover:text-accent-foreground rounded-md border px-4 py-2 text-sm transition-colors"
                             disabled={isSubmitting || success}
                         >
                             Cancel
@@ -149,7 +149,7 @@ export function FeedbackDialog({
                         <button
                             type="submit"
                             disabled={!feedback.trim() || isSubmitting || success}
-                            className="bg-primary text-primary-foreground hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground rounded-md px-4 py-2 text-sm transition-colors disabled:cursor-not-allowed"
+                            className="bg-primary text-primary-foreground hover:bg-brand-hover disabled:bg-muted disabled:text-muted-foreground rounded-md px-4 py-2 text-sm transition-colors disabled:cursor-not-allowed"
                         >
                             {success ? 'Success!' : isSubmitting ? 'Submitting...' : 'Submit'}
                         </button>

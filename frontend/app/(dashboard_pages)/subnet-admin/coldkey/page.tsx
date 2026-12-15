@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 
 export default function ColdkeyIdentityPage() {
     return (
-        <div className="mx-auto w-full max-w-6xl">
+        <div className="w-full">
             <ColdkeyIdentityTool />
         </div>
     );

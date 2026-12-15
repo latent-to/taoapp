@@ -110,11 +110,11 @@ export function TimestampColumnHeader({
                     title={timeDisplayModeTitle(timeMode)}
                 >
                     {timeMode === 'relative' ? (
-                        <MdSchedule className="h-3 w-3" />
+                        <MdSchedule className="size-icon-sm" />
                     ) : timeMode === 'utc' ? (
-                        <FiGlobe className="h-3 w-3" />
+                        <FiGlobe className="size-icon-sm" />
                     ) : (
-                        <MdCalendarToday className="h-3 w-3" />
+                        <MdCalendarToday className="size-icon-sm" />
                     )}
                 </span>
                 {showSortArrow && sortDirection ? <SortArrow direction={sortDirection} /> : null}

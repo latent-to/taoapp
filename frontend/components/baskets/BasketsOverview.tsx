@@ -522,7 +522,7 @@ export function BasketsOverview({ initialBaskets }: BasketsOverviewProps) {
     if (!baskets?.length) {
         return (
             <div className="flex h-full flex-col items-center justify-center px-4">
-                <div className="bg-background/50 w-full max-w-md rounded-lg border border-gray-800 p-6 text-center">
+                <div className="bg-surface w-full max-w-md rounded-lg p-6 text-center">
                     <FiActivity className="text-muted-foreground mx-auto h-12 w-12" />
                     <h3 className="mt-2 text-sm font-semibold">
                         {error ? 'Baskets couldn’t load' : 'No baskets found'}
@@ -541,7 +541,7 @@ export function BasketsOverview({ initialBaskets }: BasketsOverviewProps) {
         <div className="flex h-full flex-col">
             <div className="pb-3">
                 <div className="flex items-center gap-3">
-                    <h2 className="text-xl font-bold">Baskets</h2>
+                    <h2 className="text-lg font-bold">Baskets</h2>
                     <div className="bg-muted/40 border-border text-muted-foreground flex items-center gap-1 rounded-full border px-2 py-1 text-sm font-medium">
                         <FiPackage className="h-3 w-3" />
                         <span>

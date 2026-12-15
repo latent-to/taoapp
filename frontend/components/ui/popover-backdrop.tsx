@@ -4,9 +4,6 @@
  */
 export function PopoverBackdrop() {
     return (
-        <div
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 z-[99] backdrop-blur-[1px] transition-all duration-200"
-        />
+        <div aria-hidden="true" className="bg-overlay pointer-events-none fixed inset-0 z-[99]" />
     );
 }

@@ -79,7 +79,7 @@ export function SubnetMenu({
                     filteredSubnets.map(subnet => (
                         <DropdownMenuItem
                             key={subnet.netuid}
-                            className="cursor-pointer border-b border-[#334155] bg-[#0c101c] px-2 py-2 text-xs last:border-b-0 hover:bg-[#1a2233]"
+                            className="bg-card hover:bg-interactive-hover cursor-pointer border-b px-2 py-2 text-xs last:border-b-0"
                             onSelect={e => {
                                 if (keepOpen) e.preventDefault();
                             }}
@@ -89,7 +89,7 @@ export function SubnetMenu({
                                 <SubnetLogo netuid={subnet.netuid} size="sm" />
                                 <div className="flex flex-col">
                                     <span className="truncate font-medium">{subnet.name}</span>
-                                    <span className="text-muted-foreground font-mono text-xs">
+                                    <span className="text-muted-foreground text-xs">
                                         Subnet {subnet.netuid}
                                     </span>
                                 </div>

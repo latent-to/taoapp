@@ -128,7 +128,7 @@ export function RuntimeTable() {
     if (error || !versions.length) {
         return (
             <div className="flex h-full flex-col items-center justify-center px-4">
-                <div className="bg-background/50 w-full max-w-md rounded-lg border border-gray-800 p-6">
+                <div className="bg-background/50 w-full max-w-md rounded-lg border p-6">
                     <div className="text-center">
                         <FiActivity className="text-muted-foreground mx-auto h-12 w-12" />
                         <h3 className="mt-2 text-sm font-semibold">No runtime versions found</h3>
@@ -152,9 +152,9 @@ export function RuntimeTable() {
             className="h-auto p-1 text-xs"
         >
             {copiedField === field ? (
-                <FiCheck className="h-3 w-3 text-green-500" />
+                <FiCheck className="size-icon-md text-up" />
             ) : (
-                <FiCopy className="h-3 w-3" />
+                <FiCopy className="size-icon-md" />
             )}
             <span className="sr-only">Copy {label}</span>
         </Button>
@@ -276,11 +276,11 @@ export function RuntimeTable() {
                                             title={timeDisplayModeTitle(timeMode)}
                                         >
                                             {timeMode === 'relative' ? (
-                                                <MdSchedule className="h-3 w-3" />
+                                                <MdSchedule className="size-icon-md" />
                                             ) : timeMode === 'utc' ? (
-                                                <FiGlobe className="h-3 w-3" />
+                                                <FiGlobe className="size-icon-md" />
                                             ) : (
-                                                <MdCalendarToday className="h-3 w-3" />
+                                                <MdCalendarToday className="size-icon-md" />
                                             )}
                                         </span>
                                     </span>
@@ -297,9 +297,9 @@ export function RuntimeTable() {
                                         className="flex items-center gap-1 transition-colors hover:text-blue-500"
                                     >
                                         {navigatingToBlock === version.block ? (
-                                            <FiLoader className="h-3 w-3 animate-spin text-blue-500" />
+                                            <FiLoader className="size-icon-md text-brand animate-spin" />
                                         ) : (
-                                            <FiArrowRight className="h-3 w-3" />
+                                            <FiArrowRight className="size-icon-md" />
                                         )}
                                         <span className="font-mono">
                                             {version.block.toLocaleString()}
@@ -307,13 +307,13 @@ export function RuntimeTable() {
                                     </button>
                                 </TableCell>
                                 <TableCell className="overflow-hidden text-center">
-                                    <span className="rounded bg-blue-500/20 px-2 py-0.5 font-mono text-blue-400">
+                                    <span className="bg-brand/20 text-brand rounded px-2 py-0.5">
                                         {version.specVersion}
                                     </span>
                                 </TableCell>
                                 <TableCell className="overflow-hidden">
                                     <div className="flex items-center gap-1">
-                                        <code className="bg-muted/60 rounded px-1 py-0.5 font-mono">
+                                        <code className="bg-surface rounded px-1 py-0.5 font-mono">
                                             <span className="hidden sm:inline">
                                                 {version.block_hash.substring(0, 8)}...
                                                 {version.block_hash.substring(
@@ -340,9 +340,9 @@ export function RuntimeTable() {
                                             href={version.release_url}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="flex items-center gap-1 text-blue-400 hover:text-blue-300 hover:underline"
+                                            className="text-brand hover:text-brand-hover flex items-center gap-1 hover:underline"
                                         >
-                                            <FiExternalLink className="h-3 w-3" />
+                                            <FiExternalLink className="size-icon-md" />
                                             <span>View Release</span>
                                         </a>
                                     ) : (

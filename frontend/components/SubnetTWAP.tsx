@@ -1369,9 +1369,9 @@ export default function SubnetTWAP({
                         existingProxyAddress && (
                             <button
                                 onClick={() => setHideProxyEnabled(false)}
-                                className="flex items-center justify-center text-green-500 hover:opacity-80"
+                                className="text-up flex items-center justify-center hover:opacity-80"
                             >
-                                <FiCheckCircle className="h-4 w-4" />
+                                <FiCheckCircle className="size-icon-md" />
                             </button>
                         )}
                     <ClickableInfoTooltip
@@ -1428,7 +1428,7 @@ export default function SubnetTWAP({
                 <div className="mb-2 flex items-center justify-between rounded border border-green-500/30 bg-green-500/10 px-2 py-1.5">
                     <div className="flex items-center">
                         <FiCheckCircle className="mr-2 h-4 w-4 text-green-500" />
-                        <span className="mr-1 text-xs font-medium text-green-500">Proxy:</span>
+                        <span className="text-up mr-1 text-xs font-medium">Proxy:</span>
                         <span className="text-muted-foreground mr-1 text-xs">
                             <AddressDisplay
                                 address={existingProxyAddress}
@@ -1444,7 +1444,7 @@ export default function SubnetTWAP({
                         <button
                             onClick={handleRevokeProxy}
                             title="Remove proxy from blockchain and reclaim deposit"
-                            className="px-0 text-xs text-red-500 underline hover:text-red-600"
+                            className="text-down px-0 text-xs underline"
                             style={{ lineHeight: 1 }}
                         >
                             Revoke

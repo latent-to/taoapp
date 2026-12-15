@@ -130,13 +130,13 @@ export default function SubnetMetagraphs({
                     <DropdownMenuTrigger asChild>
                         <Button
                             variant="outline"
-                            className="min-w-[240px] justify-between font-medium shadow-sm transition-shadow hover:shadow-md"
+                            className="min-w-[240px] justify-between font-medium transition-colors"
                         >
                             <div className="flex items-center gap-2">
-                                <FiFilter className="h-4 w-4 opacity-70" />
+                                <FiFilter className="size-icon-md opacity-70" />
                                 <span>{getSelectionLabel()}</span>
                             </div>
-                            <FiChevronDown className="h-4 w-4 opacity-50" />
+                            <FiChevronDown className="size-icon-md opacity-50" />
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent className="w-[280px] p-2">
@@ -167,7 +167,7 @@ export default function SubnetMetagraphs({
                                             <span className="font-medium">
                                                 Mechanism {mechanismId}
                                             </span>
-                                            <span className="bg-primary/10 text-primary border-primary/20 inline-flex items-center border px-2 py-0.5 text-xs font-semibold">
+                                            <span className="bg-foreground/10 text-foreground border-foreground/20 inline-flex items-center border px-2 py-0.5 text-xs font-semibold">
                                                 {formatEmissionSplit(emissionPercent)}
                                             </span>
                                         </div>

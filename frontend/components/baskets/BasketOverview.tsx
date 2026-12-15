@@ -65,7 +65,7 @@ function Metric({
                 {tooltip && <ClickableInfoTooltip iconSize={11} content={tooltip} />}
             </span>
             <span
-                className={cn('font-mono font-medium', title && 'cursor-help', className)}
+                className={cn('font-sans font-normal', title && 'cursor-help', className)}
                 title={title}
             >
                 {value}
@@ -133,7 +133,7 @@ export function BasketOverview({ hotkey, initialDetail }: BasketOverviewProps) {
     if (detail === undefined) {
         return (
             <div className="flex h-full flex-col items-center justify-center px-4 py-12">
-                <div className="bg-background/50 w-full max-w-md rounded-lg border border-gray-800 p-6 text-center">
+                <div className="bg-surface w-full max-w-md rounded-lg border p-6 text-center">
                     <FiActivity className="text-muted-foreground mx-auto h-12 w-12" />
                     <h3 className="mt-2 text-sm font-semibold">This basket couldn’t load</h3>
                     <p className="text-muted-foreground mt-1 text-sm">
@@ -142,7 +142,7 @@ export function BasketOverview({ hotkey, initialDetail }: BasketOverviewProps) {
                     <button
                         type="button"
                         onClick={() => refetch()}
-                        className="mt-3 text-sm text-blue-400 hover:underline"
+                        className="text-link mt-3 text-sm hover:underline"
                     >
                         Try again
                     </button>
@@ -159,7 +159,7 @@ export function BasketOverview({ hotkey, initialDetail }: BasketOverviewProps) {
                     <h3 className="mt-2 text-sm font-semibold">No basket for this hotkey</h3>
                     <p className="text-muted-foreground mt-1 text-sm">
                         Only root validators with outstanding fund shares have a basket. See{' '}
-                        <Link href="/baskets" className="text-blue-400 hover:underline">
+                        <Link href="/baskets" className="text-link hover:underline">
                             all baskets
                         </Link>{' '}
                         or the{' '}
@@ -187,12 +187,12 @@ export function BasketOverview({ hotkey, initialDetail }: BasketOverviewProps) {
                 <div className="flex items-center gap-3">
                     <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                            <h2 className="flex items-center font-mono text-2xl font-bold tracking-tight">
+                            <h2 className="flex items-center font-sans text-2xl font-bold tracking-tight">
                                 <ValidatorLogo
                                     hotkey={fund.hotkey}
                                     logoUrl={fund.logo_url}
                                     size={28}
-                                    className="mr-2 rounded-full border border-gray-700 bg-black/80 shadow-sm"
+                                    className="border-border bg-surface mr-2 rounded-full border"
                                 />
                                 {fund.name || 'Unnamed'}
                                 <span className="text-muted-foreground ml-2 font-sans font-normal">
@@ -203,7 +203,7 @@ export function BasketOverview({ hotkey, initialDetail }: BasketOverviewProps) {
                             <button
                                 type="button"
                                 onClick={() => toggleWatchlist(fund.hotkey)}
-                                className="focus:ring-primary-500 focus:ring-opacity-50 inline-flex items-center justify-center rounded p-1 transition-colors focus:ring-2 focus:outline-none"
+                                className="focus-visible:ring-ring inline-flex items-center justify-center rounded p-1 transition-colors focus-visible:ring-2 focus-visible:outline-none"
                                 title={
                                     isWatched(fund.hotkey)
                                         ? 'Remove from watchlist'
@@ -222,7 +222,7 @@ export function BasketOverview({ hotkey, initialDetail }: BasketOverviewProps) {
                             </button>
                             {fund.provisional && (
                                 <span
-                                    className="rounded border border-amber-500/40 px-1.5 py-0.5 text-[10px] text-amber-400"
+                                    className="border-warning/40 text-warning rounded border px-1.5 py-0.5 text-xs"
                                     title="No frozen pricing baseline yet; prices are pinned to the current index level until the next share mint"
                                 >
                                     new
@@ -237,9 +237,9 @@ export function BasketOverview({ hotkey, initialDetail }: BasketOverviewProps) {
                                 className="flex items-center gap-1 text-blue-400 hover:underline"
                             >
                                 {fund.name || 'this validator'}{' '}
-                                <FiExternalLink className="h-3 w-3" />
+                                <FiExternalLink className="size-icon-md" />
                             </Link>
-                            <code className="bg-muted/60 rounded px-1 py-0.5 font-mono text-xs break-all">
+                            <code className="bg-surface rounded px-1 py-0.5 font-mono text-xs break-all">
                                 {fund.hotkey}
                             </code>
                             <CopyButton value={fund.hotkey} />
@@ -310,7 +310,7 @@ export function BasketOverview({ hotkey, initialDetail }: BasketOverviewProps) {
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
                 <div className="lg:col-span-2">
                     {useChain ? (
-                        <div className="bg-muted/30 border-border text-muted-foreground flex h-full min-h-40 items-center justify-center rounded-md border p-4 text-center text-sm">
+                        <div className="bg-surface text-muted-foreground flex h-full min-h-40 items-center justify-center rounded-md border p-4 text-center text-sm">
                             Price history, activity and holders are indexed for mainnet only. This
                             basket is read live from the connected network.
                         </div>

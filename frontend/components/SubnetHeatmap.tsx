@@ -143,7 +143,7 @@ function createTreemapContent(onCellClick: (netuid: number) => void) {
                         height={height - 4}
                         className="pointer-events-none"
                     >
-                        <div className="flex h-full flex-col items-center justify-center text-center text-white">
+                        <div className="text-foreground flex h-full flex-col items-center justify-center text-center">
                             <div className="mb-1 flex items-center justify-center">
                                 <SubnetLogo netuid={netuid} size="sm" className="flex-shrink-0" />
                             </div>
@@ -196,20 +196,20 @@ const CustomTooltip = ({ active, payload }: any) => {
                 {/* Header with logo, netuid, and name on same row */}
                 <div className="mb-2 flex items-center gap-2">
                     <SubnetLogo netuid={data.netuid} size="sm" className="flex-shrink-0" />
-                    <span className="font-bold text-white">SN{data.netuid}</span>
+                    <span className="text-foreground font-bold">SN{data.netuid}</span>
                     <span className="truncate text-sm text-gray-300">{data.subnet_name}</span>
                 </div>
 
                 {/* Metrics in compact format */}
                 <div className="space-y-1">
                     <div className="flex items-center justify-between">
-                        <span className="text-xs text-gray-400">Emission:</span>
+                        <span className="text-muted-foreground text-xs">Emission:</span>
                         <span className="text-xs font-medium text-white">
                             {data.size.toFixed(4)}%
                         </span>
                     </div>
                     <div className="flex items-center justify-between">
-                        <span className="text-xs text-gray-400">Change:</span>
+                        <span className="text-muted-foreground text-xs">Change:</span>
                         <span
                             className={cn(
                                 'text-xs font-bold',
@@ -304,14 +304,14 @@ export function SubnetHeatmap({ data, open, onOpenChange }: SubnetHeatmapProps) 
                     </div>
 
                     {/* Legend */}
-                    <div className="flex items-center gap-6 text-sm text-gray-400">
+                    <div className="text-muted-foreground flex items-center gap-6 text-sm">
                         <span className="ml-4">
                             <strong>Size:</strong> Emission % | <strong>Color:</strong> Price Change
                         </span>
                     </div>
 
                     {/* Treemap */}
-                    <div className="h-[70vh] w-full overflow-hidden rounded-lg bg-gray-900">
+                    <div className="bg-background h-[70vh] w-full overflow-hidden rounded-lg">
                         {treemapData.length > 0 ? (
                             <ResponsiveContainer width="100%" height="100%">
                                 <Treemap
@@ -327,7 +327,7 @@ export function SubnetHeatmap({ data, open, onOpenChange }: SubnetHeatmapProps) 
                                 </Treemap>
                             </ResponsiveContainer>
                         ) : (
-                            <div className="flex h-full items-center justify-center text-gray-400">
+                            <div className="text-muted-foreground flex h-full items-center justify-center">
                                 No subnet data available for heatmap
                             </div>
                         )}

@@ -145,7 +145,7 @@ export function PaginationWithPageSize({
                         title="First page"
                         className="h-8 w-8 p-0"
                     >
-                        <FiChevronsLeft className="h-4 w-4" />
+                        <FiChevronsLeft className="size-icon-md" />
                     </Button>
 
                     {/* Previous page */}
@@ -157,7 +157,7 @@ export function PaginationWithPageSize({
                         title="Previous page"
                         className="h-8 w-8 p-0"
                     >
-                        <FiChevronLeft className="h-4 w-4" />
+                        <FiChevronLeft className="size-icon-md" />
                     </Button>
 
                     {/* Page numbers */}
@@ -194,7 +194,7 @@ export function PaginationWithPageSize({
                         title="Next page"
                         className="h-8 w-8 p-0"
                     >
-                        <FiChevronRight className="h-4 w-4" />
+                        <FiChevronRight className="size-icon-md" />
                     </Button>
 
                     {/* Last page */}
@@ -206,7 +206,7 @@ export function PaginationWithPageSize({
                         title="Last page"
                         className="h-8 w-8 p-0"
                     >
-                        <FiChevronsRight className="h-4 w-4" />
+                        <FiChevronsRight className="size-icon-md" />
                     </Button>
                 </div>
             )}

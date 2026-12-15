@@ -11,8 +11,8 @@ export default function NotFound() {
             <div className="w-full max-w-md">
                 <div className="text-center">
                     {/* 404 Icon with Gradient */}
-                    <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-gray-800 bg-gradient-to-br from-gray-900 to-gray-950">
-                        <FiCompass className="text-primary h-8 w-8" />
+                    <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border bg-gradient-to-br from-gray-900 to-gray-950">
+                        <FiCompass className="size-icon-2xl text-foreground" />
                     </div>
 
                     {/* Error Code with Gradient Text */}
@@ -32,20 +32,20 @@ export default function NotFound() {
                     <div className="mt-6 grid grid-cols-3 gap-2">
                         <Button asChild variant="outline">
                             <Link href="/subnets">
-                                <FiLayers className="mr-1.5 h-4 w-4" />
+                                <FiLayers className="size-icon-md mr-1.5" />
                                 Subnets
                             </Link>
                         </Button>
                         <Button asChild variant="outline">
                             <Link href="/tokenomics">
-                                <FiClock className="mr-1.5 h-4 w-4" />
+                                <FiClock className="size-icon-md mr-1.5" />
                                 Tokenomics
                             </Link>
                         </Button>
                         {SAVANT_ENABLED && (
                             <Button asChild variant="outline">
                                 <Link href="/savant">
-                                    <FiMessageSquare className="mr-1.5 h-4 w-4" />
+                                    <FiMessageSquare className="size-icon-md mr-1.5" />
                                     Savant
                                 </Link>
                             </Button>

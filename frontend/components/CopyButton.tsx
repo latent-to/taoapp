@@ -21,9 +21,9 @@ export function CopyButton({ value }: { value: string }) {
             style={{ lineHeight: 1 }}
         >
             {copied ? (
-                <FiCheck className="h-4 w-4 text-green-500 transition-all" />
+                <FiCheck className="size-icon-md text-up transition-all" />
             ) : (
-                <FiCopy className="h-4 w-4 text-gray-500 transition-all" />
+                <FiCopy className="size-icon-md text-muted-foreground transition-all" />
             )}
         </button>
     );

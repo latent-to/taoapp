@@ -18,13 +18,11 @@ function DeltaRow({ d }: { d: HoldingDelta }) {
     const buy = d.alphaDelta > 0;
     return (
         <li className="flex items-center gap-2 text-xs">
-            <span
-                className={cn('w-10 shrink-0 font-mono', buy ? 'text-green-400' : 'text-red-400')}
-            >
+            <span className={cn('w-10 shrink-0 font-sans', buy ? 'text-up' : 'text-down')}>
                 {buy ? '+' : '−'}
             </span>
             {d.netuid === 0 ? (
-                <span className="font-mono">TAO slot</span>
+                <span className="font-sans">TAO slot</span>
             ) : (
                 <Link
                     href={`/subnets/${d.netuid}`}
@@ -112,13 +110,15 @@ export function BasketHoldingsHistory({ hotkey }: { hotkey: string }) {
                 </div>
             </div>
             {isLoading ? (
-                <div className="flex justify-center py-8 text-gray-500">
-                    <FiLoader className="h-5 w-5 animate-spin" />
+                <div className="text-muted-foreground flex justify-center py-8">
+                    <FiLoader className="size-icon-lg animate-spin" />
                 </div>
             ) : error ? (
-                <div className="py-6 text-center text-xs text-gray-500">Failed to load history</div>
+                <div className="text-muted-foreground py-6 text-center text-xs">
+                    Failed to load history
+                </div>
             ) : days.length === 0 ? (
-                <div className="py-6 text-center text-xs text-gray-500">
+                <div className="text-muted-foreground py-6 text-center text-xs">
                     No composition changes in this window
                 </div>
             ) : (
@@ -126,7 +126,7 @@ export function BasketHoldingsHistory({ hotkey }: { hotkey: string }) {
                     {days.map(day => (
                         <div key={day.timestamp} className="rounded-md border border-gray-800 p-3">
                             <div className="mb-1.5 flex items-center justify-between text-xs">
-                                <span className="font-medium text-gray-200">
+                                <span className="text-foreground font-medium">
                                     {parseUtc(day.timestamp).toLocaleDateString(undefined, {
                                         dateStyle: 'medium',
                                         // Snapshots are UTC days; a local
@@ -145,7 +145,7 @@ export function BasketHoldingsHistory({ hotkey }: { hotkey: string }) {
                                 ))}
                             </ul>
                             {day.deltas.length > MAX_ROWS_PER_DAY && (
-                                <div className="mt-1 text-[11px] text-gray-500">
+                                <div className="text-muted-foreground mt-1 text-xs">
                                     +{day.deltas.length - MAX_ROWS_PER_DAY} more subnets changed
                                 </div>
                             )}

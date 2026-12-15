@@ -171,7 +171,7 @@ export function OwnerPayloadEditor({
                             />
                         )}
                         {issues.category && (
-                            <p className="text-xs text-red-500">{issues.category}</p>
+                            <p className="text-destructive text-xs">{issues.category}</p>
                         )}
                     </div>
                     <IdentityField
@@ -483,8 +483,8 @@ function CapacityMeter({
                 <span className="text-xs font-medium">On-chain size</span>
                 <span
                     className={cn(
-                        'font-mono text-xs tabular-nums',
-                        over ? 'text-red-500' : 'text-muted-foreground'
+                        'font-sans text-xs tabular-nums',
+                        over ? 'text-destructive' : 'text-muted-foreground'
                     )}
                 >
                     {encoding
@@ -496,12 +496,12 @@ function CapacityMeter({
                 <div
                     className={cn(
                         'h-full transition-all',
-                        over ? 'bg-red-500' : pct > 85 ? 'bg-amber-500' : 'bg-primary'
+                        over ? 'bg-destructive' : pct > 85 ? 'bg-warning' : 'bg-primary'
                     )}
                     style={{ width: `${pct}%` }}
                 />
             </div>
-            <p className="text-muted-foreground mt-2 text-[11px]">
+            <p className="text-muted-foreground mt-2 text-xs">
                 {encoded
                     ? `${encoded.jsonBytes.toLocaleString()} bytes of content compress to ${encoded.compressedBytes.toLocaleString()} bytes. `
                     : draftEmpty
@@ -575,10 +575,10 @@ function Row({
                 type="button"
                 onClick={onRemove}
                 disabled={disabled}
-                className="text-muted-foreground absolute top-2 right-2 rounded p-1 transition hover:text-red-500 disabled:opacity-50"
+                className="text-muted-foreground hover:text-destructive absolute top-2 right-2 rounded p-1 transition disabled:opacity-50"
                 title="Remove"
             >
-                <FiTrash2 className="h-4 w-4" />
+                <FiTrash2 className="size-icon-md" />
             </button>
         </div>
     );
@@ -595,7 +595,7 @@ function AddButton({
 }) {
     return (
         <Button type="button" variant="outline" size="sm" onClick={onClick} disabled={disabled}>
-            <FiPlus className="mr-1 h-3.5 w-3.5" />
+            <FiPlus className="size-icon-md mr-1" />
             {label}
         </Button>
     );

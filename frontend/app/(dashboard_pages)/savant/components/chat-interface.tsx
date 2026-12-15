@@ -92,7 +92,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
                         <div className="bg-card border-border space-y-6 border p-8 text-center backdrop-blur-sm">
                             <div className="flex justify-center">
                                 <div className="relative">
-                                    <div className="absolute inset-0 bg-red-500/20 blur-xl"></div>
+                                    <div className="bg-down/20 absolute inset-0 blur-xl"></div>
                                     <div className="relative border border-red-500/20 bg-red-500/10 p-4">
                                         <FiAlertTriangle className="text-red-500" size={40} />
                                     </div>
@@ -110,7 +110,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
                                         href="https://discord.gg/WJuZU5jbRH"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-blue-500 underline"
+                                        className="text-brand underline"
                                     >
                                         Discord
                                     </a>{' '}
@@ -595,7 +595,7 @@ function SampleQueries({ onSelectQuery, disabled = false, isVisible }: SampleQue
                         key={`${query}-${index}`}
                         onClick={() => onSelectQuery(query)}
                         disabled={disabled}
-                        className="border-input bg-background hover:bg-accent hover:text-accent-foreground group rounded-md border px-2 py-1.5 text-left text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                        className="border-input bg-background hover:bg-interactive-hover hover:text-accent-foreground group rounded-md border px-2 py-1.5 text-left text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         <span className="leading-snug">{query}</span>
                     </button>
@@ -1671,11 +1671,11 @@ function ChatInterfaceContent(
                         />
                     </div>
                     {saveNotice && (
-                        <div className="mx-4 mb-2 rounded-md border border-amber-600/50 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+                        <div className="border-warning/50 bg-warning/10 text-warning mx-4 mb-2 rounded-md border px-3 py-2 text-xs">
                             <div className="mx-auto flex max-w-4xl items-start justify-between gap-2">
                                 <span>{saveNotice}</span>
                                 <button
-                                    className="text-amber-900/70 hover:text-amber-950"
+                                    className="text-warning/70 hover:text-warning"
                                     onClick={() => setSaveNotice(null)}
                                     aria-label="Dismiss notice"
                                 >

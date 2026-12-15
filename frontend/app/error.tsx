@@ -19,32 +19,32 @@ export default function Error({
 
     return (
         <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4 px-4">
-            <FiAlertCircle className="text-destructive h-12 w-12" />
+            <FiAlertCircle className="size-icon-3xl text-destructive" />
             <h2 className="text-lg font-semibold">Something went wrong</h2>
             <p className="text-muted-foreground max-w-md text-center text-sm">
                 An error occurred while loading this page. You can try again or go back.
             </p>
             <div className="mt-2 grid grid-cols-4 gap-2">
                 <Button variant="outline" onClick={() => window.location.reload()}>
-                    <FiRefreshCw className="mr-1.5 h-4 w-4" />
+                    <FiRefreshCw className="size-icon-md mr-1.5" />
                     Try again
                 </Button>
                 <Button asChild variant="outline">
                     <Link href="/explorer">
-                        <FiLayers className="mr-1.5 h-4 w-4" />
+                        <FiLayers className="size-icon-md mr-1.5" />
                         Subnets
                     </Link>
                 </Button>
                 <Button asChild variant="outline">
                     <Link href="/tokenomics">
-                        <FiClock className="mr-1.5 h-4 w-4" />
+                        <FiClock className="size-icon-md mr-1.5" />
                         Tokenomics
                     </Link>
                 </Button>
                 {SAVANT_ENABLED && (
                     <Button asChild variant="outline">
                         <Link href="/savant">
-                            <FiMessageSquare className="mr-1.5 h-4 w-4" />
+                            <FiMessageSquare className="size-icon-md mr-1.5" />
                             Savant
                         </Link>
                     </Button>

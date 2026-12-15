@@ -442,8 +442,8 @@ export function SubnetIdentityTool({ initialNetuid }: SubnetIdentityToolProps) {
                         </p>
                     )}
                     {chainLoad === 'error' && (
-                        <p className="flex items-center gap-1 text-xs text-amber-500">
-                            <FiAlertTriangle className="h-3.5 w-3.5" />
+                        <p className="text-warning flex items-center gap-1 text-xs">
+                            <FiAlertTriangle className="size-icon-sm" />
                             Could not read the current identity from chain. The form starts empty;
                             signing would replace the whole identity.
                         </p>
@@ -553,19 +553,19 @@ export function SubnetIdentityTool({ initialNetuid }: SubnetIdentityToolProps) {
                                 chainLoad={chainLoad}
                             />
                             {fieldErrors.length > 0 && (
-                                <p className="text-xs text-red-500">
+                                <p className="text-destructive text-xs">
                                     Over the chain limit:{' '}
                                     {fieldErrors.map(e => FIELD_LABELS[e.field]).join(', ')}.
                                 </p>
                             )}
                             {additionalMode === 'payload' && payloadIssueCount > 0 && (
-                                <p className="text-xs text-red-500">
+                                <p className="text-destructive text-xs">
                                     Fix {payloadIssueCount} payload{' '}
                                     {payloadIssueCount === 1 ? 'issue' : 'issues'} above.
                                 </p>
                             )}
                             {additionalMode === 'payload' && encoded && !encoded.fits && (
-                                <p className="text-xs text-red-500">
+                                <p className="text-destructive text-xs">
                                     The payload does not fit in 1024 bytes. Shorten the About text.
                                 </p>
                             )}
@@ -614,7 +614,7 @@ export function SubnetIdentityTool({ initialNetuid }: SubnetIdentityToolProps) {
                                         'Signing…'
                                     ) : (
                                         <>
-                                            <FiCheckCircle className="mr-1.5 h-4 w-4" />
+                                            <FiCheckCircle className="size-icon-md mr-1.5" />
                                             Sign with{' '}
                                             {selectedAccount.name ||
                                                 formatAddress(selectedAccount.address)}
@@ -627,7 +627,7 @@ export function SubnetIdentityTool({ initialNetuid }: SubnetIdentityToolProps) {
                                 </Button>
                             )}
                             {isConnected && selectedAccount && !isOwner && netuid !== null && (
-                                <p className="text-muted-foreground text-[11px]">
+                                <p className="text-muted-foreground text-xs">
                                     The chain accepts this call only from the owner coldkey. Proxies
                                     need the <code>Any</code> or <code>Owner</code> proxy type.
                                 </p>
@@ -676,9 +676,9 @@ export function SubnetIdentityTool({ initialNetuid }: SubnetIdentityToolProps) {
                             disabled={netuid === null}
                         >
                             {showPreview ? (
-                                <FiEyeOff className="mr-1.5 h-3.5 w-3.5" />
+                                <FiEyeOff className="size-icon-md mr-1.5" />
                             ) : (
-                                <FiEye className="mr-1.5 h-3.5 w-3.5" />
+                                <FiEye className="size-icon-md mr-1.5" />
                             )}
                             {showPreview ? 'Hide preview' : 'Show preview'}
                         </Button>
@@ -730,7 +730,7 @@ function ChangeSummary({
                     </li>
                 ))}
             </ul>
-            <p className="text-muted-foreground mt-2 text-[11px]">
+            <p className="text-muted-foreground mt-2 text-xs">
                 The call replaces the whole identity; unchanged fields are sent as they are.
             </p>
         </div>

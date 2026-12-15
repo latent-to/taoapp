@@ -134,11 +134,11 @@ export default function RawValueDisplay({
     return (
         <div className={`relative w-full ${className}`}>
             {isPrettyJson ? (
-                <pre className="bg-muted/60 m-0 block w-full rounded px-2 py-2 font-mono text-xs break-words whitespace-pre-wrap">
+                <pre className="bg-surface m-0 block w-full rounded px-2 py-2 font-mono text-xs break-words whitespace-pre-wrap">
                     {displayValue}
                 </pre>
             ) : (
-                <code className="bg-muted/60 block w-full rounded px-2 py-2 font-mono text-xs break-words whitespace-pre-wrap">
+                <code className="bg-surface block w-full rounded px-2 py-2 font-mono text-xs break-words whitespace-pre-wrap">
                     {displayValue}
                 </code>
             )}
@@ -157,7 +157,7 @@ export default function RawValueDisplay({
                                     Raw extrinsic value details
                                 </DialogDescription>
                             </DialogHeader>
-                            <div className="bg-muted/60 max-h-[80vh] overflow-auto rounded p-3">
+                            <div className="bg-surface max-h-[80vh] overflow-auto rounded p-3">
                                 <pre className="m-0 font-mono text-xs break-words whitespace-pre-wrap">
                                     {prettyValue}
                                 </pre>

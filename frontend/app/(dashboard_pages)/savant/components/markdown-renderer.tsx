@@ -140,7 +140,7 @@ export function formatInlineMarkdown(text: string, showIdenticon = true): ReactN
                         href={safeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-blue-500 underline transition-colors hover:text-blue-600"
+                        className="text-brand hover:text-brand-hover underline transition-colors"
                         onClick={e => {
                             e.stopPropagation();
                         }}
@@ -222,12 +222,10 @@ export function renderMarkdown(content: string, showIdenticon = true): ReactNode
         elements.push(
             <div
                 key={elements.length}
-                className="bg-muted/50 border-border mb-2 overflow-x-auto rounded-md border"
+                className="bg-surface border-border mb-2 overflow-x-auto rounded-md border"
             >
                 {lang && (
-                    <div className="text-muted-foreground border-border border-b px-3 py-1 font-mono text-xs">
-                        {lang}
-                    </div>
+                    <div className="text-muted-foreground border-b px-3 py-1 text-xs">{lang}</div>
                 )}
                 <pre className="overflow-x-auto p-3">
                     <code className="text-foreground font-mono text-xs whitespace-pre">

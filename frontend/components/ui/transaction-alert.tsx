@@ -24,9 +24,9 @@ export function TransactionAlert({
     if (!isVisible) return null;
 
     const alertIcons = {
-        success: <FiCheckCircle className="h-4 w-4" />,
-        error: <FiAlertCircle className="h-4 w-4" />,
-        warning: <FiLoader className="h-4 w-4 animate-spin" />,
+        success: <FiCheckCircle className="size-icon-sm" />,
+        error: <FiAlertCircle className="size-icon-sm" />,
+        warning: <FiLoader className="size-icon-sm animate-spin" />,
     };
 
     const alertColors = {
@@ -51,7 +51,7 @@ export function TransactionAlert({
                                 className="mt-1 inline-flex max-w-full items-center gap-1 truncate text-xs underline transition-all duration-200 hover:no-underline"
                             >
                                 <span className="truncate">View transaction</span>
-                                <FiExternalLink className="h-3 w-3 flex-shrink-0" />
+                                <FiExternalLink className="size-icon-md flex-shrink-0" />
                             </a>
                         )}
                     </AlertDescription>
@@ -62,7 +62,7 @@ export function TransactionAlert({
                 className="ml-2 flex-shrink-0 p-1 opacity-70 transition-opacity hover:opacity-100"
                 aria-label="Close"
             >
-                <FiX className="h-4 w-4" />
+                <FiX className="size-icon-md" />
             </button>
         </Alert>
     );

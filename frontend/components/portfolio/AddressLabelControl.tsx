@@ -151,7 +151,7 @@ export function AddressLabelControl({ address }: { address: string }) {
                                 transaction.
                             </p>
                             {error && (
-                                <p role="alert" className="text-sm text-red-400">
+                                <p role="alert" className="text-destructive text-sm">
                                     {error}
                                 </p>
                             )}

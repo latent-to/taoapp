@@ -43,7 +43,7 @@ export function AuthCta() {
     if (authenticated && !hasMismatch) return null;
 
     return (
-        <div className="border-border bg-muted/40 mx-4 mb-2 rounded-md border px-3 py-2">
+        <div className="bg-surface mx-4 mb-2 rounded-md border px-3 py-2">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                 <div className="text-xs">
                     {hasMismatch ? (

@@ -327,7 +327,7 @@ export function LatestBlocks() {
     if (error || !blocks.length) {
         return (
             <div className="flex h-full flex-col items-center justify-center px-4">
-                <div className="bg-background/50 w-full max-w-md rounded-lg border border-gray-800 p-6">
+                <div className="bg-background/50 w-full max-w-md rounded-lg border p-6">
                     <div className="text-center">
                         <FiActivity className="text-muted-foreground mx-auto h-12 w-12" />
                         <h3 className="mt-2 text-sm font-semibold">No blocks found</h3>
@@ -351,9 +351,9 @@ export function LatestBlocks() {
             className="h-auto p-1 text-xs"
         >
             {copiedField === field ? (
-                <FiCheck className="h-3 w-3 text-green-500" />
+                <FiCheck className="size-icon-md text-up" />
             ) : (
-                <FiCopy className="h-3 w-3" />
+                <FiCopy className="size-icon-md" />
             )}
             <span className="sr-only">Copy {label}</span>
         </Button>
@@ -367,8 +367,8 @@ export function LatestBlocks() {
                     <div>
                         <div className="flex items-center gap-3">
                             <h2 className="text-2xl font-bold">Latest Blocks</h2>
-                            <div className="flex items-center gap-1 rounded-full border border-green-500/30 bg-green-500/20 px-2 py-1 text-xs font-medium text-green-400">
-                                <FiRadio className="h-3 w-3 animate-pulse" />
+                            <div className="border-up/30 bg-up/20 text-up flex items-center gap-1 rounded-full border px-2 py-1 text-xs font-medium">
+                                <FiRadio className="size-icon-sm animate-pulse" />
                                 <span>LIVE</span>
                             </div>
                         </div>
@@ -532,11 +532,11 @@ export function LatestBlocks() {
                                             title={timeDisplayModeTitle(timeMode)}
                                         >
                                             {timeMode === 'relative' ? (
-                                                <MdSchedule className="h-3 w-3" />
+                                                <MdSchedule className="size-icon-md" />
                                             ) : timeMode === 'utc' ? (
-                                                <FiGlobe className="h-3 w-3" />
+                                                <FiGlobe className="size-icon-md" />
                                             ) : (
-                                                <MdCalendarToday className="h-3 w-3" />
+                                                <MdCalendarToday className="size-icon-md" />
                                             )}
                                         </span>
                                     </span>
@@ -571,9 +571,9 @@ export function LatestBlocks() {
                                             }`}
                                         >
                                             {navigatingToBlock === block.block_number ? (
-                                                <FiLoader className="h-3 w-3 animate-spin text-blue-500" />
+                                                <FiLoader className="size-icon-md text-brand animate-spin" />
                                             ) : (
-                                                <FiArrowRight className="h-3 w-3" />
+                                                <FiArrowRight className="size-icon-md" />
                                             )}
                                             <span className="font-mono text-xs">
                                                 {block.block_number.toLocaleString()}
@@ -582,7 +582,7 @@ export function LatestBlocks() {
                                     </TableCell>
                                     <TableCell className="overflow-hidden text-left">
                                         <div className="flex items-center gap-1">
-                                            <code className="bg-muted/60 rounded px-1 py-0.5 font-mono text-xs break-all">
+                                            <code className="bg-surface rounded px-1 py-0.5 font-mono text-xs break-all">
                                                 <span className="hidden sm:inline">
                                                     {block.block_hash}
                                                 </span>
@@ -604,11 +604,11 @@ export function LatestBlocks() {
                                         {block.extrinsics_count === 0 &&
                                         block.events_count === 0 ? (
                                             <span className="mx-auto flex h-3 w-3">
-                                                <span className="absolute inline-flex h-3 w-3 animate-ping rounded-full bg-gray-400/60 opacity-60"></span>
-                                                <span className="relative inline-flex h-3 w-3 rounded-full bg-gray-400/60 opacity-60"></span>
+                                                <span className="bg-surface absolute inline-flex h-3 w-3 animate-ping rounded-full opacity-60"></span>
+                                                <span className="bg-surface relative inline-flex h-3 w-3 rounded-full opacity-60"></span>
                                             </span>
                                         ) : (
-                                            <span className="font-mono text-xs">
+                                            <span className="font-sans text-xs">
                                                 {block.extrinsics_count.toLocaleString()}
                                             </span>
                                         )}
@@ -617,11 +617,11 @@ export function LatestBlocks() {
                                         {block.extrinsics_count === 0 &&
                                         block.events_count === 0 ? (
                                             <span className="mx-auto flex h-3 w-3">
-                                                <span className="absolute inline-flex h-3 w-3 animate-ping rounded-full bg-gray-400/60 opacity-60"></span>
-                                                <span className="relative inline-flex h-3 w-3 rounded-full bg-gray-400/60 opacity-60"></span>
+                                                <span className="bg-surface absolute inline-flex h-3 w-3 animate-ping rounded-full opacity-60"></span>
+                                                <span className="bg-surface relative inline-flex h-3 w-3 rounded-full opacity-60"></span>
                                             </span>
                                         ) : (
-                                            <span className="font-mono text-xs">
+                                            <span className="text-xs">
                                                 {block.events_count.toLocaleString()}
                                             </span>
                                         )}
@@ -630,19 +630,19 @@ export function LatestBlocks() {
                                         {finalizedHead === null ? (
                                             <span className="text-muted-foreground text-xs">—</span>
                                         ) : block.block_number <= finalizedHead ? (
-                                            <span className="inline-flex items-center gap-1 rounded-full border border-green-500/30 bg-green-500/10 px-2 py-0.5 text-[10px] font-medium text-green-400">
-                                                <FiCheck className="h-3 w-3" />
+                                            <span className="border-up/30 bg-up/10 text-up inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium">
+                                                <FiCheck className="size-icon-sm" />
                                                 Finalized
                                             </span>
                                         ) : (
-                                            <span className="inline-flex items-center gap-1 rounded-full border border-yellow-500/30 bg-yellow-500/10 px-2 py-0.5 text-[10px] font-medium text-yellow-400">
-                                                <FiClock className="h-3 w-3 animate-pulse" />
+                                            <span className="border-warning/30 bg-warning/10 text-warning inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium">
+                                                <FiClock className="size-icon-sm animate-pulse" />
                                                 Unfinalized
                                             </span>
                                         )}
                                     </TableCell>
                                     <TableCell className="overflow-hidden text-right">
-                                        <span className="font-mono text-xs">
+                                        <span className="text-xs">
                                             {formatTimestamp(block.timestamp, {
                                                 mode: timeMode,
                                                 showSeconds: true,

@@ -60,9 +60,9 @@ const formatValue = (key: string, value: any): React.ReactNode => {
         return (
             <div className="flex items-center gap-1">
                 {value ? (
-                    <FiCheckCircle className="h-4 w-4 text-green-400" />
+                    <FiCheckCircle className="size-icon-sm text-up" />
                 ) : (
-                    <FiXCircle className="h-4 w-4 text-red-400" />
+                    <FiXCircle className="size-icon-sm text-down" />
                 )}
             </div>
         );
@@ -489,7 +489,7 @@ export default function SubnetHyperparams({ subnetInfo }: SubnetHyperparamsProps
     if (isLoading) {
         return (
             <div className="flex h-64 w-full items-center justify-center">
-                <FiLoader className="text-muted-foreground h-8 w-8 animate-spin" />
+                <FiLoader className="size-icon-2xl text-muted-foreground animate-spin" />
             </div>
         );
     }
@@ -545,12 +545,12 @@ export default function SubnetHyperparams({ subnetInfo }: SubnetHyperparamsProps
                             <div key={key} className="bg-card rounded-lg border p-3">
                                 <div className="space-y-1">
                                     <div className="flex items-center gap-1">
-                                        <h3 className="text-card-foreground text-xs leading-tight font-medium">
+                                        <h3 className="text-muted-foreground text-sm leading-snug">
                                             {displayName}
                                         </h3>
                                         <ClickableInfoTooltip content={description} />
                                     </div>
-                                    <div className="text-foreground text-lg leading-tight font-bold">
+                                    <div className="text-foreground shrink-0 text-sm font-bold">
                                         {formatValue(key, value)}
                                     </div>
                                 </div>
@@ -564,8 +564,8 @@ export default function SubnetHyperparams({ subnetInfo }: SubnetHyperparamsProps
 
     return (
         <div className="lg:divide-border grid grid-cols-1 gap-6 lg:grid-cols-2 lg:divide-x">
-            <div className="space-y-6 lg:pr-6">{leftColumnSections.map(renderSection)}</div>
-            <div className="space-y-6 lg:pl-6">{rightColumnSections.map(renderSection)}</div>
+            <div className="space-y-5">{leftColumnSections.map(renderSection)}</div>
+            <div className="space-y-5">{rightColumnSections.map(renderSection)}</div>
         </div>
     );
 }

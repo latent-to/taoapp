@@ -48,7 +48,7 @@ export function BasketPositionCard({ hotkey, validatorName }: BasketPositionCard
 
             {!selectedAccount ? (
                 <div className="mt-2 space-y-2">
-                    <p className="text-xs text-gray-400">
+                    <p className="text-muted-foreground text-xs">
                         Connect a wallet to see your shares in this basket.
                     </p>
                     <Button type="button" size="sm" className="w-full" onClick={openModal}>
@@ -56,18 +56,18 @@ export function BasketPositionCard({ hotkey, validatorName }: BasketPositionCard
                     </Button>
                 </div>
             ) : isLoading ? (
-                <div className="mt-3 flex items-center gap-2 text-xs text-gray-500">
-                    <FiLoader className="h-3.5 w-3.5 animate-spin" /> Loading position…
+                <div className="text-muted-foreground mt-3 flex items-center gap-2 text-xs">
+                    <FiLoader className="size-icon-sm animate-spin" /> Loading position…
                 </div>
             ) : isUnavailable ? (
-                <p className="mt-2 text-xs text-gray-500">
+                <p className="text-muted-foreground mt-2 text-xs">
                     Position unavailable from the connected node.
                 </p>
             ) : (
                 <div className="mt-2 space-y-1.5 text-xs">
                     <div className="flex justify-between">
-                        <span className="text-gray-500">Shares</span>
-                        <span className="font-mono text-gray-200">
+                        <span className="text-muted-foreground">Shares</span>
+                        <span className="text-foreground font-sans">
                             {!position
                                 ? '0 β'
                                 : position.displayBeta !== null
@@ -76,7 +76,7 @@ export function BasketPositionCard({ hotkey, validatorName }: BasketPositionCard
                         </span>
                     </div>
                     <div className="flex justify-between">
-                        <span className="text-gray-500">Price</span>
+                        <span className="text-muted-foreground">Price</span>
                         <span className="font-mono text-gray-200">
                             {position?.displayPrice != null
                                 ? `${formatPrice(position.displayPrice)} τ`
@@ -84,7 +84,7 @@ export function BasketPositionCard({ hotkey, validatorName }: BasketPositionCard
                         </span>
                     </div>
                     <div className="flex justify-between">
-                        <span className="text-gray-500">Sell value</span>
+                        <span className="text-muted-foreground">Sell value</span>
                         <span className="font-mono text-gray-200">
                             {formatTao(valueTao, 4)}
                             {valueUsd !== null && (
@@ -100,7 +100,7 @@ export function BasketPositionCard({ hotkey, validatorName }: BasketPositionCard
                     </div>
                     {position && spotTao !== valueTao && (
                         <div className="flex justify-between">
-                            <span className="text-gray-500">Spot value</span>
+                            <span className="text-muted-foreground">Spot value</span>
                             <span className="font-mono text-gray-400">{formatTao(spotTao, 4)}</span>
                         </div>
                     )}

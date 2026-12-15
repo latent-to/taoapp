@@ -8,9 +8,8 @@ const alertVariants = cva(
     {
         variants: {
             variant: {
-                default: 'bg-[#161616] text-white border-gray-800',
-                destructive:
-                    'bg-[#1A1A1A] text-white border-red-900 dark:border-red-900 [&>svg]:text-red-500',
+                default: 'bg-sunken text-foreground',
+                destructive: 'bg-sunken text-foreground border-down [&>svg]:text-down',
             },
         },
         defaultVariants: {
@@ -31,7 +30,10 @@ const AlertTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<H
     ({ className, ...props }, ref) => (
         <h5
             ref={ref}
-            className={cn('mb-1 leading-none font-medium tracking-tight text-white', className)}
+            className={cn(
+                'text-foreground mb-1 leading-none font-medium tracking-tight',
+                className
+            )}
             {...props}
         />
     )
@@ -44,7 +46,7 @@ const AlertDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
     <div
         ref={ref}
-        className={cn('text-sm text-gray-300 [&_p]:leading-relaxed', className)}
+        className={cn('text-muted-foreground text-sm [&_p]:leading-relaxed', className)}
         {...props}
     />
 ));

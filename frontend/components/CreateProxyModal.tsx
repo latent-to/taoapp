@@ -472,8 +472,8 @@ export function CreateProxyModal({
                             This account will act as proxy for the real account
                         </p>
                         {isSameAddress && (
-                            <div className="rounded-md border border-amber-500/30 bg-amber-500/5 p-2">
-                                <p className="text-sm font-medium text-amber-600 dark:text-amber-400">
+                            <div className="border-warning/30 bg-warning/5 rounded-md border p-2">
+                                <p className="text-warning text-sm font-medium">
                                     Delegate cannot be the same as real account
                                 </p>
                             </div>
@@ -489,8 +489,8 @@ export function CreateProxyModal({
                             </p>
                         )}
                         {hasDirectRelation && realAccount && (
-                            <div className="rounded-md border border-amber-500/30 bg-amber-500/5 p-2">
-                                <p className="mb-1 text-xs font-medium text-amber-600 dark:text-amber-400">
+                            <div className="border-warning/30 bg-warning/5 rounded-md border p-2">
+                                <p className="text-warning mb-1 text-xs font-medium">
                                     Existing relationship(s) for{' '}
                                     <span className="font-mono">
                                         {formatAddress(realAccount.address)}
@@ -503,10 +503,7 @@ export function CreateProxyModal({
                                 </p>
                                 <ul className="ml-3 list-disc space-y-0.5">
                                     {directMatches.map((rel, i) => (
-                                        <li
-                                            key={i}
-                                            className="text-xs text-amber-600 dark:text-amber-400"
-                                        >
+                                        <li key={i} className="text-warning text-xs">
                                             {rel.proxyType} / {rel.delay} blocks
                                         </li>
                                     ))}
@@ -514,8 +511,8 @@ export function CreateProxyModal({
                             </div>
                         )}
                         {hasExactDirectRelation && realAccount && (
-                            <div className="rounded-md border border-red-500/30 bg-red-500/5 p-2">
-                                <p className="text-xs font-medium text-red-600 dark:text-red-400">
+                            <div className="border-down/30 bg-down/5 rounded-md border p-2">
+                                <p className="text-down text-xs font-medium">
                                     Exact match already exists and is blocked:{' '}
                                     <span className="font-mono">
                                         {formatAddress(realAccount.address)}
@@ -529,8 +526,8 @@ export function CreateProxyModal({
                             </div>
                         )}
                         {hasMutualRelation && !hasDirectRelation && realAccount && (
-                            <div className="rounded-md border border-amber-500/30 bg-amber-500/5 p-2">
-                                <p className="mb-1 text-xs font-medium text-amber-600 dark:text-amber-400">
+                            <div className="border-warning/30 bg-warning/5 rounded-md border p-2">
+                                <p className="text-warning mb-1 text-xs font-medium">
                                     Mutual proxy detected:{' '}
                                     <span className="font-mono">
                                         {formatAddress(delegateAddress)}
@@ -543,15 +540,12 @@ export function CreateProxyModal({
                                 </p>
                                 <ul className="ml-3 list-disc space-y-0.5">
                                     {reverseMatches.map((rel, i) => (
-                                        <li
-                                            key={i}
-                                            className="text-xs text-amber-600 dark:text-amber-400"
-                                        >
+                                        <li key={i} className="text-warning text-xs">
                                             {rel.proxyType} / {rel.delay} blocks
                                         </li>
                                     ))}
                                 </ul>
-                                <p className="mt-1 text-xs text-amber-600 dark:text-amber-400">
+                                <p className="text-warning mt-1 text-xs">
                                     You can still create this relationship, but it will form a
                                     bi-directional proxy loop.
                                 </p>
@@ -583,7 +577,7 @@ export function CreateProxyModal({
                                                 className={
                                                     taken
                                                         ? 'cursor-not-allowed opacity-40'
-                                                        : 'cursor-pointer focus:bg-white/10'
+                                                        : 'focus:bg-interactive-hover cursor-pointer'
                                                 }
                                             >
                                                 {type}
@@ -608,7 +602,7 @@ export function CreateProxyModal({
                                         delay <= 0 || status === 'submitting' || !pairReadyForConfig
                                     }
                                 >
-                                    <FiMinus className="h-3 w-3" />
+                                    <FiMinus className="size-icon-md" />
                                 </Button>
                                 <Input
                                     type="number"
@@ -629,7 +623,7 @@ export function CreateProxyModal({
                                     onClick={() => setDelay(d => d + 1)}
                                     disabled={status === 'submitting' || !pairReadyForConfig}
                                 >
-                                    <FiPlus className="h-3 w-3" />
+                                    <FiPlus className="size-icon-md" />
                                 </Button>
                             </div>
                         </div>
@@ -660,15 +654,15 @@ export function CreateProxyModal({
                     )}
 
                     {status === 'submitting' && statusMessage && (
-                        <div className="flex items-center text-blue-500">
-                            <FiLoader className="mr-2 h-3 w-3 animate-spin" />
+                        <div className="text-brand flex items-center">
+                            <FiLoader className="size-icon-sm mr-2 animate-spin" />
                             <span className="text-xs">{statusMessage}</span>
                         </div>
                     )}
 
                     {status === 'success' && (
-                        <div className="flex items-center text-green-600">
-                            <FiCheck className="mr-2 h-4 w-4" />
+                        <div className="text-up flex items-center">
+                            <FiCheck className="size-icon-sm mr-2" />
                             <span className="text-sm font-medium">{statusMessage}</span>
                         </div>
                     )}
@@ -697,7 +691,7 @@ export function CreateProxyModal({
                             <Button onClick={handleSubmit} disabled={!canSubmit}>
                                 {status === 'submitting' ? (
                                     <>
-                                        <FiLoader className="mr-2 h-4 w-4 animate-spin" />
+                                        <FiLoader className="size-icon-md mr-2 animate-spin" />
                                         Creating...
                                     </>
                                 ) : status === 'error' ? (

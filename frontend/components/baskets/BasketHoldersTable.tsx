@@ -51,17 +51,21 @@ export function BasketHoldersTable({ hotkey }: { hotkey: string }) {
 
     if (isLoading) {
         return (
-            <div className="flex justify-center py-8 text-gray-500">
-                <FiLoader className="h-5 w-5 animate-spin" />
+            <div className="text-muted-foreground flex justify-center py-8">
+                <FiLoader className="size-icon-lg animate-spin" />
             </div>
         );
     }
     if (error) {
-        return <div className="py-6 text-center text-xs text-gray-500">Failed to load holders</div>;
+        return (
+            <div className="text-muted-foreground py-6 text-center text-xs">
+                Failed to load holders
+            </div>
+        );
     }
     if (!data?.stats) {
         return (
-            <div className="py-6 text-center text-xs text-gray-500">
+            <div className="text-muted-foreground py-6 text-center text-xs">
                 No holder snapshot yet for this basket
             </div>
         );
@@ -108,7 +112,7 @@ export function BasketHoldersTable({ hotkey }: { hotkey: string }) {
                                         className="gap-1"
                                     />
                                 </TableCell>
-                                <TableCell className="text-right font-mono">
+                                <TableCell className="text-right">
                                     {h.display_beta !== null
                                         ? formatBeta(toBeta(h.display_beta))
                                         : `${formatCompact(h.shares, 2)} raw`}
@@ -124,7 +128,7 @@ export function BasketHoldersTable({ hotkey }: { hotkey: string }) {
                     </TableBody>
                 </Table>
             </div>
-            <div className="flex items-center justify-between text-xs text-gray-500">
+            <div className="text-muted-foreground flex items-center justify-between text-xs">
                 <span>
                     {shownOffset + 1}–{shownOffset + holders.length} of{' '}
                     {stats.num_holders.toLocaleString()}

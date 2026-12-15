@@ -1,7 +1,7 @@
 import { FiShield, FiStar, FiTool } from 'react-icons/fi';
 
 function OwnerIcon() {
-    return <FiStar className="h-3 w-3 text-purple-500" />;
+    return <FiStar className="size-icon-sm text-brand" />;
 }
 
 function MetagraphEntryIcon({
@@ -19,8 +19,8 @@ function MetagraphEntryIcon({
                 <OwnerIcon />
             ) : (
                 <>
-                    {isValidator && <FiShield className="h-3 w-3 text-blue-500" />}
-                    {isWorker && <FiTool className="h-3 w-3 text-green-500" />}
+                    {isValidator && <FiShield className="size-icon-sm text-brand" />}
+                    {isWorker && <FiTool className="size-icon-sm text-up" />}
                 </>
             )}
         </div>

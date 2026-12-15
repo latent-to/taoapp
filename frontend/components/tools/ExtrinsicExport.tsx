@@ -39,10 +39,10 @@ export function ExtrinsicExport({
                     <span className="text-xs font-medium">btcli</span>
                     <CopyTextButton value={btcliCommand} disabled={disabled} label="Copy command" />
                 </div>
-                <pre className="bg-muted/40 max-h-48 overflow-auto rounded-md border p-3 font-mono text-[11px] leading-relaxed break-all whitespace-pre-wrap">
+                <pre className="bg-surface max-h-48 overflow-auto rounded-md border p-3 font-mono text-xs leading-relaxed break-all whitespace-pre-wrap">
                     {btcliCommand}
                 </pre>
-                <p className="text-muted-foreground text-[11px]">
+                <p className="text-muted-foreground text-xs">
                     Add your <code>--wallet-name</code> and <code>--network</code> flags. btcli asks
                     for confirmation before signing.
                 </p>
@@ -58,11 +58,11 @@ export function ExtrinsicExport({
                     />
                 </div>
                 {callDataHex ? (
-                    <pre className="bg-muted/40 max-h-24 overflow-auto rounded-md border p-3 font-mono text-[11px] break-all whitespace-pre-wrap">
+                    <pre className="bg-surface max-h-24 overflow-auto rounded-md border p-3 font-mono text-xs break-all whitespace-pre-wrap">
                         {callDataHex}
                     </pre>
                 ) : (
-                    <p className="text-muted-foreground text-[11px] italic">
+                    <p className="text-muted-foreground text-xs italic">
                         Available once the chain connection is up and every field is within its
                         limit.
                     </p>
@@ -77,7 +77,7 @@ export function ExtrinsicExport({
                 disabled={disabled}
                 className="w-full"
             >
-                <FiDownload className="mr-1.5 h-3.5 w-3.5" />
+                <FiDownload className="size-icon-md mr-1.5" />
                 Download call arguments (JSON)
             </Button>
         </div>
@@ -115,9 +115,9 @@ function CopyTextButton({
             className="h-7 px-2 text-xs"
         >
             {copied ? (
-                <FiCheck className="mr-1 h-3.5 w-3.5 text-green-500" />
+                <FiCheck className="size-icon-md text-up mr-1" />
             ) : (
-                <FiCopy className="mr-1 h-3.5 w-3.5" />
+                <FiCopy className="size-icon-md mr-1" />
             )}
             {copied ? 'Copied' : label}
         </Button>

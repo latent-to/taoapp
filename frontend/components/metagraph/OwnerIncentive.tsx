@@ -14,7 +14,7 @@ function OwnerIncentive({ value, recycleOrBurn, format }: OwnerIncentiveProps) {
         <Tooltip delayDuration={0}>
             <TooltipTrigger asChild>
                 <span
-                    className="ml-1 inline-flex cursor-help items-center text-orange-500"
+                    className="text-warning ml-1 inline-flex cursor-help items-center"
                     aria-label="Owner incentive"
                 >
                     {format ? format(value) : value}

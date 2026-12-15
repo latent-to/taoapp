@@ -35,7 +35,7 @@ export function ConsentBanner({ region }: { region: Region }) {
                 <p className="text-muted-foreground text-sm">
                     We use cookies and similar technologies to understand how you use TAOApp and
                     improve your experience. You can change your preference anytime on our{' '}
-                    <Link href="/privacy" className="text-primary hover:underline">
+                    <Link href="/privacy" className="text-foreground hover:underline">
                         Privacy Policy
                     </Link>{' '}
                     page.

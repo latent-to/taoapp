@@ -76,7 +76,7 @@ export function formatFutureItems(future: string[]): React.ReactNode {
                     const description = item.substring(colonIndex + 1).trim();
                     return (
                         <div key={index}>
-                            <span className="text-primary font-medium">{title}:</span>
+                            <span className="text-foreground font-medium">{title}:</span>
                             <span className="text-muted-foreground ml-1">{description}</span>
                         </div>
                     );
@@ -111,9 +111,9 @@ export function formatBenchmark(benchmark: SubnetAboutContent['benchmark']): Rea
                         href={benchmark.benchmark_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex w-full items-center justify-center rounded-md px-4 py-3 text-sm font-medium transition-colors"
+                        className="text-link hover:text-link-hover inline-flex items-center gap-1 text-sm font-medium underline underline-offset-4"
                     >
-                        <FiExternalLink className="mr-2 h-4 w-4" />
+                        <FiExternalLink className="size-icon-md mr-2" />
                         {benchmark.benchmark_button_text}
                     </a>
                     {benchmark.benchmark_subtext && (
@@ -326,19 +326,19 @@ export default function SubnetAbout({
     // Root network fallback
     if (!subnetInfo) {
         return (
-            <div className="mx-auto w-full max-w-4xl space-y-4 p-3 sm:space-y-6 sm:p-6">
-                <div className="text-center">
+            <div className="w-full space-y-4">
+                <div className="space-y-3">
                     <h3 className="mb-4 text-lg font-semibold sm:text-xl lg:text-2xl">
                         About Root Subnet
                     </h3>
-                    <div className="bg-muted/20 rounded-lg p-6 sm:p-8">
+                    <div className="bg-surface rounded-lg p-6 sm:p-8">
                         <a
                             href="https://learnbittensor.org/subnets/root"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-primary hover:text-primary/80 inline-flex items-center gap-2 text-sm font-medium transition-colors sm:text-base lg:text-lg"
+                            className="text-foreground hover:text-foreground/80 inline-flex items-center gap-2 text-sm font-medium transition-colors sm:text-base lg:text-lg"
                         >
-                            <FiExternalLink className="h-4 w-4 sm:h-5 sm:w-5" />
+                            <FiExternalLink className="size-icon-md sm:size-icon-lg" />
                             Learn more about the Root Subnet on learnbittensor.org
                         </a>
                     </div>

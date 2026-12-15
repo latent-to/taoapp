@@ -35,7 +35,7 @@ export function AddToMetamaskButton({ token }: { token: Token }): React.JSX.Elem
             className="h-6 w-6 p-0"
             onClick={() => handleAddToMetamask()}
         >
-            <FiPlus className="h-4 w-4" />
+            <FiPlus className="size-icon-md" />
         </Button>
     );
 }

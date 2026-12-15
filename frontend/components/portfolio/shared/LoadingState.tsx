@@ -41,7 +41,7 @@ export function LoadingOverlay({ isVisible }: LoadingOverlayProps) {
     if (!isVisible) return null;
 
     return (
-        <div className="bg-background/80 absolute inset-0 z-20 backdrop-blur-sm">
+        <div className="bg-background/80 absolute inset-0 z-20">
             <LoadingSpinner message="Loading..." size="md" className="h-full" />
         </div>
     );

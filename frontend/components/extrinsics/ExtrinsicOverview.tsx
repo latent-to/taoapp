@@ -634,7 +634,7 @@ export function ExtrinsicOverview({
                                         </span>
                                     )}
                                     {estimatedTime && (
-                                        <span className="mt-1 block text-blue-400">
+                                        <span className="text-brand mt-1 block">
                                             Estimated time: {estimatedTime}
                                         </span>
                                     )}
@@ -658,7 +658,7 @@ export function ExtrinsicOverview({
     if (isWaitingForBlock && !blockNumberQueryParam) {
         return (
             <div className="flex h-full items-center justify-center py-8">
-                <div className="bg-background/50 w-full max-w-md rounded-lg border border-gray-800 p-6">
+                <div className="bg-background/50 w-full max-w-md rounded-lg border p-6">
                     <div className="text-center">
                         <LoadingSpinner message="Searching for extrinsic..." size="lg" />
                         <p className="text-muted-foreground mt-2 text-sm">
@@ -675,7 +675,7 @@ export function ExtrinsicOverview({
     if (error || !extrinsic) {
         return (
             <div className="flex h-full flex-col items-center justify-center px-4">
-                <div className="bg-background/50 w-full max-w-md rounded-lg border border-gray-800 p-6">
+                <div className="bg-background/50 w-full max-w-md rounded-lg border p-6">
                     <div className="text-center">
                         <FiActivity className="text-muted-foreground mx-auto h-12 w-12" />
                         <h3 className="mt-2 text-sm font-semibold">Extrinsic not found</h3>
@@ -699,9 +699,9 @@ export function ExtrinsicOverview({
                                 disabled={isNavigatingToBlock}
                             >
                                 {isNavigatingToBlock ? (
-                                    <FiLoader className="mr-2 h-4 w-4 animate-spin" />
+                                    <FiLoader className="size-icon-md mr-2 animate-spin" />
                                 ) : (
-                                    <FiArrowLeft className="mr-2 h-4 w-4" />
+                                    <FiArrowLeft className="size-icon-md mr-2" />
                                 )}
                                 {isNavigatingToBlock
                                     ? 'Navigating'

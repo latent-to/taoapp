@@ -51,9 +51,9 @@ export default function CallArgsDisplay({ callArgs }: { callArgs: CallArg[] }) {
                                 aria-label={`Copy ${callArg.name} value`}
                             >
                                 {copiedField === callArg.name ? (
-                                    <FiCheck className="h-4 w-4 text-green-500" />
+                                    <FiCheck className="size-icon-md text-up" />
                                 ) : (
-                                    <FiCopy className="text-muted-foreground h-4 w-4" />
+                                    <FiCopy className="size-icon-md text-muted-foreground" />
                                 )}
                             </Button>
                         )}

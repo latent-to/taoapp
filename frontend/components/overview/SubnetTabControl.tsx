@@ -138,7 +138,7 @@ export default function SubnetTabControl({
                                     variant="outline"
                                     className="h-9 justify-start text-left font-normal"
                                 >
-                                    <FiCalendar className="mr-2 h-4 w-4" />
+                                    <FiCalendar className="size-icon-md mr-2" />
                                     {timestamp ? (
                                         `${formatDateTimeWithoutYear(timestamp)} ${timestamp.getHours().toString().padStart(2, '0')}:00`
                                     ) : (
@@ -211,7 +211,7 @@ export default function SubnetTabControl({
                                     variant="outline"
                                     className="h-9 w-32 justify-start text-left font-normal"
                                 >
-                                    <FiCalendar className="mr-2 h-4 w-4" />
+                                    <FiCalendar className="size-icon-md mr-2" />
                                     {startDate ? (
                                         formatDateTimeWithoutYear(startDate)
                                     ) : (
@@ -249,7 +249,7 @@ export default function SubnetTabControl({
                                         !endDate && 'text-muted-foreground'
                                     )}
                                 >
-                                    <FiCalendar className="mr-2 h-4 w-4" />
+                                    <FiCalendar className="size-icon-md mr-2" />
                                     {endDate ? (
                                         formatDateTimeWithoutYear(endDate)
                                     ) : (
@@ -292,7 +292,7 @@ export default function SubnetTabControl({
                 <Button type="submit" disabled={isLoading} className="h-9">
                     {isLoading ? (
                         <>
-                            <FiLoader className="mr-2 h-4 w-4 animate-spin" />
+                            <FiLoader className="size-icon-md mr-2 animate-spin" />
                             Loading
                         </>
                     ) : (

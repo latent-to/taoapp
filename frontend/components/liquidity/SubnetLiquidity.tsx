@@ -181,18 +181,26 @@ export function SubnetLiquidity({ netuid, isMobile = false }: SubnetLiquidityPro
                 label: 'Range?',
                 tooltip: (
                     <div className="space-y-2">
-                        <div className="text-gray-300">Position relative to current price:</div>
-                        <div className="flex items-center gap-2">
-                            <FiChevronsDown className="h-4 w-4 text-blue-300" />
-                            <span className="text-gray-300">Below - Current price below range</span>
+                        <div className="text-muted-foreground">
+                            Position relative to current price:
                         </div>
                         <div className="flex items-center gap-2">
-                            <FiCheckCircle className="h-4 w-4 text-green-400" />
-                            <span className="text-gray-300">Between - Earning fees (active)</span>
+                            <FiChevronsDown className="size-icon-md text-brand" />
+                            <span className="text-muted-foreground">
+                                Below - Current price below range
+                            </span>
                         </div>
                         <div className="flex items-center gap-2">
-                            <FiChevronsUp className="h-4 w-4 text-blue-500" />
-                            <span className="text-gray-300">Above - Current price above range</span>
+                            <FiCheckCircle className="size-icon-sm text-up" />
+                            <span className="text-muted-foreground">
+                                Between - Earning fees (active)
+                            </span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <FiChevronsUp className="size-icon-md text-brand" />
+                            <span className="text-muted-foreground">
+                                Above - Current price above range
+                            </span>
                         </div>
                     </div>
                 ),
@@ -207,7 +215,7 @@ export function SubnetLiquidity({ netuid, isMobile = false }: SubnetLiquidityPro
                     const { icon: Icon, color } = config[value];
                     return (
                         <span className={`flex items-center justify-center ${color}`}>
-                            <Icon className="h-4 w-4" />
+                            <Icon className="size-icon-sm" />
                         </span>
                     );
                 },
@@ -492,7 +500,7 @@ export function SubnetLiquidity({ netuid, isMobile = false }: SubnetLiquidityPro
             <div className="flex h-32 items-center justify-center">
                 <div className="text-center">
                     <div className="mb-2">
-                        <FiXCircle className="mx-auto h-8 w-8 text-red-400" />
+                        <FiXCircle className="text-down mx-auto h-8 w-8" />
                     </div>
                     <p className="text-muted-foreground text-sm">
                         User liquidity provision has not been enabled by this subnet owner
@@ -551,7 +559,7 @@ export function SubnetLiquidity({ netuid, isMobile = false }: SubnetLiquidityPro
 
             <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center space-x-4">
-                    <h4 className="text-md font-semibold">Positions ({positions.length})</h4>
+                    <h4 className="text-base font-semibold">Positions ({positions.length})</h4>
                     {!isMobile && (
                         <Button
                             onClick={() => setIsAddDialogOpen(true)}
@@ -561,7 +569,7 @@ export function SubnetLiquidity({ netuid, isMobile = false }: SubnetLiquidityPro
                                 animation: 'pulse-glow 2s ease-in-out infinite',
                             }}
                         >
-                            <FiDroplet className="h-4 w-4" />
+                            <FiDroplet className="size-icon-md" />
                             Add Liquidity
                         </Button>
                     )}
@@ -583,7 +591,7 @@ export function SubnetLiquidity({ netuid, isMobile = false }: SubnetLiquidityPro
                         }
                     `}</style>
                     {debouncedSearchTerm && !isMobile && (
-                        <span className="text-sm text-gray-400">
+                        <span className="text-muted-foreground text-sm">
                             {filteredData.length} result{filteredData.length !== 1 ? 's' : ''} for "
                             {debouncedSearchTerm}"
                         </span>
@@ -592,7 +600,7 @@ export function SubnetLiquidity({ netuid, isMobile = false }: SubnetLiquidityPro
                 <div className="flex flex-wrap items-center gap-2">
                     {/* Mobile search results indicator */}
                     {isMobile && debouncedSearchTerm && (
-                        <span className="text-sm text-gray-400">
+                        <span className="text-muted-foreground text-sm">
                             {filteredData.length} result{filteredData.length !== 1 ? 's' : ''}
                         </span>
                     )}
@@ -739,7 +747,11 @@ export function SubnetLiquidity({ netuid, isMobile = false }: SubnetLiquidityPro
                                                     value === 0 &&
                                                     column.key !== 'id'
                                                 ) {
-                                                    return <span className="text-gray-700">0</span>;
+                                                    return (
+                                                        <span className="text-muted-foreground">
+                                                            0
+                                                        </span>
+                                                    );
                                                 }
                                                 return column.format
                                                     ? column.format(value, position)

@@ -18,7 +18,7 @@ export function CopyableAddress({ label, address }: CopyableAddressProps) {
 
     return (
         <div className="flex items-center gap-1 text-xs text-zinc-400">
-            <span>{label}:</span>
+            <span className="text-muted-foreground">{label}:</span>
             <AddressDisplay
                 address={address}
                 href={null}

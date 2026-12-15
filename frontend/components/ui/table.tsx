@@ -30,7 +30,7 @@ const TableHeader = React.forwardRef<
     HTMLTableSectionElement,
     React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-    <thead ref={ref} className={cn('bg-zinc-800/30 [&_tr]:border-b', className)} {...props} />
+    <thead ref={ref} className={cn('bg-background', className)} {...props} />
 ));
 TableHeader.displayName = 'TableHeader';
 
@@ -48,7 +48,7 @@ const TableFooter = React.forwardRef<
 >(({ className, ...props }, ref) => (
     <tfoot
         ref={ref}
-        className={cn('bg-primary text-primary-foreground font-medium', className)}
+        className={cn('bg-surface text-foreground font-medium', className)}
         {...props}
     />
 ));
@@ -59,7 +59,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTML
         <tr
             ref={ref}
             className={cn(
-                'hover:bg-muted/50 data-[state=selected]:bg-muted h-8 border-b transition-colors',
+                'hover:bg-interactive-hover data-[state=selected]:bg-interactive-selected h-8 border-b transition-colors',
                 className
             )}
             {...props}
@@ -78,7 +78,10 @@ const TableHead = React.forwardRef<
         ref={ref}
         className={cn(
             'text-muted-foreground px-4 py-2 text-left align-middle font-bold whitespace-nowrap [&:has([role=checkbox])]:pr-0',
-            { 'cursor-pointer select-none hover:bg-zinc-800 hover:text-white': sortable },
+            {
+                'hover:bg-interactive-hover hover:text-foreground cursor-pointer select-none':
+                    sortable,
+            },
             className
         )}
         {...props}
@@ -93,7 +96,7 @@ const TableCell = React.forwardRef<
     <td
         ref={ref}
         className={cn(
-            'px-4 py-2 align-middle text-ellipsis whitespace-nowrap [&:has([role=checkbox])]:pr-0',
+            'px-table-cell-x py-table-cell-y align-middle text-ellipsis whitespace-nowrap [&:has([role=checkbox])]:pr-0',
             className
         )}
         {...props}

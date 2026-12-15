@@ -61,7 +61,7 @@ function ValidatorHotkeyActions({ hotkey }: { hotkey: string }) {
                 title="Open validator page"
                 className="ml-1 rounded-md p-1 text-gray-500 transition hover:bg-gray-700/50"
             >
-                <FiExternalLink className="h-4 w-4" />
+                <FiExternalLink className="size-icon-md" />
             </a>
         </span>
     );
@@ -338,7 +338,7 @@ export function ValidatorSelectorModal({
                     <span className="text-muted-foreground mr-2 text-xs">Validator</span>
                     <div className="flex-1">
                         <div className="text-muted-foreground border-border bg-background/50 flex items-center justify-center rounded border py-2 text-xs">
-                            <FiLoader className="mr-1 h-3 w-3 animate-spin" />
+                            <FiLoader className="size-icon-sm mr-1 animate-spin" />
                             Loading validators...
                         </div>
                     </div>
@@ -400,7 +400,7 @@ export function ValidatorSelectorModal({
                                 Select a validator
                             </span>
                         )}
-                        <FiArrowDown className="text-muted-foreground h-4 w-4" />
+                        <FiArrowDown className="size-icon-md text-muted-foreground" />
                     </button>
 
                     {/* Modal */}
@@ -419,7 +419,7 @@ export function ValidatorSelectorModal({
                             <div className="px-4 py-3">
                                 <div className="flex items-center gap-3">
                                     <div className="relative flex-1">
-                                        <FiSearch className="text-muted-foreground absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2" />
+                                        <FiSearch className="size-icon-md text-muted-foreground absolute top-1/2 left-3 -translate-y-1/2" />
                                         <input
                                             ref={searchInputRef}
                                             type="text"
@@ -476,7 +476,7 @@ export function ValidatorSelectorModal({
                                             {column === 'stake' && isStakeLoading && (
                                                 <FiLoader
                                                     aria-hidden="true"
-                                                    className="h-3 w-3 animate-spin"
+                                                    className="size-icon-md animate-spin"
                                                 />
                                             )}
                                             {isActive && (
@@ -531,9 +531,9 @@ export function ValidatorSelectorModal({
                                                 }`}
                                             >
                                                 {/* Check mark */}
-                                                <div className="mr-2 w-4 shrink-0">
+                                                <div className="w-icon-md mr-2 shrink-0">
                                                     {isSelected && (
-                                                        <FiCheck className="h-4 w-4 text-green-500" />
+                                                        <FiCheck className="size-icon-sm text-up" />
                                                     )}
                                                 </div>
 
@@ -598,7 +598,7 @@ export function ValidatorSelectorModal({
                                                 {/* APY */}
                                                 <div className="w-20 shrink-0 text-right text-xs">
                                                     {validator.apy > 0 ? (
-                                                        <span className="text-green-400">
+                                                        <span className="text-up">
                                                             {formatApy(validator.apy)}
                                                         </span>
                                                     ) : (

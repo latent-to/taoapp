@@ -143,7 +143,7 @@ export function Marquee({
                                 <div
                                     className={cn(
                                         'flex items-center text-sm',
-                                        item.isPositive ? 'text-green-500' : 'text-red-500'
+                                        item.isPositive ? 'text-up' : 'text-down'
                                     )}
                                 >
                                     <span>

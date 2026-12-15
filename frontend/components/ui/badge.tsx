@@ -7,17 +7,17 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export const Badge = ({ className, variant = 'default', ...props }: BadgeProps) => {
     const variantClasses = {
-        default: 'bg-primary text-primary-foreground hover:bg-primary/80',
-        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
-        destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/80',
+        default: 'bg-interactive-selected text-foreground',
+        secondary: 'bg-secondary text-secondary-foreground hover:bg-interactive-hover',
+        destructive: 'bg-destructive text-background hover:bg-destructive/80',
         outline:
-            'border border-input bg-background text-foreground hover:bg-accent hover:text-accent-foreground',
+            'bg-surface text-foreground hover:bg-interactive-hover hover:text-accent-foreground',
     };
 
     return (
         <div
             className={cn(
-                'focus:ring-ring inline-flex items-center justify-center rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none',
+                'inline-flex items-center justify-center rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors',
                 variantClasses[variant],
                 className
             )}

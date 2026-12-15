@@ -39,7 +39,7 @@ export function PlanCard({ plan, children }: PlanCardProps) {
                             {plan.features.map(feature => (
                                 <li key={feature} className="flex items-center">
                                     <FiCheck
-                                        className="mr-2 h-4 w-4 flex-shrink-0 text-green-500"
+                                        className="text-up mr-2 h-4 w-4 flex-shrink-0"
                                         aria-hidden="true"
                                     />
                                     <span>{feature}</span>

@@ -485,14 +485,14 @@ export function ValidatorsOverview() {
                 return (
                     <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                            <div className="bg-muted/50 border-muted-foreground/40 h-2 flex-1 overflow-hidden rounded-full border">
+                            <div className="bg-surface border-muted-foreground/40 h-2 flex-1 overflow-hidden rounded-full border">
                                 <div className="flex h-full">
                                     <div
-                                        className="border-muted-foreground/30 border-r bg-emerald-500/90 transition-all duration-300"
+                                        className="border-muted-foreground/30 bg-up/90 border-r transition-all duration-300"
                                         style={{ width: `${validator.root_percentage}%` }}
                                     />
                                     <div
-                                        className="bg-red-500/90 transition-all duration-300"
+                                        className="bg-down/90 transition-all duration-300"
                                         style={{ width: `${validator.alpha_percentage}%` }}
                                     />
                                 </div>
@@ -524,7 +524,7 @@ export function ValidatorsOverview() {
             render: validator => (
                 <div className="pr-2">
                     {validator.isDataLoading ? (
-                        <div className="bg-muted/60 h-4 w-10 animate-pulse rounded"></div>
+                        <div className="bg-surface h-4 w-10 animate-pulse rounded"></div>
                     ) : (
                         <span className="font-medium">
                             {validator.take !== undefined ? `${validator.take.toFixed(1)}%` : '-'}
@@ -548,7 +548,7 @@ export function ValidatorsOverview() {
     if (validatorStakesError || subnetScreenerError || !processedValidators.length) {
         return (
             <div className="flex h-full flex-col items-center justify-center px-4">
-                <div className="bg-background/50 w-full max-w-md rounded-lg border border-gray-800 p-6">
+                <div className="bg-background/50 w-full max-w-md rounded-lg border p-6">
                     <div className="text-center">
                         <FiActivity className="text-muted-foreground mx-auto h-12 w-12" />
                         <h3 className="mt-2 text-sm font-semibold">Error: No validators found</h3>
@@ -571,8 +571,8 @@ export function ValidatorsOverview() {
                     <div>
                         <div className="flex items-center gap-3">
                             <h2 className="pb-0 text-2xl font-bold">Verified Validators</h2>
-                            <div className="flex items-center gap-1 rounded-full border border-blue-500/30 bg-blue-500/20 px-2 py-1 font-medium text-blue-400">
-                                <FiUsers className="h-3 w-3" />
+                            <div className="bg-surface text-muted-foreground flex items-center gap-1 rounded-md px-2 py-1 font-medium">
+                                <FiUsers className="size-icon-sm" />
                                 <span>
                                     {deferredSearch
                                         ? `${sortedValidators.length} / ${processedValidators.length.toLocaleString()}`
@@ -592,7 +592,7 @@ export function ValidatorsOverview() {
             {/* Search + Table wrapper — same width and centering */}
             <div className="mx-auto w-full max-w-full min-w-0">
                 <div className="relative mb-3">
-                    <FiSearch className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
+                    <FiSearch className="size-icon-md text-muted-foreground absolute top-1/2 left-3 -translate-y-1/2" />
                     <Input
                         placeholder="Search validators..."
                         value={searchQuery}
@@ -703,7 +703,7 @@ export function ValidatorsOverview() {
                         </Table>
                     </DragScrollWrapper>
                 ) : (
-                    <div className="text-muted-foreground w-full max-w-full min-w-0 rounded-md border border-zinc-700/50 p-4 text-center">
+                    <div className="text-muted-foreground border-border/50 w-full max-w-full min-w-0 rounded-md border p-4 text-center">
                         No matching validators found
                     </div>
                 )}

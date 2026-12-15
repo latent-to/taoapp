@@ -14,7 +14,7 @@ function DonutTooltip({ active, payload }: { active?: boolean; payload?: any[] }
     const slice: DonutSlice = payload[0].payload;
     return (
         <div className="rounded-md border border-gray-700 bg-[#101215] px-2.5 py-1.5 text-xs shadow-lg">
-            <div className="flex items-center gap-1.5 font-medium text-gray-200">
+            <div className="text-foreground flex items-center gap-1.5 font-medium">
                 <span
                     className="h-2 w-2 shrink-0 rounded-full"
                     style={{ backgroundColor: slice.color }}
@@ -83,7 +83,9 @@ export function HoldingsDonut({
                     </PieChart>
                 </ResponsiveContainer>
                 <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-[10px] tracking-wide text-gray-500 uppercase">NAV</span>
+                    <span className="text-muted-foreground text-xs tracking-wide uppercase">
+                        NAV
+                    </span>
                     <span className="font-mono text-lg font-semibold text-gray-100">
                         {formatTao(navTao, 1)}
                     </span>
@@ -115,7 +117,7 @@ export function HoldingsDonut({
                                         {slice.label}
                                     </Link>
                                 ) : (
-                                    <span className="min-w-0 flex-1 truncate text-xs text-gray-300">
+                                    <span className="text-foreground min-w-0 flex-1 truncate text-xs">
                                         {slice.label}
                                     </span>
                                 )}

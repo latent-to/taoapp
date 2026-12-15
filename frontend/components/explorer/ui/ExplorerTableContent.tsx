@@ -102,7 +102,7 @@ export const ExplorerTableContent = memo(ExplorerTableContentInner);
 export function EmptyWatchlistMessage() {
     return (
         <>
-            <FiStar className="mx-auto mb-2 h-8 w-8 text-gray-500" />
+            <FiStar className="size-icon-2xl text-muted-foreground mx-auto mb-2" />
             <p>Your watchlist is empty</p>
             <p className="mt-1 text-sm">
                 Click the star icon next to any subnet to add it to your watchlist

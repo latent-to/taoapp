@@ -53,8 +53,8 @@ function ModeBadge({ mode }: { mode: ColdkeyLockRow['mode'] }) {
             className={cn(
                 'inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium',
                 mode === 'perpetual'
-                    ? 'border border-violet-500/30 bg-violet-500/10 text-violet-300'
-                    : 'border border-amber-500/30 bg-amber-500/10 text-amber-300'
+                    ? 'bg-interactive-selected text-foreground'
+                    : 'bg-warning/10 text-warning'
             )}
         >
             {mode === 'perpetual' ? 'Perpetual' : 'Decaying'}
@@ -166,7 +166,7 @@ export function LocksTab() {
         // background refetch keeps the cached table on screen instead.
         body = (
             <div className="flex flex-col items-center gap-3 py-8">
-                <span className="text-rose-400">
+                <span className="text-down">
                     Error loading locks: {(locksQuery.error as Error).message}
                 </span>
                 <Button variant="outline" size="sm" onClick={() => locksQuery.refetch()}>
@@ -200,7 +200,7 @@ export function LocksTab() {
                     )}
                 </div>
             ) : filteredLocks.length === 0 ? (
-                <div className="flex items-center justify-center py-10 text-sm text-zinc-400">
+                <div className="text-muted-foreground flex items-center justify-center py-10 text-sm">
                     No locks found matching that search.
                 </div>
             ) : (
@@ -279,7 +279,7 @@ export function LocksTab() {
                                         </TableCell>
                                         <TableCell className="pr-2 text-right whitespace-nowrap">
                                             {formatNumber(lock.lockedMass, 2)} α
-                                            <div className="text-xs text-gray-500">
+                                            <div className="text-muted-foreground text-xs">
                                                 {lockedValue(lock)}
                                             </div>
                                         </TableCell>
@@ -318,17 +318,17 @@ export function LocksTab() {
                                         <TableCell className="whitespace-nowrap">
                                             <ModeBadge mode={lock.mode} />
                                         </TableCell>
-                                        <TableCell className="pr-2 text-right whitespace-nowrap">
+                                        <TableCell className="text-right whitespace-nowrap">
                                             <span
-                                                className="text-xs text-zinc-400"
+                                                className="text-muted-foreground text-xs"
                                                 title={`${lock.blocksSinceUpdate.toLocaleString()} blocks ago`}
                                             >
                                                 {formatBlocksAgo(lock.blocksSinceUpdate)}
                                             </span>
                                         </TableCell>
                                         {isOwnView && (
-                                            <TableCell className="pr-2 text-right whitespace-nowrap">
-                                                <div className="flex items-center justify-end gap-1">
+                                            <TableCell className="text-right whitespace-nowrap">
+                                                <div className="flex flex-wrap items-center justify-end gap-1">
                                                     <Button
                                                         variant="ghost"
                                                         size="sm"
@@ -343,7 +343,7 @@ export function LocksTab() {
                                                             })
                                                         }
                                                     >
-                                                        <FiPlus className="mr-1 h-3 w-3" />
+                                                        <FiPlus className="size-icon-md mr-1" />
                                                         Top up
                                                     </Button>
                                                     <Button
@@ -352,7 +352,7 @@ export function LocksTab() {
                                                         className="h-7 px-2 text-xs"
                                                         onClick={() => setModeDialogLock(lock)}
                                                     >
-                                                        <FiRepeat className="mr-1 h-3 w-3" />
+                                                        <FiRepeat className="size-icon-md mr-1" />
                                                         {lock.mode === 'perpetual'
                                                             ? 'Set decaying'
                                                             : 'Set perpetual'}
@@ -377,7 +377,7 @@ export function LocksTab() {
                     <span>Last refresh failed — showing previously loaded locks.</span>
                     <button
                         type="button"
-                        className="text-primary hover:underline"
+                        className="text-foreground hover:underline"
                         onClick={() => locksQuery.refetch()}
                     >
                         Retry

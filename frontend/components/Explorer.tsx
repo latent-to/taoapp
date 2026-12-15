@@ -294,13 +294,13 @@ export function Explorer({
     if (!isMounted) {
         return (
             <div className="space-y-6">
-                <div className="rounded-md border border-gray-800 bg-[rgb(28,28,28)]/20 p-2 pb-3 sm:p-4">
+                <div className="p-2 pb-3 sm:p-4">
                     <div className="mb-0 grid grid-cols-1 gap-2 md:grid-cols-3 md:gap-4">
-                        <div className="border-b border-gray-800 pb-1 md:col-span-1 md:border-r md:border-b-0 md:pr-4 md:pb-0">
+                        <div className="border-b pb-1 md:col-span-1 md:border-r md:border-b-0 md:pr-4 md:pb-0">
                             <div className="grid grid-cols-3 gap-2 md:grid-cols-1">
                                 <div className="animate-pulse">
-                                    <div className="mb-2 h-4 w-24 rounded bg-gray-700"></div>
-                                    <div className="h-6 w-32 rounded bg-gray-700"></div>
+                                    <div className="bg-accent mb-2 h-4 w-24 rounded"></div>
+                                    <div className="bg-accent h-6 w-32 rounded"></div>
                                 </div>
                             </div>
                         </div>
@@ -441,7 +441,7 @@ export function Explorer({
                     {/* ==================== DESKTOP - Title and Controls on Same Row ==================== */}
                     <div className="mb-2 hidden items-center gap-4 sm:flex">
                         {/* Desktop Title */}
-                        <h2 className="text-xl font-bold">Subnets</h2>
+                        <h2 className="text-lg font-bold">Subnets</h2>
 
                         {/* Tabs Navigation */}
                         <TabsList className="flex h-8 items-center gap-2 border-0 bg-transparent p-0">

@@ -163,7 +163,7 @@ export function AssetsTable({
             </div>
 
             {/* Table Header */}
-            <div className="text-muted-foreground grid grid-cols-6 gap-4 border-b px-4 py-2 text-xs font-medium">
+            <div className="text-muted-foreground grid grid-cols-6 gap-4 border-b px-4 py-2 text-xs font-normal">
                 <div className="col-span-2">Subnet</div>
                 <div className="text-right">Amount</div>
                 <div className="text-right">Price</div>
@@ -216,7 +216,7 @@ export function AssetsTable({
                                         )}
                                     </button>
                                     <div className="flex min-w-0 flex-col">
-                                        <span className="truncate font-medium">{subnetName}</span>
+                                        <span className="truncate font-normal">{subnetName}</span>
                                         <span className="text-muted-foreground text-xs">
                                             SN{position.netuid}
                                         </span>
@@ -273,7 +273,7 @@ export function AssetsTable({
                             {/* Expanded wallet details */}
                             {isExpanded && position.wallets.length > 0 && (
                                 <div className="bg-muted/30 border-t px-4 py-3">
-                                    <div className="text-muted-foreground mb-2 text-xs font-medium">
+                                    <div className="text-muted-foreground mb-2 text-xs font-normal">
                                         Held by {position.wallets.length} wallet
                                         {position.wallets.length > 1 ? 's' : ''}
                                     </div>

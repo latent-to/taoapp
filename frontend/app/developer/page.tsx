@@ -15,8 +15,8 @@ export default function DeveloperPage() {
             <div className="mb-6 flex flex-col gap-2">
                 <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                     <div className="flex items-start gap-4">
-                        <div className="bg-primary/10 flex h-12 w-12 shrink-0 items-center justify-center rounded-lg">
-                            <FiCode className="text-primary h-6 w-6" />
+                        <div className="bg-foreground/10 flex h-12 w-12 shrink-0 items-center justify-center rounded-lg">
+                            <FiCode className="size-icon-xl text-foreground" />
                         </div>
                         <div>
                             <h2 className="text-xl font-bold sm:text-2xl">Developer API</h2>
@@ -32,7 +32,7 @@ export default function DeveloperPage() {
                         className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center gap-2 text-sm"
                     >
                         API Docs
-                        <FiExternalLink className="h-4 w-4" aria-hidden="true" />
+                        <FiExternalLink className="size-icon-md" aria-hidden="true" />
                     </Link>
                 </div>
             </div>

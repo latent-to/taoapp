@@ -255,7 +255,7 @@ const SearchButton = ({ onClick }: { onClick?: () => void }) => {
             <span className="text-muted-foreground group-hover:text-foreground mr-2">
                 <FiSearch size={16} />
             </span>
-            <span className="text-muted-foreground">Search</span>
+            <span className="text-left">Search</span>
             <span className="border-muted-foreground/30 bg-muted/50 text-muted-foreground ml-2 rounded border px-1 py-0.5 text-xs">
                 /
             </span>

@@ -150,7 +150,7 @@ export function SubnetConvictionSection({ subnetInfo }: SubnetConvictionSectionP
                                                 )}
                                             </Button>
                                             {row.isOwner && (
-                                                <span className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-300">
+                                                <span className="text-muted-foreground text-xs">
                                                     Owner
                                                 </span>
                                             )}
@@ -159,7 +159,7 @@ export function SubnetConvictionSection({ subnetInfo }: SubnetConvictionSectionP
                                                     className="flex items-center gap-1 rounded-md border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-300"
                                                     title="Highest aggregate conviction on this subnet"
                                                 >
-                                                    <FiAward className="h-3 w-3" />
+                                                    <FiAward className="size-icon-sm text-muted-foreground" />
                                                     Most convicted
                                                 </span>
                                             )}

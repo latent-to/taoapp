@@ -24,7 +24,7 @@ export default async function SubnetIdentityPage({ searchParams }: PageProps) {
     const { netuid } = await searchParams;
     const initialNetuid = parseNetuid(netuid);
     return (
-        <div className="mx-auto w-full max-w-6xl">
+        <div className="w-full">
             {/* The tool seeds its state from the URL once; key it so a client
                 navigation or back/forward to another ?netuid= remounts it
                 instead of leaving the form on the previous subnet. */}

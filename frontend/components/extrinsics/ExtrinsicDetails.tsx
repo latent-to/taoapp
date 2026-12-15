@@ -120,7 +120,7 @@ function OverviewRow({
                         </div>
                         <button
                             onClick={() => setExpanded(!expanded)}
-                            className="text-primary mt-1 text-xs hover:underline"
+                            className="text-foreground mt-1 text-xs hover:underline"
                         >
                             {expanded ? 'Show less' : 'Show more'}
                         </button>
@@ -136,9 +136,9 @@ function OverviewRow({
                         className="h-auto shrink-0 p-1"
                     >
                         {copiedField === copyField ? (
-                            <FiCheck className="h-3.5 w-3.5 text-green-500" />
+                            <FiCheck className="size-icon-md text-up" />
                         ) : (
-                            <FiCopy className="text-muted-foreground h-3.5 w-3.5" />
+                            <FiCopy className="size-icon-md text-muted-foreground" />
                         )}
                     </Button>
                 )}
@@ -282,9 +282,9 @@ export function ExtrinsicDetails({
             className="h-auto shrink-0 p-1 text-xs"
         >
             {copiedField === field ? (
-                <FiCheck className="h-3 w-3 text-green-500" />
+                <FiCheck className="size-icon-md text-up" />
             ) : (
-                <FiCopy className="h-3 w-3" />
+                <FiCopy className="size-icon-md" />
             )}
             <span className="sr-only">Copy {label}</span>
         </Button>
@@ -301,20 +301,20 @@ export function ExtrinsicDetails({
                     Extrinsic {blockInfo.block_number.toLocaleString()}-{extrinsic.extrinsic_index}
                 </h2>
                 {isSuccess && (
-                    <Badge className="border-green-500/30 bg-green-500/10 text-green-400">
-                        <FiCheckCircle className="mr-1 h-3 w-3" />
+                    <Badge className="border-up/30 bg-up/10 text-up">
+                        <FiCheckCircle className="size-icon-sm mr-1" />
                         Success
                     </Badge>
                 )}
                 {isFailed && (
-                    <Badge className="border-red-500/30 bg-red-500/10 text-red-400">
-                        <FiX className="mr-1 h-3 w-3" />
+                    <Badge className="border-down/30 bg-down/10 text-down">
+                        <FiX className="size-icon-sm mr-1" />
                         Failed
                     </Badge>
                 )}
                 {unfinalized && (
-                    <Badge className="border-yellow-500/30 bg-yellow-500/10 text-yellow-400">
-                        <FiClock className="mr-1 h-3 w-3" />
+                    <Badge className="border-warning/30 bg-warning/10 text-warning">
+                        <FiClock className="size-icon-sm mr-1" />
                         Unfinalized
                     </Badge>
                 )}
@@ -351,12 +351,12 @@ export function ExtrinsicDetails({
                         >
                             {showUTC ? (
                                 <>
-                                    <FiToggleRight className="mr-1 h-3 w-3" />
+                                    <FiToggleRight className="size-icon-md mr-1" />
                                     UTC
                                 </>
                             ) : (
                                 <>
-                                    <FiToggleLeft className="mr-1 h-3 w-3" />
+                                    <FiToggleLeft className="size-icon-md mr-1" />
                                     Local
                                 </>
                             )}
@@ -416,7 +416,7 @@ export function ExtrinsicDetails({
                         onCopy={copyToClipboard}
                         copiedField={copiedField}
                     >
-                        <code className="text-muted-foreground font-mono text-sm break-all">
+                        <code className="text-foreground font-mono text-sm break-all">
                             {blockInfo.block_hash}
                         </code>
                     </OverviewRow>
@@ -448,9 +448,9 @@ export function ExtrinsicDetails({
             </div>
 
             {/* Call Args Section */}
-            <div className="bg-card mb-6 overflow-hidden rounded-lg border border-gray-800">
+            <div className="bg-card mb-6 overflow-hidden rounded-lg border">
                 <div className="border-border/40 flex items-center gap-2 border-b px-4 py-3">
-                    <FiLayers className="h-4 w-4" />
+                    <FiLayers className="size-icon-sm" />
                     <h3 className="text-sm font-semibold">Call Args</h3>
                 </div>
 
@@ -500,8 +500,8 @@ export function ExtrinsicDetails({
                                     }
                                     className={
                                         highlightVisible && event.event_idx === highlightTarget
-                                            ? 'border-blue-500/60 ring-2 ring-blue-500/60'
-                                            : 'border-border/50'
+                                            ? 'bg-interactive-selected'
+                                            : 'bg-card'
                                     }
                                 >
                                     <CardHeader className="px-3 py-2 pb-2">
@@ -512,7 +512,7 @@ export function ExtrinsicDetails({
                                                         event.event_name as string
                                                     );
                                                     return (
-                                                        <IconComponent className="h-4 w-4 text-blue-500" />
+                                                        <IconComponent className="size-icon-sm text-brand" />
                                                     );
                                                 })()}
                                                 <span className="px-1.5 py-0.5 text-sm font-medium">
@@ -522,16 +522,16 @@ export function ExtrinsicDetails({
                                             {/* Chain-preview events have no index yet */}
                                             {typeof event.event_idx === 'number' && (
                                                 <button
-                                                    className="text-muted-foreground hover:text-primary flex items-center gap-1 font-mono text-xs transition-colors"
+                                                    className="text-muted-foreground hover:text-foreground flex items-center gap-1 text-xs transition-colors"
                                                     onClick={() =>
                                                         copyEventLink(event.event_idx as number)
                                                     }
                                                     title="Copy link to this event"
                                                 >
                                                     {copiedEventIdx === event.event_idx ? (
-                                                        <FiCheck className="h-3 w-3 text-green-500" />
+                                                        <FiCheck className="size-icon-md text-up" />
                                                     ) : (
-                                                        <FiLink className="h-3 w-3" />
+                                                        <FiLink className="size-icon-md" />
                                                     )}
                                                     #{event.event_idx}
                                                 </button>
@@ -626,10 +626,10 @@ export function ExtrinsicDetails({
             {/* Error Section - Only show if there are parsed errors */}
             {parsedErrors.length > 0 && (
                 <div className="mt-6">
-                    <div className="bg-card overflow-hidden rounded-lg border border-red-800">
-                        <div className="border-border/40 flex items-center gap-2 border-b border-red-800/50 px-4 py-3">
-                            <FiX className="h-4 w-4 text-red-400" />
-                            <h3 className="text-sm font-semibold text-red-400">
+                    <div className="bg-card border-down overflow-hidden rounded-lg border">
+                        <div className="border-down/50 flex items-center gap-2 border-b px-4 py-3">
+                            <FiX className="size-icon-sm text-down" />
+                            <h3 className="text-down text-sm font-semibold">
                                 Errors ({parsedErrors.length})
                             </h3>
                         </div>
@@ -639,7 +639,7 @@ export function ExtrinsicDetails({
                                 return (
                                     <Card
                                         key={index}
-                                        className="border-red-200/20 bg-gradient-to-br from-red-950/30 to-red-900/20 backdrop-blur-sm"
+                                        className="border-down/20 bg-gradient-to-br from-red-950/30 to-red-900/20 backdrop-blur-sm"
                                     >
                                         <CardHeader className="px-4 py-3 pb-2">
                                             <div className="flex items-start gap-3">
@@ -647,7 +647,7 @@ export function ExtrinsicDetails({
                                                     <div className="mb-1 flex items-center gap-2">
                                                         <Badge
                                                             variant="outline"
-                                                            className="border-red-400/30 bg-red-500/10 px-2 py-0.5 text-xs font-medium text-red-300"
+                                                            className="border-down/30 bg-down/10 text-down px-2 py-0.5 text-xs font-medium"
                                                         >
                                                             {error.eventName}
                                                         </Badge>
@@ -660,7 +660,7 @@ export function ExtrinsicDetails({
                                                             </Badge>
                                                         )}
                                                     </div>
-                                                    <CardTitle className="text-sm leading-tight font-semibold text-red-200">
+                                                    <CardTitle className="text-down text-sm leading-tight font-semibold">
                                                         {error.errorInfo?.error ||
                                                             `Pallet ${error.palletIndex} error ${error.errorCode}`}
                                                     </CardTitle>
@@ -668,7 +668,7 @@ export function ExtrinsicDetails({
                                             </div>
                                         </CardHeader>
                                         <CardContent className="px-4 pt-0 pb-3">
-                                            <p className="text-xs leading-relaxed text-red-300/80">
+                                            <p className="text-down/80 text-xs leading-relaxed">
                                                 {error.errorInfo
                                                     ? error.errorInfo.description ||
                                                       'No description available'

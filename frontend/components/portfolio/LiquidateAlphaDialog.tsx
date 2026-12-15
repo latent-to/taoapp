@@ -351,7 +351,7 @@ export function LiquidateAlphaDialog({ isOpen, onClose }: LiquidateAlphaDialogPr
                                 >
                                     {isSubmitting && selectedSubnets.length === 0 ? (
                                         <>
-                                            <FiLoader className="mr-2 h-4 w-4 shrink-0 animate-spin" />
+                                            <FiLoader className="size-icon-md mr-2 shrink-0 animate-spin" />
                                             <span>
                                                 {txStatus === 'signing' && 'Signing...'}
                                                 {txStatus === 'broadcasting' && 'Broadcasting...'}
@@ -362,7 +362,7 @@ export function LiquidateAlphaDialog({ isOpen, onClose }: LiquidateAlphaDialogPr
                                         </>
                                     ) : (
                                         <>
-                                            <FiDroplet className="mr-2 h-4 w-4 shrink-0" />
+                                            <FiDroplet className="size-icon-md mr-2 shrink-0" />
                                             <span>Sell All ({subnetsBelowThreshold.length})</span>
                                         </>
                                     )}
@@ -398,7 +398,7 @@ export function LiquidateAlphaDialog({ isOpen, onClose }: LiquidateAlphaDialogPr
                                                         ? 'Select Subnets'
                                                         : `${selectedSubnets.length} SN${selectedSubnets.length === 1 ? '' : 's'} Selected`}
                                                 </span>
-                                                <FiChevronDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                                                <FiChevronDown className="size-icon-md ml-2 shrink-0 opacity-50" />
                                             </Button>
                                         </PopoverTrigger>
                                         <PopoverContent
@@ -480,9 +480,9 @@ export function LiquidateAlphaDialog({ isOpen, onClose }: LiquidateAlphaDialogPr
                                                                             className={cn(
                                                                                 'group flex cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-1.5 transition-colors sm:gap-2.5 sm:px-2.5 sm:py-2',
                                                                                 isSelected
-                                                                                    ? 'bg-primary/10 hover:bg-primary/15'
+                                                                                    ? 'bg-foreground/10 hover:bg-interactive-hover'
                                                                                     : hasStake
-                                                                                      ? 'hover:bg-muted/60'
+                                                                                      ? 'hover:bg-interactive-hover'
                                                                                       : 'cursor-not-allowed opacity-50'
                                                                             )}
                                                                         >
@@ -504,9 +504,9 @@ export function LiquidateAlphaDialog({ isOpen, onClose }: LiquidateAlphaDialogPr
                                                                             />
                                                                             <span
                                                                                 className={cn(
-                                                                                    'font-mono text-[10px] transition-colors sm:text-xs',
+                                                                                    'text-xs transition-colors',
                                                                                     isSelected
-                                                                                        ? 'text-primary font-semibold'
+                                                                                        ? 'text-foreground font-semibold'
                                                                                         : hasStake
                                                                                           ? 'text-foreground/80'
                                                                                           : 'text-muted-foreground'
@@ -523,7 +523,7 @@ export function LiquidateAlphaDialog({ isOpen, onClose }: LiquidateAlphaDialogPr
                                                 </div>
                                                 {selectedSubnets.length > 0 && (
                                                     <div className="mt-2 flex items-center gap-2 border-t pt-2 sm:mt-3 sm:pt-3">
-                                                        <span className="text-muted-foreground text-[10px] sm:text-xs">
+                                                        <span className="text-muted-foreground text-xs">
                                                             {selectedSubnets.length} Selected
                                                         </span>
                                                     </div>
@@ -547,7 +547,7 @@ export function LiquidateAlphaDialog({ isOpen, onClose }: LiquidateAlphaDialogPr
                                     >
                                         {isSubmitting && selectedSubnets.length > 0 ? (
                                             <>
-                                                <FiLoader className="mr-2 h-4 w-4 shrink-0 animate-spin" />
+                                                <FiLoader className="size-icon-md mr-2 shrink-0 animate-spin" />
                                                 <span>
                                                     {txStatus === 'signing' && 'Signing...'}
                                                     {txStatus === 'broadcasting' &&
@@ -565,8 +565,8 @@ export function LiquidateAlphaDialog({ isOpen, onClose }: LiquidateAlphaDialogPr
                             </div>
 
                             {selectedSubnets.length > 0 && (
-                                <div className="bg-muted/30 flex min-w-0 flex-wrap items-center gap-1 rounded-md border px-2 py-1 sm:gap-1.5 sm:px-2 sm:py-1.5">
-                                    <span className="text-muted-foreground shrink-0 text-[9px] font-medium sm:text-[10px]">
+                                <div className="bg-surface flex min-w-0 flex-wrap items-center gap-1 rounded-md border px-2 py-1 sm:gap-1.5 sm:py-1.5">
+                                    <span className="text-muted-foreground shrink-0 text-xs font-medium">
                                         Selected:
                                     </span>
                                     <div className="flex min-w-0 flex-1 flex-wrap gap-0.5 sm:gap-1">
@@ -577,7 +577,7 @@ export function LiquidateAlphaDialog({ isOpen, onClose }: LiquidateAlphaDialogPr
                                                 <Badge
                                                     key={netuid}
                                                     variant="secondary"
-                                                    className="px-1 py-0 font-mono text-[9px] sm:px-1.5 sm:text-[10px]"
+                                                    className="px-1 py-0 text-xs sm:px-1.5"
                                                 >
                                                     {netuid}
                                                 </Badge>
@@ -585,7 +585,7 @@ export function LiquidateAlphaDialog({ isOpen, onClose }: LiquidateAlphaDialogPr
                                         {selectedSubnets.length > 12 && (
                                             <Badge
                                                 variant="outline"
-                                                className="px-1 py-0 text-[9px] sm:px-1.5 sm:text-[10px]"
+                                                className="px-1 py-0 text-xs sm:px-1.5"
                                             >
                                                 +{selectedSubnets.length - 12}
                                             </Badge>
@@ -598,14 +598,14 @@ export function LiquidateAlphaDialog({ isOpen, onClose }: LiquidateAlphaDialogPr
 
                     {error && (
                         <div className="bg-destructive/10 text-destructive border-destructive/20 flex min-w-0 items-start gap-2 rounded-lg border px-3 py-2 sm:items-center sm:gap-3 sm:px-4 sm:py-3">
-                            <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0 sm:h-5 sm:w-5" />
+                            <FiAlertCircle className="size-icon-sm sm:size-icon-lg mt-0.5 shrink-0 sm:mt-0" />
                             <span className="min-w-0 text-xs break-words sm:text-sm">{error}</span>
                         </div>
                     )}
 
                     {isSuccess && (
                         <div className="flex min-w-0 items-start gap-2 rounded-lg border border-green-500/20 bg-green-500/10 px-3 py-2 text-green-500 sm:items-center sm:gap-3 sm:px-4 sm:py-3">
-                            <FiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0 sm:h-5 sm:w-5" />
+                            <FiCheckCircle className="size-icon-sm sm:size-icon-lg mt-0.5 shrink-0 sm:mt-0" />
                             <span className="m-0 min-w-0 text-xs break-words sm:text-sm">
                                 Success! Alpha has been liquidated successfully.
                             </span>

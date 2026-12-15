@@ -951,7 +951,7 @@ export function PositionsTab() {
     if (allocationError) {
         return (
             <div className="py-8">
-                <div className="flex items-center justify-center text-rose-400">
+                <div className="text-down flex items-center justify-center">
                     <span>Error loading positions: {allocationError.message}</span>
                 </div>
             </div>
@@ -1143,7 +1143,7 @@ export function PositionsTab() {
                             <TableRow>
                                 <TableCell
                                     colSpan={activeColumns.length}
-                                    className="text-muted-foreground py-8 text-center"
+                                    className="text-muted-foreground col-span-full text-center"
                                 >
                                     No positions found matching that search.
                                 </TableCell>
@@ -1362,9 +1362,9 @@ export function PositionsTab() {
                                                                                             >
                                                                                                 {copiedHotkey ===
                                                                                                 validator.hotkey ? (
-                                                                                                    <FiCheck className="h-3 w-3 text-green-500" />
+                                                                                                    <FiCheck className="size-icon-md text-up" />
                                                                                                 ) : (
-                                                                                                    <FiCopy className="h-3 w-3" />
+                                                                                                    <FiCopy className="size-icon-md" />
                                                                                                 )}
                                                                                             </Button>
                                                                                             <span className="">

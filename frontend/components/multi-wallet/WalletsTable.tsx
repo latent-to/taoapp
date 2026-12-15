@@ -160,7 +160,7 @@ export function WalletsTable({
                                             <Line
                                                 type="monotone"
                                                 dataKey={displayInUSD ? 'value_usd' : 'value_tao'}
-                                                stroke="#8884d8"
+                                                stroke="var(--chart-1)"
                                                 strokeWidth={1.5}
                                                 dot={false}
                                                 isAnimationActive={false}

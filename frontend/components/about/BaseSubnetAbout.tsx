@@ -59,31 +59,26 @@ export default function BaseSubnetAbout({
             {/* Problem & Solution */}
             <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2 lg:gap-8">
                 <section>
-                    <h3 className="mb-3 text-lg font-semibold sm:text-xl lg:text-2xl">Problem</h3>
+                    <h3 className="text-sm font-semibold">Problem</h3>
                     <div className="bg-muted/20 rounded-lg p-4 sm:p-5">
-                        <div className="text-muted-foreground text-xs leading-relaxed sm:text-sm">
+                        <div className="text-muted-foreground text-sm leading-relaxed">
                             {problem}
                         </div>
                     </div>
                 </section>
 
                 <section>
-                    <h3 className="mb-3 text-lg font-semibold sm:text-xl lg:text-2xl">Solution</h3>
+                    <h3 className="text-sm font-semibold">Solution</h3>
                     <div className="bg-muted/20 rounded-lg p-4 sm:p-5">
-                        <div className="text-muted-foreground mb-3 text-xs leading-relaxed sm:text-sm">
+                        <div className="text-muted-foreground text-sm leading-relaxed">
                             {solution}
                         </div>
                         {solutionCallouts && (
                             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                                 {solutionCallouts.map((callout, index) => (
-                                    <div
-                                        key={index}
-                                        className="bg-background/50 rounded p-2 sm:p-3"
-                                    >
-                                        <h4 className="mb-1 text-xs font-medium sm:text-sm">
-                                            {callout.title}
-                                        </h4>
-                                        <p className="text-muted-foreground text-xs">
+                                    <div key={index} className="border-l-2 pl-3">
+                                        <h4 className="text-sm font-medium">{callout.title}</h4>
+                                        <p className="text-muted-foreground text-sm leading-relaxed">
                                             {callout.description}
                                         </p>
                                     </div>
@@ -152,19 +147,15 @@ export default function BaseSubnetAbout({
                             />
                         </div>
                         <div className="space-y-3">
-                            <div className="bg-muted/20 rounded-lg p-4">
-                                <h4 className="text-primary mb-2 text-sm font-medium sm:text-base">
-                                    Validators
-                                </h4>
-                                <div className="text-muted-foreground text-xs leading-relaxed sm:text-sm">
+                            <div className="space-y-2">
+                                <h4 className="text-sm font-medium">Validators</h4>
+                                <div className="text-muted-foreground text-sm leading-relaxed">
                                     {validators}
                                 </div>
                             </div>
-                            <div className="bg-muted/20 rounded-lg p-4">
-                                <h4 className="text-primary mb-2 text-sm font-medium sm:text-base">
-                                    Miners
-                                </h4>
-                                <div className="text-muted-foreground text-xs leading-relaxed sm:text-sm">
+                            <div className="space-y-2">
+                                <h4 className="text-sm font-medium">Miners</h4>
+                                <div className="text-muted-foreground text-sm leading-relaxed">
                                     {miners}
                                 </div>
                             </div>
@@ -173,10 +164,8 @@ export default function BaseSubnetAbout({
 
                     {/* Roadmap */}
                     <section>
-                        <h3 className="mb-3 text-lg font-semibold sm:text-xl lg:text-2xl">
-                            Roadmap
-                        </h3>
-                        <div className="bg-muted/20 rounded-lg p-4">{future}</div>
+                        <h3 className="text-sm font-semibold">Roadmap</h3>
+                        <div className="min-w-0">{future}</div>
                     </section>
                 </div>
 
@@ -193,7 +182,7 @@ export default function BaseSubnetAbout({
                                 content="A great subnet is measured not just by ambition, but by its ability to be held to a clear, quantifiable standard. Benchmarking against objective metrics elevates transparency, inspires trust, and forges a legacy of progress that all can witness and share."
                             />
                         </div>
-                        <div className="bg-muted/20 rounded-lg p-4">{benchmark}</div>
+                        <div className="min-w-0">{benchmark}</div>
                     </section>
 
                     {/* Team */}

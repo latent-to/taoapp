@@ -88,7 +88,7 @@ export function ChartConnectionStatus({ connectionStatus, className }: ChartConn
             aria-live="polite"
             title={status.lastError ?? undefined}
             className={cn(
-                'bg-background/90 absolute top-11 right-20 z-10 flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium backdrop-blur-sm',
+                'bg-background/90 absolute top-11 right-20 z-10 flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs font-medium',
                 toneClasses.pill,
                 className
             )}

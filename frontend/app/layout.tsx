@@ -3,6 +3,8 @@ import { Geist, Geist_Mono, Inter, Funnel_Display } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { MainLayout } from '@/components/layout/main-layout';
 import { ThemeProvider } from '@/components/theme-provider';
+import '@fontsource/commit-mono/400.css';
+import '@fontsource/commit-mono/500.css';
 import './globals.css';
 import { SubnetProvider } from '@/context/subnet-context';
 import { WalletProvider } from '@/context/wallet-context';
@@ -63,7 +65,7 @@ const funnelDisplay = Funnel_Display({
     subsets: ['latin'],
     variable: '--font-funnel',
     display: 'swap',
-    preload: false,
+    preload: true,
 });
 
 export const viewport: Viewport = {
@@ -220,7 +222,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 />
             </head>
             <body
-                className={`${geistSans.className} ${geistMono.variable} ${inter.variable} ${funnelDisplay.variable}`}
+                className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${funnelDisplay.variable}`}
                 suppressHydrationWarning
             >
                 <PlausibleProvider

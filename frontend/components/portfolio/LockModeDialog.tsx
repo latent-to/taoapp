@@ -157,7 +157,7 @@ export function LockModeDialog({ isOpen, onClose, lock, coldkey }: LockModeDialo
 
                 <div className="min-w-0 space-y-3 sm:space-y-4">
                     {targetPerpetual ? (
-                        <div className="bg-muted/30 border-border space-y-1 rounded-md border px-3 py-2 text-xs text-zinc-400">
+                        <div className="bg-surface text-muted-foreground space-y-1 rounded-md border px-3 py-2 text-xs">
                             <p>• Your locked mass stops decaying.</p>
                             <p>
                                 • Conviction grows toward the full locked amount
@@ -223,14 +223,14 @@ export function LockModeDialog({ isOpen, onClose, lock, coldkey }: LockModeDialo
 
                     {error && (
                         <div className="bg-destructive/10 text-destructive border-destructive/20 flex items-start gap-2 rounded-lg border px-3 py-2 sm:items-center sm:gap-3 sm:px-4 sm:py-3">
-                            <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0 sm:h-5 sm:w-5" />
+                            <FiAlertCircle className="size-icon-sm sm:size-icon-lg mt-0.5 shrink-0 sm:mt-0" />
                             <span className="text-xs break-words sm:text-sm">{error}</span>
                         </div>
                     )}
 
                     {isSuccess && (
-                        <div className="flex items-start gap-2 rounded-lg border border-green-500/20 bg-green-500/10 px-3 py-2 text-green-500 sm:items-center sm:gap-3 sm:px-4 sm:py-3">
-                            <FiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0 sm:h-5 sm:w-5" />
+                        <div className="border-up/20 bg-up/10 text-up flex items-start gap-2 rounded-lg border px-3 py-2 sm:items-center sm:gap-3 sm:px-4 sm:py-3">
+                            <FiCheckCircle className="size-icon-sm sm:size-icon-lg mt-0.5 shrink-0 sm:mt-0" />
                             <span className="m-0 text-xs sm:text-sm">
                                 Success! Lock is now {targetPerpetual ? 'perpetual' : 'decaying'}.
                             </span>
@@ -258,9 +258,9 @@ export function LockModeDialog({ isOpen, onClose, lock, coldkey }: LockModeDialo
                         {isSubmitting ? (
                             <>
                                 {txStatus === 'finalized' ? (
-                                    <FiCheckCircle className="mr-2 h-4 w-4" />
+                                    <FiCheckCircle className="size-icon-md mr-2" />
                                 ) : (
-                                    <FiLoader className="mr-2 h-4 w-4 animate-spin" />
+                                    <FiLoader className="size-icon-md mr-2 animate-spin" />
                                 )}
                                 {txStatus === 'signing' && 'Signing...'}
                                 {txStatus === 'broadcasting' && 'Broadcasting...'}

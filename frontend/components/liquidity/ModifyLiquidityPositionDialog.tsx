@@ -377,7 +377,7 @@ export function ModifyLiquidityPositionDialog({
                             </DialogTitle>
                         </DialogHeader>
                         <div className="py-8 text-center">
-                            <p className="text-sm text-gray-400">
+                            <p className="text-muted-foreground text-sm">
                                 Please use a desktop browser to modify liquidity positions.
                             </p>
                             <Button onClick={onClose} className="mt-6" variant="outline">
@@ -391,7 +391,7 @@ export function ModifyLiquidityPositionDialog({
                             <DialogTitle className="text-base font-semibold">
                                 Modify Position #{position.id}
                             </DialogTitle>
-                            <DialogDescription className="text-xs text-gray-400">
+                            <DialogDescription className="text-muted-foreground text-xs">
                                 To change a position's price range, remove your liquidity and create
                                 a new position. Removing and modifying liquidity withdraws your
                                 tokens and earned fees to your wallet. The platform, TAOApp, does
@@ -445,7 +445,7 @@ export function ModifyLiquidityPositionDialog({
                             </div>
 
                             {!priceRangeValid && (
-                                <div className="mt-2 text-center text-xs text-red-400">
+                                <div className="text-down mt-2 text-center text-xs">
                                     Min price must be less than max price
                                 </div>
                             )}

@@ -99,7 +99,7 @@ function WalletRow({
                             className="rounded-full object-cover"
                         />
                     ) : (
-                        <FiBox aria-hidden="true" className="text-muted-foreground h-5 w-5" />
+                        <FiBox aria-hidden="true" className="size-icon-lg text-muted-foreground" />
                     )}
                 </div>
                 <div className="min-w-0 flex-1 overflow-hidden">
@@ -145,7 +145,7 @@ function WalletRow({
                             onClick={() => onConnect(extension.key)}
                             disabled={disabled || isDisconnecting}
                         >
-                            <FiRefreshCw aria-hidden="true" className="h-3 w-3" />
+                            <FiRefreshCw aria-hidden="true" className="size-icon-md" />
                             <span className="sr-only sm:not-sr-only">Refresh</span>
                         </Button>
                         <Button
@@ -244,7 +244,7 @@ function AccountRow({
                         <Identicon value={account.address} size={20} className="shrink-0" />
                     )}
                     <div className="flex min-w-0 flex-1 flex-col">
-                        <span className="block truncate text-sm leading-tight font-medium">
+                        <span className="block truncate text-sm leading-tight font-normal">
                             {label}
                         </span>
                         <span className="text-muted-foreground block truncate font-mono text-xs leading-tight">
@@ -273,9 +273,9 @@ function AccountRow({
                     onClick={() => toggleAccountVisibility(account)}
                 >
                     {hidden ? (
-                        <IoEye aria-hidden="true" className="h-3.5 w-3.5" />
+                        <IoEye aria-hidden="true" className="size-icon-md" />
                     ) : (
-                        <IoEyeOff aria-hidden="true" className="h-3.5 w-3.5" />
+                        <IoEyeOff aria-hidden="true" className="size-icon-md" />
                     )}
                 </Button>
             </div>
@@ -427,9 +427,12 @@ export function ConnectWalletModal({
                     {error && (
                         <div
                             role="alert"
-                            className="bg-destructive/15 text-destructive-foreground flex items-center gap-3 rounded-lg px-3 py-2.5 text-xs"
+                            className="bg-destructive/15 text-destructive-foreground flex items-start gap-3 rounded-md px-3 py-3 text-sm"
                         >
-                            <FiAlertCircle aria-hidden="true" className="size-5 w-fit" />
+                            <FiAlertCircle
+                                aria-hidden="true"
+                                className="size-icon-sm text-destructive mt-0.5 shrink-0"
+                            />
                             <span className="w-9/10 overflow-hidden text-ellipsis">{error}</span>
                         </div>
                     )}
@@ -663,7 +666,7 @@ export function ConnectWalletModal({
                         <summary className="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 inline-flex min-h-11 cursor-pointer items-center rounded-md text-xs font-medium transition-colors outline-none focus-visible:ring-[3px] sm:min-h-9">
                             Help — wallet not showing accounts?
                         </summary>
-                        <div className="text-muted-foreground mt-2 max-w-xl space-y-2 pl-2 text-xs leading-relaxed">
+                        <div className="text-muted-foreground mt-1 max-w-xl space-y-2 pb-2 text-sm leading-relaxed">
                             <p>
                                 Extensions only share accounts you have explicitly authorized. If
                                 you don&apos;t see your account:
@@ -698,7 +701,7 @@ export function ConnectWalletModal({
                         {uniqueAccounts.length > 0 && (
                             <Button
                                 variant="ghost"
-                                className="h-11 px-4 text-sm sm:h-9"
+                                className="ml-auto h-11 px-4 text-sm"
                                 onClick={onClose}
                             >
                                 Done

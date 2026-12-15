@@ -79,7 +79,7 @@ export function PercentageAreaChart({
 
             {loading && (
                 <div className="flex h-64 items-center justify-center">
-                    <FiLoader className="h-8 w-8 animate-spin" />
+                    <FiLoader className="size-icon-2xl animate-spin" />
                 </div>
             )}
 
@@ -100,7 +100,7 @@ export function PercentageAreaChart({
                     {/* Subtle tao.app watermark in top-right */}
                     <div className="pointer-events-none absolute top-2 right-4 z-0 select-none">
                         <span
-                            className="text-base font-bold tracking-tight text-white/10 dark:text-white/10"
+                            className="text-foreground/10 text-base font-bold tracking-tight"
                             style={{ letterSpacing: '0.05em', fontFamily: 'Geist' }}
                         >
                             tao.app
@@ -112,8 +112,16 @@ export function PercentageAreaChart({
                             <AreaChart data={modifiedChartData} margin={getStandardChartMargins()}>
                                 <defs>
                                     <linearGradient id="colorArea" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="5%" stopColor="#8884D8" stopOpacity={0.8} />
-                                        <stop offset="95%" stopColor="#8884D8" stopOpacity={0.1} />
+                                        <stop
+                                            offset="5%"
+                                            stopColor="var(--chart-1)"
+                                            stopOpacity={0.8}
+                                        />
+                                        <stop
+                                            offset="95%"
+                                            stopColor="var(--chart-1)"
+                                            stopOpacity={0.1}
+                                        />
                                     </linearGradient>
                                 </defs>
                                 <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
@@ -156,8 +164,8 @@ export function PercentageAreaChart({
                                     type="monotone"
                                     dataKey={dataKey}
                                     name={dataKey}
-                                    stroke="#8884D8"
-                                    fill="#8884D8"
+                                    stroke="var(--chart-1)"
+                                    fill="var(--chart-1)"
                                     fillOpacity={0.4}
                                     isAnimationActive={true}
                                     connectNulls={false}

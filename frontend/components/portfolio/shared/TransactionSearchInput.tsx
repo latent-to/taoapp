@@ -62,10 +62,10 @@ export function TransactionSearchInput({
                 <button
                     type="button"
                     onClick={clear}
-                    className="text-muted-foreground hover:text-primary absolute top-1/2 right-2 -translate-y-1/2"
+                    className="text-muted-foreground hover:text-foreground focus-visible:ring-ring absolute top-1/2 right-2 -translate-y-1/2 rounded-md focus-visible:ring-2 focus-visible:outline-none"
                     aria-label="Clear search"
                 >
-                    <FiX className="h-3.5 w-3.5" />
+                    <FiX className="size-icon-md" />
                 </button>
             )}
         </div>

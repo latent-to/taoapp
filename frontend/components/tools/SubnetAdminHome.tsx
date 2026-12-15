@@ -60,39 +60,39 @@ export function SubnetAdminHome() {
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <h2 className="text-xl font-bold">Subnet Admin</h2>
-                    <p className="text-muted-foreground text-sm">
+                    <p className="max-w-reading text-muted-foreground text-sm">
                         Owner and operator actions that write to the chain.
                     </p>
                 </div>
                 <ConnectionStrip />
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="max-w-form-workspace grid w-full gap-4 sm:grid-cols-2">
                 {TOOLS.map(tool => (
                     <Link
                         key={tool.href}
                         href={tool.href}
-                        className="bg-card hover:border-primary/60 group flex flex-col justify-between rounded-md border p-4 transition-colors"
+                        className="bg-card hover:bg-interactive-hover flex flex-col justify-between rounded-md p-4 transition-colors"
                     >
                         <div>
-                            <div className="text-primary mb-2 flex items-center gap-2">
+                            <div className="text-foreground mb-2 flex items-center gap-2">
                                 {tool.icon}
-                                <span className="text-muted-foreground text-[11px] tracking-wide uppercase">
+                                <span className="text-muted-foreground text-xs tracking-wide uppercase">
                                     {tool.audience}
                                 </span>
                             </div>
                             <h3 className="font-semibold">{tool.title}</h3>
                             <p className="text-muted-foreground mt-1 text-xs">{tool.description}</p>
                         </div>
-                        <span className="text-primary group-hover:text-foreground mt-4 inline-flex items-center gap-1 text-xs font-medium">
-                            Open <FiArrowRight className="h-3 w-3" />
+                        <span className="text-foreground mt-4 inline-flex items-center gap-1 text-xs font-medium">
+                            Open <FiArrowRight className="size-icon-md" />
                         </span>
                     </Link>
                 ))}
             </div>
 
             {isConnected && selectedAccount && (
-                <section className="bg-card rounded-md border p-4">
+                <section className="bg-card rounded-md p-4">
                     <h3 className="mb-1 font-semibold">Your subnets</h3>
                     {owned.length === 0 ? (
                         <p className="text-muted-foreground text-xs">
@@ -135,9 +135,9 @@ function OwnedSubnetRow({ netuid, name }: { netuid: number; name: string }) {
                 {logoUrl !== undefined && <LogoHealthBadge logoUrl={logoUrl} />}
                 <Link
                     href={`/subnet-admin/identity?netuid=${netuid}`}
-                    className="text-primary inline-flex items-center gap-1 text-xs font-medium hover:underline"
+                    className="text-foreground inline-flex items-center gap-1 text-xs font-medium hover:underline"
                 >
-                    Edit <FiArrowRight className="h-3 w-3" />
+                    Edit <FiArrowRight className="size-icon-md" />
                 </Link>
             </div>
         </li>

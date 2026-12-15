@@ -80,7 +80,7 @@ function DonutTooltip({ active, payload }: { active?: boolean; payload?: any[] }
     const slice: DonutSlice = payload[0].payload;
     return (
         <div className="rounded-md border border-gray-700 bg-[#101215] px-2.5 py-1.5 text-xs shadow-lg">
-            <div className="flex items-center gap-1.5 font-medium text-gray-200">
+            <div className="text-foreground flex items-center gap-1.5 font-medium">
                 <span
                     className="h-2 w-2 shrink-0 rounded-full"
                     style={{ backgroundColor: slice.color }}
@@ -136,7 +136,7 @@ export function BetaBasketPanel({ hotkey }: BetaBasketPanelProps) {
             >
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                     <span className="flex items-center gap-1.5 text-sm font-semibold">
-                        <FiPackage className="h-4 w-4" />
+                        <FiPackage className="size-icon-sm" />
                         Beta Basket
                         <span onClick={e => e.stopPropagation()}>
                             <ClickableInfoTooltip
@@ -155,8 +155,7 @@ export function BetaBasketPanel({ hotkey }: BetaBasketPanelProps) {
                         </span>
                     </span>
                     <span className="text-xs text-gray-400">
-                        NAV:{' '}
-                        <span className="font-mono text-gray-200">{formatTao(fund.nav_tao)}</span>
+                        NAV: <span className="text-foreground">{formatTao(fund.nav_tao)}</span>
                     </span>
                     <span className="text-xs text-gray-400">
                         Share price:{' '}
@@ -190,7 +189,7 @@ export function BetaBasketPanel({ hotkey }: BetaBasketPanelProps) {
                             </span>
                         </span>
                     )}
-                    <span className="text-xs text-gray-500">
+                    <span className="text-muted-foreground text-xs">
                         {fund.num_holdings} holding{fund.num_holdings === 1 ? '' : 's'}
                     </span>
                     <Link
@@ -202,9 +201,9 @@ export function BetaBasketPanel({ hotkey }: BetaBasketPanelProps) {
                     </Link>
                 </div>
                 {expanded ? (
-                    <FiChevronUp className="h-4 w-4 shrink-0 text-gray-400" />
+                    <FiChevronUp className="size-icon-md text-muted-foreground shrink-0" />
                 ) : (
-                    <FiChevronDown className="h-4 w-4 shrink-0 text-gray-400" />
+                    <FiChevronDown className="size-icon-md text-muted-foreground shrink-0" />
                 )}
             </div>
 
@@ -241,10 +240,10 @@ export function BetaBasketPanel({ hotkey }: BetaBasketPanelProps) {
                                 </PieChart>
                             </ResponsiveContainer>
                             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                                <span className="text-[10px] tracking-wide text-gray-500 uppercase">
+                                <span className="text-muted-foreground text-xs tracking-wide uppercase">
                                     NAV
                                 </span>
-                                <span className="font-mono text-lg font-semibold text-gray-100">
+                                <span className="text-foreground text-lg font-semibold">
                                     {formatTao(fund.nav_tao, 1)}
                                 </span>
                             </div>
@@ -262,10 +261,10 @@ export function BetaBasketPanel({ hotkey }: BetaBasketPanelProps) {
                                         {slice.netuid !== null && slice.netuid !== 0 && (
                                             <SubnetLogo netuid={slice.netuid} size="sm" />
                                         )}
-                                        <span className="min-w-0 flex-1 truncate text-xs text-gray-300">
+                                        <span className="text-muted-foreground min-w-0 flex-1 truncate text-xs">
                                             {slice.label}
                                         </span>
-                                        <span className="shrink-0 font-mono text-xs text-gray-300">
+                                        <span className="text-muted-foreground shrink-0 text-xs">
                                             {formatTao(slice.tao_value)}
                                         </span>
                                         <span className="w-12 shrink-0 text-right font-mono text-[11px] text-gray-500">
@@ -277,7 +276,7 @@ export function BetaBasketPanel({ hotkey }: BetaBasketPanelProps) {
                             <button
                                 type="button"
                                 onClick={() => setShowAll(!showAll)}
-                                className="mt-2 text-xs text-blue-400 hover:underline"
+                                className="text-brand mt-2 text-xs hover:underline"
                             >
                                 {showAll
                                     ? 'Hide full holdings list'
@@ -294,17 +293,17 @@ export function BetaBasketPanel({ hotkey }: BetaBasketPanelProps) {
                                     className="flex items-center gap-2 rounded bg-black/20 px-2 py-1.5"
                                 >
                                     {holding.netuid === 0 ? (
-                                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gray-700 font-mono text-[10px]">
+                                        <span className="bg-accent flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs">
                                             τ
                                         </span>
                                     ) : (
                                         <SubnetLogo netuid={holding.netuid} size="sm" />
                                     )}
-                                    <span className="w-8 shrink-0 font-mono text-xs text-gray-400">
+                                    <span className="text-muted-foreground w-8 shrink-0 text-xs">
                                         {holding.netuid === 0 ? 'TAO' : holding.netuid}
                                     </span>
                                     <span className="min-w-0 flex-1" />
-                                    <span className="shrink-0 font-mono text-xs text-gray-300">
+                                    <span className="text-muted-foreground shrink-0 text-xs">
                                         {formatTao(holding.tao_value)}
                                     </span>
                                     <span className="w-12 shrink-0 text-right font-mono text-[11px] text-gray-500">
@@ -315,7 +314,7 @@ export function BetaBasketPanel({ hotkey }: BetaBasketPanelProps) {
                         </div>
                     )}
 
-                    <div className="mt-2 text-[11px] text-gray-500">
+                    <div className="text-muted-foreground mt-2 text-xs">
                         Holdings are escrow stake positions marked at spot; the TAO slot is the
                         fund's cash position. Snapshot:{' '}
                         {parseUtc(basket.fund.timestamp).toLocaleString()}

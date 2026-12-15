@@ -338,21 +338,21 @@ export function NetworkGraph({
             <div className="pt-3 pb-3">
                 <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
                     <div className="flex items-center gap-6">
-                        <h3 className="hidden text-2xl font-bold text-white md:block">
+                        <h3 className="text-foreground hidden text-2xl font-bold md:block">
                             Network Graph
                         </h3>
                         {/* Compact inline legend */}
                         {data && (
-                            <div className="flex items-center gap-4 text-xs text-gray-400">
+                            <div className="text-muted-foreground flex items-center gap-4 text-xs">
                                 <div className="flex items-center gap-2">
-                                    <div className="h-1.5 w-3 rounded-full bg-green-500"></div>
+                                    <div className="bg-up h-1.5 w-3 rounded-full"></div>
                                     <span>Incoming</span>
-                                    <div className="h-1.5 w-3 rounded-full bg-red-500"></div>
+                                    <div className="bg-down h-1.5 w-3 rounded-full"></div>
                                     <span>Outgoing</span>
                                 </div>
-                                <div className="h-3 w-px bg-gray-600"></div>
+                                <div className="bg-accent h-3 w-px"></div>
                                 <div className="flex items-center gap-2">
-                                    <div className="h-0.5 w-4 bg-white"></div>
+                                    <div className="bg-foreground h-0.5 w-4"></div>
                                     <span>TAO</span>
                                     <div
                                         className="h-0.5 w-4"
@@ -385,8 +385,8 @@ export function NetworkGraph({
                         style={{ height: 'calc(100vh - 310px)' }}
                     >
                         <div className="text-center">
-                            <FiLoader className="text-primary mx-auto mb-4 h-8 w-8 animate-spin" />
-                            <p className="text-white">Loading network graph...</p>
+                            <FiLoader className="text-foreground mx-auto mb-4 h-8 w-8 animate-spin" />
+                            <p className="text-foreground">Loading network graph...</p>
                         </div>
                     </div>
                 ) : !data ? (
@@ -424,7 +424,7 @@ export function NetworkGraph({
                     >
                         {!graphData && (
                             <div className="flex h-full items-center justify-center">
-                                <div className="text-center text-white">
+                                <div className="text-foreground text-center">
                                     <p>Processing graph data...</p>
                                 </div>
                             </div>
@@ -458,7 +458,7 @@ export function NetworkGraph({
 
                             return (
                                 <>
-                                    <p className="mb-2 text-xs text-gray-400">Address:</p>
+                                    <p className="text-muted-foreground mb-2 text-xs">Address:</p>
                                     <div className="mb-3 flex items-center justify-center gap-2 font-mono text-xs text-white">
                                         <AddressAvatar
                                             address={hoveredNode}

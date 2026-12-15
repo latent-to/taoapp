@@ -368,7 +368,7 @@ export function LockAlphaDialog({ isOpen, onClose, prefill }: LockAlphaDialogPro
                     <div className="space-y-1.5">
                         <label className="text-muted-foreground text-xs sm:text-sm">Subnet</label>
                         {prefill ? (
-                            <div className="bg-muted/30 border-border rounded-md border px-3 py-2 text-sm">
+                            <div className="bg-surface rounded-md border px-3 py-2 text-sm">
                                 {selectedNetuid} {getSubnetName(selectedNetuid!)}
                             </div>
                         ) : (
@@ -406,11 +406,11 @@ export function LockAlphaDialog({ isOpen, onClose, prefill }: LockAlphaDialogPro
                             </Select>
                         )}
                         {stakeLoadFailed && (
-                            <p className="text-xs text-zinc-400">
+                            <p className="text-muted-foreground text-xs">
                                 Could not load your staked subnets.{' '}
                                 <button
                                     type="button"
-                                    className="text-primary hover:underline"
+                                    className="text-foreground hover:underline"
                                     onClick={() => loadStakeInfo()}
                                 >
                                     Retry
@@ -549,15 +549,15 @@ export function LockAlphaDialog({ isOpen, onClose, prefill }: LockAlphaDialogPro
                     )}
 
                     {selectedAccount && !lockStatusKnown && (
-                        <div className="flex items-center gap-2 text-xs text-zinc-400">
+                        <div className="text-muted-foreground flex items-center gap-2 text-xs">
                             {existingLocksQuery.isError ? (
                                 <>
-                                    <FiAlertCircle className="h-3.5 w-3.5 shrink-0" />
+                                    <FiAlertCircle className="size-icon-sm shrink-0" />
                                     <span>
                                         Could not check your existing lock status.{' '}
                                         <button
                                             type="button"
-                                            className="text-primary hover:underline"
+                                            className="text-foreground hover:underline"
                                             onClick={() => existingLocksQuery.refetch()}
                                         >
                                             Retry
@@ -566,7 +566,7 @@ export function LockAlphaDialog({ isOpen, onClose, prefill }: LockAlphaDialogPro
                                 </>
                             ) : (
                                 <>
-                                    <FiLoader className="h-3.5 w-3.5 shrink-0 animate-spin" />
+                                    <FiLoader className="size-icon-sm shrink-0 animate-spin" />
                                     <span>Checking your existing lock status…</span>
                                 </>
                             )}
@@ -597,7 +597,7 @@ export function LockAlphaDialog({ isOpen, onClose, prefill }: LockAlphaDialogPro
 
                     {error && (
                         <div className="bg-destructive/10 text-destructive border-destructive/20 flex items-start gap-2 rounded-lg border px-3 py-2 sm:items-center sm:gap-3 sm:px-4 sm:py-3">
-                            <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0 sm:mt-0 sm:h-5 sm:w-5" />
+                            <FiAlertCircle className="size-icon-sm sm:size-icon-lg mt-0.5 shrink-0 sm:mt-0" />
                             <span className="text-xs break-words sm:text-sm">{error}</span>
                         </div>
                     )}
@@ -643,9 +643,9 @@ export function LockAlphaDialog({ isOpen, onClose, prefill }: LockAlphaDialogPro
                             {isSubmitting ? (
                                 <>
                                     {txStatus === 'finalized' ? (
-                                        <FiCheckCircle className="mr-2 h-4 w-4" />
+                                        <FiCheckCircle className="size-icon-md mr-2" />
                                     ) : (
-                                        <FiLoader className="mr-2 h-4 w-4 animate-spin" />
+                                        <FiLoader className="size-icon-md mr-2 animate-spin" />
                                     )}
                                     {txStatus === 'signing' && 'Signing...'}
                                     {txStatus === 'broadcasting' && 'Broadcasting...'}

@@ -78,7 +78,7 @@ export function ApiKeyCard({
                                             className="ml-1 inline-flex cursor-help items-center"
                                             aria-label="Scheduled plan change"
                                         >
-                                            <FiClock className="h-4 w-4 text-orange-600" />
+                                            <FiClock className="size-icon-md text-warning" />
                                         </span>
                                     </TooltipTrigger>
                                     <TooltipContent>
@@ -120,16 +120,16 @@ export function ApiKeyCard({
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                         <Button variant="outline" size="sm" className="w-full sm:w-auto">
-                            <FiMoreVertical className="mr-2" /> Actions
+                            <FiMoreVertical className="size-icon-md mr-2" /> Actions
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                         <DropdownMenuItem onClick={handleRegenerateKey}>
-                            <FiRefreshCw className="mr-2 h-4 w-4" /> Regenerate
+                            <FiRefreshCw className="size-icon-md mr-2" /> Regenerate
                         </DropdownMenuItem>
 
                         <DropdownMenuItem onClick={() => setShowCORSModal(true)}>
-                            <FiGlobe className="mr-2 h-4 w-4" /> Manage CORS
+                            <FiGlobe className="size-icon-md mr-2" /> Manage CORS
                         </DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
@@ -190,11 +190,11 @@ export function ApiKeyCard({
                 >
                     {isExpanded ? (
                         <>
-                            <FiBarChart2 className="mr-1" /> Hide
+                            <FiBarChart2 className="size-icon-md mr-1" /> Hide
                         </>
                     ) : (
                         <>
-                            <FiBarChart2 className="mr-1" /> Stats
+                            <FiBarChart2 className="size-icon-md mr-1" /> Stats
                         </>
                     )}
                 </Button>
@@ -208,7 +208,7 @@ export function ApiKeyCard({
                             Loading statistics...
                         </div>
                     ) : statsError && apiKey.key_id === selectedKey ? (
-                        <div className="py-2 text-sm text-red-500">{statsError}</div>
+                        <div className="text-down py-2 text-sm">{statsError}</div>
                     ) : stats && apiKey.key_id === selectedKey ? (
                         <>
                             <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">

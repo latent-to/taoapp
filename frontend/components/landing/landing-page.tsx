@@ -66,11 +66,11 @@ export function LandingPage() {
                             asChild
                             variant="walletAction"
                             size="walletAction"
-                            className="group font-inter backdrop-blur-sm"
+                            className="group font-inter"
                         >
                             <Link href="/explorer">
                                 Switch to Pro
-                                <FiArrowUpRight className="size-3.5 opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:size-4" />
+                                <FiArrowUpRight className="size-icon-md opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                             </Link>
                         </Button>
                     </div>
@@ -103,12 +103,12 @@ export function LandingPage() {
                                     height={24}
                                     className="h-4 w-auto opacity-50 sm:h-5"
                                 />
-                                <span className="h-4 w-px bg-neutral-800" />
-                                <span className="font-mono text-xs tracking-widest text-neutral-300 uppercase sm:text-xs">
+                                <span className="bg-card h-4 w-px" />
+                                <span className="text-muted-foreground text-xs tracking-widest uppercase">
                                     Latent Holdings
                                 </span>
                             </div>
-                            <p className="font-inter text-xs text-neutral-300">
+                            <p className="font-inter text-muted-foreground text-xs">
                                 © <CopyrightYear /> Latent Holdings. Stewards of Bittensor.
                             </p>
                         </div>
@@ -119,33 +119,33 @@ export function LandingPage() {
                                 href="https://wallet.tao.app"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="font-inter text-sm text-neutral-300 transition-colors hover:text-white"
+                                className="font-inter text-muted-foreground hover:text-foreground text-sm transition-colors"
                             >
                                 Wallet
                             </Link>
                             <Link
                                 href="https://api.tao.app/docs"
                                 target="_blank"
-                                className="font-inter text-sm text-neutral-300 transition-colors hover:text-white"
+                                className="font-inter text-muted-foreground hover:text-foreground text-sm transition-colors"
                             >
                                 API
                             </Link>
                             <Link
                                 href="https://learnbittensor.org"
                                 target="_blank"
-                                className="font-inter text-sm text-neutral-300 transition-colors hover:text-white"
+                                className="font-inter text-muted-foreground hover:text-foreground text-sm transition-colors"
                             >
                                 LearnBittensor
                             </Link>
                             <Link
                                 href="/tos"
-                                className="font-inter text-sm text-neutral-300 transition-colors hover:text-white"
+                                className="font-inter text-muted-foreground hover:text-foreground text-sm transition-colors"
                             >
                                 Terms
                             </Link>
                             <Link
                                 href="/privacy"
-                                className="font-inter text-sm text-neutral-300 transition-colors hover:text-white"
+                                className="font-inter text-muted-foreground hover:text-foreground text-sm transition-colors"
                             >
                                 Privacy
                             </Link>

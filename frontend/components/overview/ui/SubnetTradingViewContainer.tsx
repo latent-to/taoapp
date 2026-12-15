@@ -12,8 +12,8 @@ interface SubnetTradingViewContainerProps {
 }
 
 const ChartSkeleton = () => (
-    <div className="bg-muted/20 flex h-full w-full animate-pulse items-center justify-center rounded-lg">
-        <FiLoader className="text-muted-foreground h-6 w-6 animate-spin" />
+    <div className="bg-background flex h-full w-full animate-pulse items-center justify-center">
+        <FiLoader className="size-icon-xl text-muted-foreground animate-spin" />
     </div>
 );
 

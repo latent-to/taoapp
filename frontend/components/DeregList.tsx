@@ -164,14 +164,14 @@ export function DeregList({ open, onOpenChange }: DeregListProps) {
                     <DialogDescription className="sr-only">
                         Subnet deregistration information
                     </DialogDescription>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
+                    <p className="text-muted-foreground text-sm">
                         Subnets older than 4 months, ranked by EMA price (lowest first). For more
                         info, read{' '}
                         <a
                             href="https://learnbittensor.org/concepts/dynamic-tao/subnet-deregistration"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-blue-400 underline transition-colors hover:text-blue-300"
+                            className="text-link hover:text-link-hover underline transition-colors"
                         >
                             here
                         </a>
@@ -181,7 +181,7 @@ export function DeregList({ open, onOpenChange }: DeregListProps) {
                 <div className="space-y-4">
                     {loading && (
                         <div className="flex items-center justify-center py-8">
-                            <FiLoader className="mr-2 h-6 w-6 animate-spin" />
+                            <FiLoader className="size-icon-xl mr-2 animate-spin" />
                             <span>
                                 Loading deregistration data...
                                 {retryCount > 0 && ` (Retry ${retryCount}/3)`}
@@ -192,7 +192,7 @@ export function DeregList({ open, onOpenChange }: DeregListProps) {
                     {error && (
                         <div className="rounded-lg bg-red-50 p-6 text-center dark:bg-red-900/20">
                             <div className="mb-3 text-2xl">⚠️</div>
-                            <div className="mb-2 text-lg font-semibold text-red-700 dark:text-red-300">
+                            <div className="text-destructive mb-2 text-lg font-semibold">
                                 Oops! Something went wrong
                             </div>
                             <div className="mb-4 text-red-600 dark:text-red-400">{error}</div>
@@ -203,7 +203,7 @@ export function DeregList({ open, onOpenChange }: DeregListProps) {
                                 }}
                                 variant="outline"
                                 disabled={loading}
-                                className="border-red-300 text-red-700 hover:bg-red-50 dark:border-red-700 dark:text-red-300 dark:hover:bg-red-900/30"
+                                className="text-destructive hover:bg-destructive/10 dark:hover:bg-destructive/30"
                             >
                                 Try Again
                             </Button>
@@ -251,7 +251,7 @@ export function DeregList({ open, onOpenChange }: DeregListProps) {
                                                                 size="lg"
                                                                 className="!h-12 !w-12"
                                                             />
-                                                            <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-gray-900 text-[10px] font-bold text-gray-300 ring-1 ring-gray-600">
+                                                            <span className="bg-surface text-foreground absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold ring-1 ring-gray-600">
                                                                 {index + 1}
                                                             </span>
                                                         </div>
@@ -265,7 +265,7 @@ export function DeregList({ open, onOpenChange }: DeregListProps) {
                                                             </div>
                                                             <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-0.5 text-xs">
                                                                 <div>
-                                                                    <span className="text-gray-500">
+                                                                    <span className="text-muted-foreground">
                                                                         EMA Price
                                                                     </span>
                                                                     <span className="ml-1.5 font-mono font-medium text-green-400">
@@ -276,18 +276,18 @@ export function DeregList({ open, onOpenChange }: DeregListProps) {
                                                                     </span>
                                                                 </div>
                                                                 <div>
-                                                                    <span className="text-gray-500">
+                                                                    <span className="text-muted-foreground">
                                                                         Block
                                                                     </span>
-                                                                    <span className="ml-1.5 text-gray-300">
+                                                                    <span className="text-foreground ml-1.5">
                                                                         {registeredAt.toLocaleString()}
                                                                     </span>
                                                                 </div>
                                                                 <div>
-                                                                    <span className="text-gray-500">
+                                                                    <span className="text-muted-foreground">
                                                                         Age
                                                                     </span>
-                                                                    <span className="ml-1.5 text-gray-300">
+                                                                    <span className="text-foreground ml-1.5">
                                                                         {(() => {
                                                                             const blocksPassed =
                                                                                 deregData.currentBlockNumber -
@@ -308,7 +308,7 @@ export function DeregList({ open, onOpenChange }: DeregListProps) {
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <FiArrowRightCircle className="h-5 w-5 shrink-0 text-gray-500 transition-colors group-hover:text-gray-300" />
+                                                    <FiArrowRightCircle className="text-muted-foreground group-hover:text-foreground h-5 w-5 shrink-0 transition-colors" />
                                                 </div>
                                             </Link>
                                         );
@@ -318,9 +318,9 @@ export function DeregList({ open, onOpenChange }: DeregListProps) {
 
                             {deregData.eligibleSubnets &&
                                 deregData.eligibleSubnets.length === 0 && (
-                                    <div className="rounded-lg bg-green-50 p-8 text-center dark:bg-green-900/20">
+                                    <div className="bg-up/10 dark:bg-up/20 rounded-lg p-8 text-center">
                                         <div className="mb-2 text-2xl">🎉</div>
-                                        <div className="mb-2 text-lg font-semibold text-green-700 dark:text-green-300">
+                                        <div className="text-up mb-2 text-lg font-semibold">
                                             No Subnets at Risk
                                         </div>
                                     </div>

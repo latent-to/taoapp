@@ -245,8 +245,8 @@ function ConnectedEvmWallet({
         <div className="bg-background flex items-start justify-between rounded-lg border p-3">
             <div className="min-w-0 space-y-1">
                 <div className="flex items-center space-x-2">
-                    <div className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-orange-500">
-                        <FiCreditCard className="h-3 w-3 text-white" />
+                    <div className="bg-warning flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full">
+                        <FiCreditCard className="size-icon-sm text-background" />
                     </div>
                     <span className="text-sm font-medium">
                         {address ? formatAddress(address) : 'Connected'}
@@ -2294,7 +2294,7 @@ export function BridgeOverview() {
                             <DialogContent className="flex max-h-[90vh] w-[90vw] flex-col md:max-w-2xl">
                                 <DialogHeader className="flex-shrink-0">
                                     <DialogTitle className="flex items-center gap-2 !text-lg md:!text-xl">
-                                        <FiShield className="h-5 w-5 flex-shrink-0 text-yellow-500" />
+                                        <FiShield className="text-warning h-5 w-5 flex-shrink-0" />
                                         <span>Bridge Disclaimer</span>
                                     </DialogTitle>
                                     <DialogDescription className="sr-only">
@@ -2303,7 +2303,7 @@ export function BridgeOverview() {
                                 </DialogHeader>
 
                                 <div className="flex-1 space-y-4 overflow-y-auto pr-2">
-                                    <div className="space-y-3 rounded-md border border-yellow-500/20 bg-yellow-500/5 p-4 pt-2">
+                                    <div className="border-warning/20 bg-warning/5 space-y-3 rounded-md border p-4 pt-2">
                                         <p className="mt-0 text-sm leading-relaxed">
                                             By using this cross-chain bridge, you acknowledge and
                                             accept the following risks:
@@ -2333,7 +2333,7 @@ export function BridgeOverview() {
                                                     href="https://docs.layerzero.network/v2/home/modular-security/security-stack-dvns"
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="text-blue-500 underline hover:text-blue-600"
+                                                    className="text-brand hover:text-brand-hover underline"
                                                 >
                                                     Learn more about DVNs
                                                 </a>
@@ -2350,7 +2350,7 @@ export function BridgeOverview() {
                                                 cannot be undone.
                                             </li>
                                         </ul>
-                                        <p className="text-sm leading-relaxed font-semibold text-yellow-600 dark:text-yellow-400">
+                                        <p className="text-warning text-sm leading-relaxed font-semibold">
                                             You accept full responsibility for any losses or damages
                                             that may occur from using this bridge. Only proceed if
                                             you understand and accept these risks.
@@ -2358,15 +2358,15 @@ export function BridgeOverview() {
                                     </div>
 
                                     {!isEvmWalletConnected && (
-                                        <div className="rounded-md border border-red-500/20 bg-red-500/5 p-3">
-                                            <p className="text-sm text-red-600 dark:text-red-400">
+                                        <div className="border-down/20 bg-down/5 rounded-md border p-3">
+                                            <p className="text-down text-sm">
                                                 Please connect your EVM wallet to continue.
                                             </p>
                                         </div>
                                     )}
 
                                     {isEvmWalletConnected && evmAddress && (
-                                        <div className="rounded-md border border-blue-500/20 bg-blue-500/5 p-3 pt-2">
+                                        <div className="bg-surface rounded-md p-3 pt-2">
                                             <p className="text-muted-foreground mt-0 text-xs">
                                                 Signing with address:
                                             </p>
@@ -2377,10 +2377,8 @@ export function BridgeOverview() {
                                     )}
 
                                     {disclaimerError && (
-                                        <div className="rounded-md border border-red-500/20 bg-red-500/5 p-3">
-                                            <p className="text-sm text-red-600 dark:text-red-400">
-                                                {disclaimerError}
-                                            </p>
+                                        <div className="border-down/20 bg-down/5 rounded-md border p-3">
+                                            <p className="text-down text-sm">{disclaimerError}</p>
                                         </div>
                                     )}
                                 </div>
@@ -2405,7 +2403,7 @@ export function BridgeOverview() {
                                         >
                                             {isSigningDisclaimer ? (
                                                 <>
-                                                    <FiRefreshCw className="mr-2 h-4 w-4 animate-spin" />
+                                                    <FiRefreshCw className="size-icon-md mr-2 animate-spin" />
                                                     Signing...
                                                 </>
                                             ) : (
@@ -2701,7 +2699,7 @@ function FixedBridgeInterface({
                             placeholder="0.00"
                             value={toAmount}
                             onChange={e => onToAmountChange(e.target.value)}
-                            className="flex-1 border-0 bg-transparent text-right text-lg font-medium focus-visible:ring-0"
+                            className="min-w-0 flex-1 border-0 bg-transparent text-right text-lg font-medium focus-visible:ring-2"
                             readOnly
                         />
                     </div>
@@ -2733,7 +2731,7 @@ function FixedBridgeInterface({
                         {taoFeeStatus === 'loading' ? (
                             <span className="text-muted-foreground">Loading...</span>
                         ) : taoFeeStatus === 'error' ? (
-                            <span className="text-red-500">Error</span>
+                            <span className="text-down">Error</span>
                         ) : (
                             `${getTotalFees()} TAO`
                         )}
@@ -2808,7 +2806,7 @@ function FixedBridgeInterface({
             )}
 
             {/* Footer Note */}
-            <div className="bg-muted/30 text-muted-foreground space-y-1 rounded-lg p-3 text-xs">
+            <div className="bg-surface text-muted-foreground space-y-1 rounded-lg p-3 text-xs">
                 <p className="font-medium">TAO EVM Transfer Fees:</p>
                 <ul className="ml-2 space-y-1">
                     <li>
@@ -3011,7 +3009,7 @@ function BridgeInterface({
                             <span className="text-lg font-medium">
                                 {TOKEN_LOGOS[fromToken.token].name}
                             </span>
-                            <FiChevronDown className="ml-2 h-4 w-4" />
+                            <FiChevronDown className="size-icon-md ml-2" />
                         </Button>
                         <Input
                             type="number"
@@ -3085,14 +3083,14 @@ function BridgeInterface({
                             <span className="text-lg font-medium">
                                 {TOKEN_LOGOS[toToken.token].name}
                             </span>
-                            <FiChevronDown className="ml-2 h-4 w-4" />
+                            <FiChevronDown className="size-icon-md ml-2" />
                         </Button>
                         <Input
                             type="number"
                             placeholder="0.00"
                             value={toAmount}
                             onChange={e => onToAmountChange(e.target.value)}
-                            className="flex-1 border-0 bg-transparent text-right text-lg font-medium focus-visible:ring-0"
+                            className="min-w-0 flex-1 border-0 bg-transparent text-right text-lg font-medium focus-visible:ring-2"
                         />
                     </div>
                 </div>
@@ -3123,7 +3121,7 @@ function BridgeInterface({
                         {bridgeFeeStatus === 'loading' || wrappingFeeStatus === 'loading' ? (
                             <span className="text-muted-foreground">Calculating...</span>
                         ) : bridgeFeeStatus === 'error' || wrappingFeeStatus === 'error' ? (
-                            <span className="text-red-500">
+                            <span className="text-down">
                                 {wrappingFeeStatus === 'error' && wrappingErrorMessage
                                     ? wrappingErrorMessage
                                     : 'Error'}
@@ -3185,7 +3183,7 @@ function BridgeInterface({
                         </Button>
                     ) : approvalStatus === 'error' && buttonText !== 'Sign Disclaimer' ? (
                         <div className="space-y-2">
-                            <div className="text-center text-sm text-red-600">
+                            <div className="text-down text-center text-sm">
                                 Error checking approval status - please ensure you're on the correct
                                 network
                             </div>
@@ -3207,7 +3205,7 @@ function BridgeInterface({
                             >
                                 {buttonText === 'Sign Disclaimer' ? (
                                     <>
-                                        <FiShield className="mr-2 h-5 w-5" />
+                                        <FiShield className="size-icon-lg mr-2" />
                                         {buttonText}
                                     </>
                                 ) : txStatus === 'signing' ? (
@@ -3243,7 +3241,7 @@ function BridgeInterface({
                         >
                             {buttonText === 'Sign Disclaimer' ? (
                                 <>
-                                    <FiShield className="mr-2 h-5 w-5" />
+                                    <FiShield className="size-icon-lg mr-2" />
                                     {buttonText}
                                 </>
                             ) : txStatus === 'signing' ? (
@@ -3263,7 +3261,7 @@ function BridgeInterface({
             )}
 
             {/* Footer Note */}
-            <div className="bg-muted/30 text-muted-foreground space-y-1 rounded-lg p-3 text-xs">
+            <div className="bg-surface text-muted-foreground space-y-1 rounded-lg p-3 text-xs">
                 <p className="font-medium">Cross-Chain Bridge Fees:</p>
 
                 {/* vTAO to vTAO bridging */}
@@ -3271,7 +3269,7 @@ function BridgeInterface({
                     toToken.token === 'vTAO' &&
                     fromToken.chain !== toToken.chain && (
                         <div className="space-y-1">
-                            <p className="text-xs font-medium text-blue-400">
+                            <p className="text-brand text-xs font-medium">
                                 LayerZero Cross-Chain Bridge:
                             </p>
                             <ul className="ml-2 space-y-1">
@@ -3302,7 +3300,7 @@ function BridgeInterface({
                     fromToken.chain === 'btevm' &&
                     toToken.chain === 'btevm' && (
                         <div className="space-y-1">
-                            <p className="text-xs font-medium text-green-400">TAO Wrapping:</p>
+                            <p className="text-up text-xs font-medium">TAO Wrapping:</p>
                             <ul className="ml-2 space-y-1">
                                 <li>
                                     • <strong>Wrapping Gas:</strong> Gas fee for staking TAO to
@@ -3326,7 +3324,7 @@ function BridgeInterface({
                     fromToken.chain === 'btevm' &&
                     toToken.chain === 'btevm' && (
                         <div className="space-y-1">
-                            <p className="text-xs font-medium text-orange-400">vTAO Unwrapping:</p>
+                            <p className="text-warning text-xs font-medium">vTAO Unwrapping:</p>
                             <ul className="ml-2 space-y-1">
                                 <li>
                                     • <strong>Wrapping Gas:</strong> Gas fee for unstaking vTAO to
@@ -3429,8 +3427,8 @@ function AuditBadge() {
                                 unoptimized
                             />
                             {/* Green shield badge overlay */}
-                            <div className="ring-card absolute -right-1 -bottom-1 flex h-5 w-5 items-center justify-center rounded-full bg-green-500 shadow-md ring-2">
-                                <FiShield className="h-3 w-3 text-white" />
+                            <div className="ring-card bg-up absolute -right-1 -bottom-1 flex h-5 w-5 items-center justify-center rounded-full ring-2">
+                                <FiShield className="size-icon-md text-background" />
                             </div>
                         </div>
                         <div className="flex-1">

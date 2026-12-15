@@ -217,7 +217,7 @@ export function ApiUsageChart({
 
             {loading && (
                 <div className="flex h-64 items-center justify-center">
-                    <FiLoader className="h-8 w-8 animate-spin" />
+                    <FiLoader className="size-icon-2xl animate-spin" />
                 </div>
             )}
 

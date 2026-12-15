@@ -24,13 +24,13 @@ type PageProps = {
 function ExplorerSkeleton() {
     return (
         <div className="space-y-6">
-            <div className="rounded-md border border-gray-800 bg-[rgb(28,28,28)]/20 p-2 pb-3 sm:p-4">
+            <div className="rounded-md border bg-[rgb(28,28,28)]/20 p-2 pb-3 sm:p-4">
                 <div className="mb-0 grid grid-cols-1 gap-2 md:grid-cols-3 md:gap-4">
-                    <div className="border-b border-gray-800 pb-1 md:col-span-1 md:border-r md:border-b-0 md:pr-4 md:pb-0">
+                    <div className="border-b pb-1 md:col-span-1 md:border-r md:border-b-0 md:pr-4 md:pb-0">
                         <div className="grid grid-cols-3 gap-2 md:grid-cols-1">
                             <div className="animate-pulse">
-                                <div className="mb-2 h-4 w-24 rounded bg-gray-700" />
-                                <div className="h-6 w-32 rounded bg-gray-700" />
+                                <div className="bg-accent mb-2 h-4 w-24 rounded" />
+                                <div className="bg-accent h-6 w-32 rounded" />
                             </div>
                         </div>
                     </div>

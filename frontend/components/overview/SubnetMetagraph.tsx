@@ -143,21 +143,21 @@ export default function SubnetMetagraph({
                 label: 'Type',
                 // tooltip: 'Shield = Validator, Tool = Miner',
                 tooltip: (
-                    <div className="flex flex-col gap-2 font-mono text-xs">
+                    <div className="flex flex-col gap-2 text-xs">
                         <div className="flex items-center gap-2">
-                            <FiShield className="h-3 w-3 text-blue-500" />
-                            <span className="font-bold text-white">=</span>
-                            <span className="font-bold text-white">Validator</span>
+                            <FiShield className="size-icon-sm text-brand" />
+                            <span className="text-foreground font-bold">=</span>
+                            <span className="text-foreground font-bold">Validator</span>
                         </div>
                         <div className="flex items-center gap-2">
-                            <FiTool className="h-3 w-3 text-green-500" />
-                            <span className="font-bold text-white">=</span>
-                            <span className="font-bold text-white">Miner</span>
+                            <FiTool className="size-icon-sm text-up" />
+                            <span className="text-foreground font-bold">=</span>
+                            <span className="text-foreground font-bold">Miner</span>
                         </div>
                         <div className="flex items-center gap-2">
-                            <FiStar className="h-3 w-3 text-purple-500" />
-                            <span className="font-bold text-white">=</span>
-                            <span className="font-bold text-white">Subnet Owner</span>
+                            <FiStar className="size-icon-sm text-brand" />
+                            <span className="text-foreground font-bold">=</span>
+                            <span className="text-foreground font-bold">Subnet Owner</span>
                         </div>
                     </div>
                 ),
@@ -377,9 +377,9 @@ export default function SubnetMetagraph({
                         return (
                             <span className="inline-flex items-center gap-1">
                                 {subnetInfo?.recycle_or_burn === RecycleOrBurn.RECYCLE ? (
-                                    <FiRefreshCcw className="h-3 w-3 text-orange-500" />
+                                    <FiRefreshCcw className="size-icon-md text-warning" />
                                 ) : (
-                                    <RiFireLine className="h-3 w-3 text-orange-500" />
+                                    <RiFireLine className="size-icon-sm text-warning" />
                                 )}
                                 <OwnerIncentive
                                     value={value}
@@ -912,7 +912,7 @@ export default function SubnetMetagraph({
     return (
         <div className="w-full space-y-4">
             {mechanismLoadError && mechid !== undefined && (
-                <div className="flex items-center gap-2 rounded-md border border-yellow-600/50 bg-yellow-600/10 p-3 text-sm text-yellow-400">
+                <div className="border-warning/50 bg-warning/10 text-warning flex items-center gap-2 rounded-md border p-3 text-sm">
                     <FiAlertTriangle className="h-4 w-4 shrink-0" />
                     <span>
                         Warning: Unable to load mechanism incentive data. Displaying historical
@@ -935,15 +935,15 @@ export default function SubnetMetagraph({
                                 className="h-7 border-gray-600 bg-gray-600/10 text-gray-400 hover:border-green-600 hover:bg-green-600/20 hover:text-green-300"
                             >
                                 {isLoading ? (
-                                    <FiLoader className="mr-1 h-3 w-3 animate-spin" />
+                                    <FiLoader className="size-icon-md mr-1 animate-spin" />
                                 ) : (
-                                    <FiLoader className="mr-1 h-3 w-3" />
+                                    <FiLoader className="size-icon-md mr-1" />
                                 )}
                                 Refresh Live
                             </Button>
                         )}
                         {debouncedSearchTerm && (
-                            <span className="text-sm text-gray-400">
+                            <span className="text-muted-foreground text-sm">
                                 {filteredData.length} result{filteredData.length !== 1 ? 's' : ''}{' '}
                                 for "{debouncedSearchTerm}"
                             </span>
@@ -953,7 +953,7 @@ export default function SubnetMetagraph({
                 <div className="flex flex-wrap items-center gap-2">
                     {/* Mobile search results indicator */}
                     {isMobile && debouncedSearchTerm && (
-                        <span className="text-sm text-gray-400">
+                        <span className="text-muted-foreground text-sm">
                             {filteredData.length} result{filteredData.length !== 1 ? 's' : ''}
                         </span>
                     )}
@@ -1020,7 +1020,7 @@ export default function SubnetMetagraph({
                 <Table noScrollWrapper>
                     <TableHeader>
                         <TableRow>
-                            <TableHead className="w-[40px] p-2 text-center">
+                            <TableHead className="w-[40px] text-center">
                                 {/* Expand/Collapse column header */}
                             </TableHead>
                             {activeColumns.map(column => (
@@ -1073,9 +1073,9 @@ export default function SubnetMetagraph({
                                     >
                                         {canExpandValidator(validator) ? (
                                             expandedRows.has(validator.uid) ? (
-                                                <FiChevronDown className="size-5" />
+                                                <FiChevronDown className="size-icon-md" />
                                             ) : (
-                                                <FiChevronRightIcon className="size-5" />
+                                                <FiChevronRightIcon className="size-icon-md" />
                                             )
                                         ) : null}
                                     </TableCell>
@@ -1193,7 +1193,9 @@ export default function SubnetMetagraph({
                                                         column.key !== 'uid'
                                                     ) {
                                                         return (
-                                                            <span className="text-gray-700">0</span>
+                                                            <span className="text-muted-foreground">
+                                                                0
+                                                            </span>
                                                         );
                                                     }
                                                     return column.format
@@ -1258,8 +1260,8 @@ export default function SubnetMetagraph({
                                                     </div>
                                                     {loadingParentKeys.has(validator.hotkey) ? (
                                                         <div className="flex items-center justify-center py-4">
-                                                            <FiLoader className="mr-2 h-4 w-4 animate-spin" />
-                                                            <span className="text-sm text-gray-400">
+                                                            <FiLoader className="size-icon-sm mr-2 animate-spin" />
+                                                            <span className="text-muted-foreground text-sm">
                                                                 Loading parent keys...
                                                             </span>
                                                         </div>
@@ -1281,7 +1283,7 @@ export default function SubnetMetagraph({
                                                             }
                                                         />
                                                     ) : (
-                                                        <div className="py-4 text-center text-sm text-gray-400">
+                                                        <div className="text-muted-foreground py-4 text-center text-sm">
                                                             No parent keys data available
                                                         </div>
                                                     )}
